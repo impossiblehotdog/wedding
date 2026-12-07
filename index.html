@@ -18,13 +18,10 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
       <ul class="nav" id="nav">
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="story.html">Our Story</a></li>
         <li><a href="venue.html">The Ranch</a></li>
-        <li><a href="schedule.html">Schedule</a></li>
-        <li><a href="travel.html">Travel &amp; Stay</a></li>
+        <li><a href="details.html">Details</a></li>
         <li><a href="show.html">Variety Show</a></li>
         <li><a href="faq.html">FAQ</a></li>
-        <li><a href="registry.html">Registry</a></li>
         <li><a href="rsvp.html" class="nav-rsvp">RSVP</a></li>
       </ul>
     </div>
@@ -38,25 +35,37 @@
         <span class="getting">are getting</span>
         <div class="married"><span class="stroke">Married</span></div>
         <p class="where">Elkhorn Ranch<small>Outside of Ellensburg, WA</small>May 15th 2027</p>
-        <div class="btn-row" style="justify-content:center"><a class="btn light" href="rsvp.html">RSVP</a><a class="btn ghost light" href="schedule.html">The weekend</a></div>
+        <div class="btn-row" style="justify-content:center"><a class="btn light" href="rsvp.html">RSVP</a><a class="btn ghost light" href="details.html">The details</a></div>
       </div>
     </section>
 
     <section class="invite">
-      <div class="wrap narrow">
-        <p class="names">Gina &amp; David</p>
-        <p class="caps">are delighted to invite you to their wedding</p>
-        <p class="date">Saturday, May 15, 2027</p>
-        <p class="lede" style="margin-inline:auto">At our friends' home, outside of Ellensburg, Washington</p>
-        <p class="then">Ceremony in the Meadow</p>
-        <p class="caps">followed by</p>
-        <p class="then">Dinner! Drinks! Dancing!</p>
-        <div class="rule" style="margin-top:36px"></div>
+      <div class="wrap">
+        <div class="invite-art">
+          <img class="l-names reveal" src="assets/img/lettering/names.png" alt="Gina and David">
+          <img class="l-delighted reveal" src="assets/img/lettering/delighted.png" alt="are delighted to invite you to their">
+          <div class="tree-row">
+            <img class="l-tree grow" src="assets/img/lettering/tree.png" alt="Ink drawing of the ponderosa pine in the Meadow">
+            <img class="l-may reveal" src="assets/img/lettering/may15.png" alt="May 15th">
+            <img class="l-year reveal" src="assets/img/lettering/y2027.png" alt="2027">
+          </div>
+          <img class="l-wedding reveal" src="assets/img/lettering/wedding.png" alt="Wedding">
+          <img class="l-ceremony reveal" src="assets/img/lettering/ceremony.png" alt="Ceremony in the Meadow">
+          <img class="l-followed reveal" src="assets/img/lettering/followed.png" alt="followed by">
+          <img class="l-ddd reveal" src="assets/img/lettering/ddd.png" alt="Dinner! Drinks! Dancing!">
+          <img class="l-elkhorn reveal" src="assets/img/lettering/elkhorn.png" alt="Elkhorn Ranch">
+        </div>
+        <p class="caps" style="margin-top:34px">Saturday, May 15, 2027 · At our friends' home · Outside of Ellensburg, WA</p>
       </div>
     </section>
 
-    <section style="padding-top:0">
+    <section class="band-deep">
       <div class="wrap">
+        <div class="with-doodle" style="margin-bottom:34px">
+          <div class="doodle l" role="img" aria-label="Space for a drawing: Freyja"><div>Freyja<small>drawing to come</small></div></div>
+          <div class="center"><span class="caps">Two days in the valley</span><h2 style="margin:10px 0 0"><span class="stroke">The weekend</span></h2></div>
+          <div class="doodle r" role="img" aria-label="Space for a drawing: ranch dog friend"><div>ranch dog friend<small>drawing to come</small></div></div>
+        </div>
         <div class="cols">
           <div class="box reveal">
             <span class="caps">Friday, May 14 · 4 to 7pm</span>
@@ -68,13 +77,13 @@
             <span class="caps">Saturday, May 15 · arrive 1 to 3pm</span>
             <h3 style="margin-top:8px">The Wedding</h3>
             <p>At the Ranch. Lawn games and snacks when you arrive, a 4pm ceremony in the Meadow, then dinner, dancing and s'mores at the fire pits.</p>
-            <a href="schedule.html">Full schedule</a>
+            <a href="details.html#schedule">Full schedule</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band-deep">
+    <section>
       <div class="wrap split">
         <div><figure class="print wide"><img src="assets/img/photos/old-ranch-road.jpg" alt="The Old Ranch Road with the house in the distance" loading="lazy"><figcaption>the Old Ranch Road</figcaption></figure></div>
         <div class="reveal">
@@ -82,12 +91,12 @@
           <h2 style="margin-top:10px">The Ranch</h2>
           <p class="lede">Our dear friends Sara and Jeffrey are opening up their home to host our wedding. It sits in a canyon about two hours from Seattle, with elk for neighbors.</p>
           <p>We're going for a playful, classy country camp vibe. Cowboy boots welcome!</p>
-          <div class="btn-row"><a class="btn" href="venue.html">See the map</a><a class="btn ghost" href="travel.html">Getting there</a></div>
+          <div class="btn-row"><a class="btn" href="venue.html">See the map</a><a class="btn ghost" href="details.html#getting-here">Getting there</a></div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section style="padding-top:0">
       <div class="wrap">
         <div class="strip">
           <figure class="print "><img src="assets/img/photos/ponderosa.jpg" alt="A tall ponderosa pine in the meadow" loading="lazy"><figcaption>the ceremony tree</figcaption></figure>
@@ -111,9 +120,10 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <img class="tree-mark grow" src="assets/img/lettering/tree.png" alt="" style="filter:invert(1) brightness(.92)">
       <p class="big">Gina &amp; David</p>
       <p>Saturday, May 15, 2027 · Elkhorn Ranch, outside of Ellensburg, WA</p>
-      <nav><a href="index.html">Home</a> <a href="story.html">Our Story</a> <a href="venue.html">The Ranch</a> <a href="schedule.html">Schedule</a> <a href="travel.html">Travel &amp; Stay</a> <a href="show.html">Variety Show</a> <a href="faq.html">FAQ</a> <a href="registry.html">Registry</a> <a href="rsvp.html">RSVP</a></nav>
+      <nav><a href="index.html">Home</a> <a href="venue.html">The Ranch</a> <a href="details.html">Details</a> <a href="show.html">Variety Show</a> <a href="faq.html">FAQ</a> <a href="faq.html#registry">Registry</a> <a href="rsvp.html">RSVP</a></nav>
     </div>
   </footer>
   <script src="assets/js/main.js"></script>

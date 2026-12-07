@@ -1,60 +1,153 @@
 /**
  * Gina & David RSVP receiver.
+ *
  * Paste this into Extensions > Apps Script on your RSVP Google Sheet,
  * then Deploy > New deployment > Web app (Execute as: Me, Access: Anyone).
  *
- * Writes to three tabs, created automatically on the first RSVP:
- *   Responses  one row per RSVP form (household / travel group)
- *   Guests     one row per person, with per-event attendance
- *   Talent     one row per talent show signup
+ * What it does:
+ *   - Saves each RSVP to this sheet (tabs are created on the first RSVP):
+ *       Responses  one row per RSVP form (household)
+ *       Guests     one row per person, with Friday / Saturday attendance
+ *       Variety    one row per variety show signup, with A/V needs
+ *   - Emails YOU each time an RSVP arrives or changes.
+ *   - Emails the GUEST a confirmation with a personal link to edit their RSVP.
+ *   - When a guest edits, their old rows are replaced, not duplicated.
  */
 
-var RESPONSE_HEADERS = [
-  "Submitted", "Submitted by", "Email", "Phone", "Party size", "Guest names",
-  "Fri count", "Sat count", "Lodging", "Getting to the Ranch", "Variety show", "Notes"
-];
-var GUEST_HEADERS = ["Submitted", "Name", "Party contact", "Friday", "Saturday", "Not attending", "Dietary", "Lodging", "Getting to the Ranch"];
-var TALENT_HEADERS = ["Submitted", "Contact", "Email", "Interest", "Performers", "Description"];
+// ---- Settings -------------------------------------------------------------
+var SITE_URL = "https://henandbean.com";  // where the site lives (no trailing slash)
+var NOTIFY_EMAIL = "";                    // blank = the Google account that owns this sheet
+var NOTIFY_ME = true;                     // email you on every new or changed RSVP
+var EMAIL_GUESTS = true;                  // email guests their confirmation + edit link
+// ---------------------------------------------------------------------------
+
+var RESPONSE_HEADERS = ["First sent", "Last updated", "Submitted by", "Email", "Phone", "Party size", "Guest names",
+  "Fri count", "Sat count", "Lodging", "Getting to the Ranch", "Variety show", "Notes", "Edit link", "Token", "Raw"];
+var GUEST_HEADERS = ["Updated", "Name", "Party contact", "Friday", "Saturday", "Not attending", "Dietary", "Lodging", "Getting to the Ranch", "Token"];
+var VARIETY_HEADERS = ["Updated", "Contact", "Email", "Interest", "Performers", "Description", "A/V needs", "Token"];
+var TOKEN_COL = { Responses: 15, Guests: 10, Variety: 8 };
 
 function doPost(e) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
   try {
-    var data = JSON.parse(e.parameter.payload);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var now = new Date();
-    var guests = data.guests || [];
-    var count = function (key) { return guests.filter(function (g) { return g[key]; }).length; };
-
-    sheet_(ss, "Responses", RESPONSE_HEADERS).appendRow([
-      now, data.submitted_by, data.email, data.phone, guests.length,
-      guests.map(function (g) { return g.name; }).join(", "),
-      count("friday"), count("saturday"),
-      data.lodging, data.transport, data.talent, data.notes
-    ]);
-
-    var gs = sheet_(ss, "Guests", GUEST_HEADERS);
-    guests.forEach(function (g) {
-      gs.appendRow([now, g.name, data.submitted_by, !!g.friday, !!g.saturday, !!g.none, g.dietary, data.lodging, data.transport]);
-    });
-
-    if (data.talent && data.talent !== "No") {
-      sheet_(ss, "Talent", TALENT_HEADERS).appendRow([
-        now, data.submitted_by, data.email, data.talent, data.act_people, data.act_desc
-      ]);
-    }
-
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    var action = e.parameter.action || "save";
+    var data = JSON.parse(e.parameter.payload || "{}");
+    if (action === "get") return json_(get_(data));
+    if (action === "resend") return json_(resend_(data));
+    return json_(save_(data));
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    lock.releaseLock();
+    return json_({ ok: false, error: String(err) });
   }
 }
 
-// Visiting the web app URL in a browser shows this, which is a quick way to confirm it's live.
+// Visiting the web app URL in a browser shows this: a quick way to confirm it's live.
 function doGet() {
   return ContentService.createTextOutput("Gina & David RSVP endpoint is running.");
+}
+
+// ---- save (new or update) --------------------------------------------------
+function save_(raw) {
+  var data = tidy_(raw);
+  if (!data.guests.length || !/^\S+@\S+\.\S+$/.test(data.email)) return { ok: false, error: "missing name or email" };
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var responses = sheet_(ss, "Responses", RESPONSE_HEADERS);
+    var now = new Date();
+    var row = data.token ? findRow_(responses, TOKEN_COL.Responses, data.token) : 0;
+    var isUpdate = row > 0;
+    var token = isUpdate ? data.token : Utilities.getUuid();
+    var firstSent = isUpdate ? responses.getRange(row, 1).getValue() : now;
+    var link = SITE_URL + "/rsvp.html?edit=" + token;
+    data.token = token;
+
+    var count = function (key) { return data.guests.filter(function (g) { return g[key]; }).length; };
+    var values = [firstSent, now, data.submitted_by, data.email, data.phone, data.guests.length,
+      data.guests.map(function (g) { return g.name; }).join(", "),
+      count("friday"), count("saturday"), data.lodging, data.transport, data.talent, data.notes,
+      link, token, JSON.stringify(data)].map(safe_);
+    if (isUpdate) responses.getRange(row, 1, 1, values.length).setValues([values]);
+    else responses.appendRow(values);
+
+    var guests = sheet_(ss, "Guests", GUEST_HEADERS);
+    removeRows_(guests, TOKEN_COL.Guests, token);
+    data.guests.forEach(function (g) {
+      guests.appendRow([now, g.name, data.submitted_by, g.friday, g.saturday, g.none, g.dietary, data.lodging, data.transport, token].map(safe_));
+    });
+
+    var variety = sheet_(ss, "Variety", VARIETY_HEADERS);
+    removeRows_(variety, TOKEN_COL.Variety, token);
+    if (data.talent !== "No") {
+      variety.appendRow([now, data.submitted_by, data.email, data.talent, data.act_people, data.act_desc, data.av_needs, token].map(safe_));
+    }
+  } finally {
+    lock.releaseLock();
+  }
+
+  // Email after the sheet is safely written. A mail hiccup never loses an RSVP.
+  try { if (NOTIFY_ME) notifyOwner_(data, isUpdate); } catch (err) {}
+  try { if (EMAIL_GUESTS) emailGuest_(data, link, isUpdate); } catch (err) {}
+  return { ok: true, token: token };
+}
+
+// ---- reopen an RSVP for editing ---------------------------------------------
+function get_(q) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Responses");
+  var row = sh && q.token ? findRow_(sh, TOKEN_COL.Responses, String(q.token)) : 0;
+  if (!row) return { ok: false };
+  var data = JSON.parse(sh.getRange(row, 16).getValue());
+  var updated = sh.getRange(row, 2).getValue();
+  return { ok: true, data: data, updated: updated instanceof Date ? updated.toISOString() : "" };
+}
+
+// ---- lost link: email it again. Never says whether the email was found. ------
+function resend_(q) {
+  var email = String(q.email || "").trim().toLowerCase();
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Responses");
+  if (!sh || !/^\S+@\S+\.\S+$/.test(email)) return { ok: true };
+  var rows = sh.getDataRange().getValues();
+  for (var i = rows.length - 1; i >= 1; i--) {
+    if (String(rows[i][3]).trim().toLowerCase() === email) {
+      MailApp.sendEmail(email, "Your RSVP link for Gina & David's wedding",
+        "Here's the link to see or change your RSVP:\n\n" + rows[i][13] + "\n\nSee you at the Ranch!\nGina & David");
+      break;
+    }
+  }
+  return { ok: true };
+}
+
+// ---- emails -----------------------------------------------------------------
+function summary_(d) {
+  var lines = d.guests.map(function (g) {
+    var days = g.none ? "can't make it" : [g.friday ? "Friday" : "", g.saturday ? "Saturday" : ""].filter(String).join(" + ");
+    return "  " + g.name + ": " + days + (g.dietary ? " (" + g.dietary + ")" : "");
+  });
+  lines.push("", "Staying: " + (d.lodging || "not answered"), "Getting to the Ranch: " + (d.transport || "not answered"));
+  lines.push("Variety show: " + (d.talent === "No" ? "cheering" : d.talent + (d.act_desc ? ", " + d.act_desc : "")));
+  if (d.talent !== "No" && d.av_needs) lines.push("A/V needs: " + d.av_needs);
+  if (d.notes) lines.push("Notes: " + d.notes);
+  return lines.join("\n");
+}
+
+function notifyOwner_(d, isUpdate) {
+  var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+  var coming = d.guests.filter(function (g) { return !g.none; }).length;
+  MailApp.sendEmail(to, (isUpdate ? "RSVP changed: " : "New RSVP: ") + d.submitted_by + " (" + coming + " coming)",
+    summary_(d) + "\n\nFrom: " + d.submitted_by + " <" + d.email + ">" + (d.phone ? " " + d.phone : "") +
+    "\n\nAll RSVPs: " + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+}
+
+function emailGuest_(d, link, isUpdate) {
+  MailApp.sendEmail(d.email, (isUpdate ? "Your updated RSVP" : "Your RSVP") + " for Gina & David's wedding",
+    "Thanks, " + d.submitted_by + "! Here's what we have for you:\n\n" + summary_(d) +
+    "\n\nNeed to change something? This link opens your RSVP:\n" + link +
+    "\n\nSee you at the Ranch!\nGina & David");
+}
+
+// ---- helpers ----------------------------------------------------------------
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function sheet_(ss, name, headers) {
@@ -66,4 +159,40 @@ function sheet_(ss, name, headers) {
     sh.getRange(1, 1, 1, headers.length).setFontWeight("bold");
   }
   return sh;
+}
+
+function findRow_(sh, col, token) {
+  var last = sh.getLastRow();
+  if (last < 2) return 0;
+  var vals = sh.getRange(2, col, last - 1, 1).getValues();
+  for (var i = 0; i < vals.length; i++) if (vals[i][0] === token) return i + 2;
+  return 0;
+}
+
+function removeRows_(sh, col, token) {
+  var last = sh.getLastRow();
+  if (last < 2) return;
+  var vals = sh.getRange(2, col, last - 1, 1).getValues();
+  for (var i = vals.length - 1; i >= 0; i--) if (vals[i][0] === token) sh.deleteRow(i + 2);
+}
+
+// Keep only the fields we expect, as plain text of a sane length.
+function tidy_(raw) {
+  var s = function (v, n) { return String(v == null ? "" : v).trim().slice(0, n || 300); };
+  var d = {
+    token: s(raw.token, 60), submitted_by: s(raw.submitted_by), email: s(raw.email), phone: s(raw.phone, 40),
+    lodging: s(raw.lodging, 60), transport: s(raw.transport, 60),
+    talent: ["Yes", "Maybe"].indexOf(raw.talent) >= 0 ? raw.talent : "No",
+    act_people: s(raw.act_people), act_desc: s(raw.act_desc, 2000), av_needs: s(raw.av_needs, 2000), notes: s(raw.notes, 2000),
+    guests: []
+  };
+  (Array.isArray(raw.guests) ? raw.guests : []).slice(0, 12).forEach(function (g) {
+    if (g && s(g.name)) d.guests.push({ name: s(g.name), dietary: s(g.dietary), friday: !!g.friday, saturday: !!g.saturday, none: !!g.none });
+  });
+  return d;
+}
+
+// Text that starts with = + - @ would be read by Sheets as a formula. Store it as plain text.
+function safe_(v) {
+  return typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : v;
 }
