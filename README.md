@@ -1,4 +1,4 @@
-# Hen & Bean: Gina & David's wedding site
+# Gina & David's wedding site
 
 Live at **henandbean.com** (unlisted: search engines are asked not to index it).
 
@@ -8,21 +8,23 @@ Plain HTML, CSS and a little JavaScript. No build step: edit a file, commit, and
 
 | What | File |
 | --- | --- |
-| Pages | `index.html`, `story.html`, `details.html`, `travel.html`, `show.html`, `faq.html`, `registry.html`, `rsvp.html` |
+| Pages | `index.html`, `story.html`, `venue.html`, `schedule.html`, `travel.html`, `show.html`, `faq.html`, `registry.html`, `rsvp.html` |
 | Colors, fonts, all styling | `assets/css/style.css` (palette is at the top) |
-| Placeholder images | `assets/img/placeholders/` |
+| Photos | `assets/img/photos/` |
+| Ranch map | `assets/img/ranch-map.jpg` |
+| Fonts (hand lettering and Garamond, open licensed) | `assets/fonts/` |
 | RSVP endpoint setting | `assets/js/config.js` |
 | RSVP → Google Sheets script | `apps-script/Code.gs` |
 
-Anything still to fill in is wrapped in `<span class="todo">…</span>`, which shows up with a striped highlight. Search for `todo` to find them all.
+Anything still to fill in is wrapped in `<span class="todo">…</span>`, which shows up in orange with a dashed underline. Photo spots still waiting for an image are `<div class="ph">` boxes with a dashed outline. Search for `todo` to find them all.
 
-## Swapping in real photos
+## Swapping photos
 
-Each placeholder is labeled with its file name and ideal size, e.g. `story-1.svg · 800×1000`. Drop your photo into `assets/img/photos/` and change the `src` in the HTML from `assets/img/placeholders/story-1.svg` to `assets/img/photos/your-photo.jpg`. Keep photos under ~400 KB each (export at about 1600px on the long side).
+Drop a photo into `assets/img/photos/` and change the file name in the page's `<img src="assets/img/photos/...">`. Keep photos under ~500 KB each (export at about 1600px on the long side).
 
 ## Set up the RSVP sheet (one time, ~15 minutes)
 
-1. Create a new Google Sheet in your account called **Hen & Bean RSVPs**.
+1. Create a new Google Sheet in your account called **Wedding RSVPs**.
 2. In the sheet: **Extensions → Apps Script**. Delete what's there and paste in all of `apps-script/Code.gs`. Click Save.
 3. Click **Deploy → New deployment**. Click the gear and choose **Web app**.
    - Execute as: **Me**

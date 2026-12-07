@@ -72,15 +72,10 @@
       email: (fd.get("email") || "").trim(),
       phone: (fd.get("phone") || "").trim(),
       lodging: fd.get("lodging") || "",
-      arrival: fd.get("arrival") || "",
-      flying: fd.get("flying") || "",
-      flight: fd.get("flight") || "",
-      shuttles: fd.getAll("shuttles").join("; "),
+      transport: fd.get("transport") || "",
       talent: fd.get("talent") || "No",
-      act_type: fd.get("act_type") || "",
       act_people: fd.get("act_people") || "",
       act_desc: fd.get("act_desc") || "",
-      song: fd.get("song") || "",
       notes: fd.get("notes") || "",
       guests: guests
     };
@@ -88,10 +83,10 @@
 
   function validate(data) {
     if (data.guests.some(function (g) { return !g.name; })) return "Please add a name for each person.";
-    if (data.guests.some(function (g) { return !(g.friday || g.saturday || g.sunday || g.none); }))
+    if (data.guests.some(function (g) { return !(g.friday || g.saturday || g.none); }))
       return "Please pick at least one event (or “Can't make it”) for each person.";
     if (!/^\S+@\S+\.\S+$/.test(data.email)) return "Please add an email so we can send updates.";
-    if (!data.submitted_by) return "Please add your name at the bottom.";
+    if (!data.submitted_by) return "Please add your name.";
     return "";
   }
 
@@ -129,7 +124,7 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "Send RSVP";
         statusEl.classList.add("error");
-        statusEl.textContent = "Something went wrong sending your RSVP. Please try again, or email hello@henandbean.com.";
+        statusEl.textContent = "Something went wrong sending your RSVP. Please try again, or text us.";
       });
   });
 })();
