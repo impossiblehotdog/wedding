@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<defs><pattern id="q" width="150" height="150" patternUnits="userSpaceOnUse">
+<rect width="150" height="150" fill="#f3cf4e"/>
+<rect x="60.0" width="30.0" height="150" fill="#d6e2b0" opacity=".55"/>
+<rect y="60.0" width="150" height="30.0" fill="#6e3b26" opacity=".45"/>
+</pattern></defs>
+<rect width="1000" height="600" fill="url(#q)"/>
+<rect x="100.0" y="252.0" width="800.0" height="96" rx="48" fill="#fffaf0" stroke="#3f2418" stroke-width="3"/>
+<text x="500.0" y="310.0" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="25" fill="#3f2418">Illustration: map, SEA to Ellensburg</text>
+<text x="500.0" y="572" text-anchor="middle" font-family="sans-serif" font-size="18" letter-spacing="3" fill="#3f2418" opacity=".7">travel-1.svg · 1000×600</text>
+</svg>
