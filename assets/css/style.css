@@ -332,3 +332,5 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .photo-band a { color: #f6dfb0; }
 .photo-band .todo { color: #ffd2b3; border-color: #ffd2b3; }
 .photo-band p, .photo-band li { text-shadow: 0 1px 8px rgba(0, 0, 0, .3); }
+.photo-band.pines { background-color: #2f3a2a; background-position: center 45%; }
+.photo-band.pines::before { background: linear-gradient(180deg, rgba(18, 24, 16, .66) 0%, rgba(18, 24, 16, .62) 50%, rgba(14, 16, 12, .8) 100%); }
