@@ -295,3 +295,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .lookup summary::-webkit-details-marker { display: none; }
 .lookup summary::after { content: " +"; }
 .lookup[open] summary::after { content: " –"; }
+.strip.three { grid-template-columns: repeat(3, 1fr); max-width: 860px; margin: 0 auto; }
+@media (max-width: 620px) { .strip.three { grid-template-columns: 1fr 1fr; } .strip.three .print:last-child { display: none; } }
+.qa { padding: 34px 0; border-bottom: 1px dotted var(--ink-soft); }
+.qa:last-child { border-bottom: 0; }
+.qa h2 { font-size: clamp(2.2rem, 5vw, 3rem); }
+.qa .lede { margin-bottom: 0; }
+.video-slot { max-width: 640px; aspect-ratio: 16 / 9; }
