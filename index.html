@@ -3,130 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Unlisted: ask search engines not to index the site -->
   <meta name="robots" content="noindex, nofollow">
   <title>Home · Gina &amp; David · May 15, 2027</title>
-  <meta name="claude:search" content="A wedding website for a May weekend at a ranch outside Ellensburg, Washington, with pages for the venue and its hand-drawn map, the schedule, travel and lodging, a variety show, FAQs, registry and RSVP. Hand-lettered brush headings on off-white paper with ink line details and canyon landscape photos.">
+  <meta name="claude:search" content="A wedding website for a May weekend at a ranch outside Ellensburg, Washington, with pages for the venue and its hand-drawn map, the schedule, travel and lodging, a variety show, FAQs, registry and RSVP. Large serif capitals on off-white paper with edge-to-edge photos, and the hand-lettered invitation in a pop-up.">
   <meta name="description" content="Gina and David are getting married outside of Ellensburg, Washington on May 15, 2027.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="page-index">
   <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html">Gina &amp; David</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-      <ul class="nav" id="nav">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="venue.html">The Ranch</a></li>
-        <li><a href="details.html">Details</a></li>
-        <li><a href="show.html">Variety Show</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="rsvp.html" class="nav-rsvp">RSVP</a></li>
-      </ul>
+    <div class="top">
+      <a class="wm wm-a" href="index.html" aria-label="Gina and David, home">Gina <i>&amp;</i><span class="rest"> David</span></a>
+      <div class="bar">
+        <ul class="nav" id="nav"><li><a href="venue.html">The Ranch</a></li><li><a href="details.html">Details</a></li><li><a href="show.html">Variety Show</a></li><li><a href="faq.html">FAQ</a></li><li><a href="rsvp.html">RSVP</a></li></ul>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
     </div>
+    <a class="wm wm-b" href="index.html" aria-hidden="true" tabindex="-1">David</a>
   </header>
 
   <main>
-    <section class="hero">
-      <img src="assets/img/photos/canyon-sunset.jpg" alt="Sagebrush and the Kittitas Valley at sunset, seen from the canyon">
-      <div class="hero-text">
-        <h1>Gina &amp; David</h1>
-        <span class="getting">are getting</span>
-        <div class="married"><span class="stroke">Married</span></div>
-        <p class="where"><small>Outside of Ellensburg, WA</small>May 15th 2027</p>
-        <div class="btn-row" style="justify-content:center"><a class="btn light" href="rsvp.html">RSVP</a><a class="btn ghost light" href="details.html">The details</a></div>
+    <section class="hero-b">
+      <figure class="hb-left"><img src="assets/img/photos/canyon-sunset.jpg" alt="Sagebrush and the Kittitas Valley at sunset, seen from the canyon"></figure>
+      <figure class="hb-right"><img src="assets/img/photos/hike-hills.jpg" alt="Gina and David on a hike in the sagebrush hills above the canyon" style="object-position:57% 50%"></figure>
+    </section>
+
+    <section class="slogan">
+      <div class="col">
+        <h1 class="reveal">Gina &amp; David are getting married<br><i>May 15th, 2027, outside of Ellensburg</i></h1>
+        <div class="btn-row"><a class="btn" href="rsvp.html">RSVP</a><a class="btn" href="details.html">The details</a><button class="btn" type="button" data-open-invite>See the invitation</button></div>
       </div>
     </section>
 
-    <section class="invite" style="padding-bottom:clamp(36px,5vw,64px)">
-      <div class="wrap">
-        <div class="invite-art">
-          <img class="l-names reveal" src="assets/img/lettering/names.png" alt="Gina and David">
-          <img class="l-delighted reveal" src="assets/img/lettering/delighted.png" alt="are delighted to invite you to their">
-          <div class="tree-row">
-            <img class="l-tree grow" src="assets/img/lettering/tree.png" alt="Ink drawing of the ponderosa pine in the Meadow">
-            <img class="l-may reveal" src="assets/img/lettering/may15.png" alt="May 15th">
-            <img class="l-year reveal" src="assets/img/lettering/y2027.png" alt="2027">
+    <section class="pair">
+      <figure class="shot p-left reveal"><img src="assets/img/photos/us-kiss.jpg" alt="Black and white photo of Gina kissing David on the cheek" loading="lazy"></figure>
+      <figure class="shot p-right low reveal"><img src="assets/img/photos/us-glacier.jpg" alt="Gina and David in red jackets and helmets, straddling a crevasse on a glacier" loading="lazy"></figure>
+    </section>
+
+    <section class="text-b">
+      <div class="col">
+        <h2 class="reveal">The weekend</h2>
+        <div class="events">
+          <div class="reveal">
+            <span class="caps">Friday, May 14 · 5 to 9pm</span>
+            <h3>Welcome &amp; Variety Show</h3>
+            <p>In the backyard at Kittitas Cafe. A light dinner is provided, dress is dressy casual, and the stage is yours if you want it.</p>
+            <a class="btn sm" href="show.html">Call for acts</a>
           </div>
-          <img class="l-wedding reveal" src="assets/img/lettering/wedding.png" alt="Wedding">
-          <img class="l-ceremony reveal" src="assets/img/lettering/ceremony.png" alt="Ceremony in the Meadow">
-          <img class="l-followed reveal" src="assets/img/lettering/followed.png" alt="followed by">
-          <img class="l-ddd reveal" src="assets/img/lettering/ddd.png" alt="Dinner! Drinks! Dancing!">
-          <img class="l-elkhorn reveal" src="assets/img/lettering/elkhorn.png" alt="Elkhorn Ranch">
+          <div class="reveal">
+            <span class="caps">Saturday, May 15 · arrive by 3pm</span>
+            <h3>The Wedding</h3>
+            <p>At the Ranch. Arrive by 3 for cocktail hour with the couple before the stroll to the Meadow for the 4pm ceremony.</p>
+            <a class="btn sm" href="details.html#schedule">Full schedule</a>
+          </div>
         </div>
       </div>
+      <div class="doodles"><div class="doodle l" role="img" aria-label="Space for a drawing: Freyja"><div>Freyja<small>drawing to come</small></div></div><div class="doodle r" role="img" aria-label="Space for a drawing: ranch dog friend"><div>ranch dog friend<small>drawing to come</small></div></div></div>
     </section>
 
-    <div class="trio-break">
-      <div class="wrap trio">
-        <figure class="print "><img src="assets/img/photos/us-canyon.jpg" alt="Gina and David laughing in front of a red canyon wall" loading="lazy"></figure>
-        <figure class="print r"><img src="assets/img/photos/us-glacier.jpg" alt="Gina and David in red jackets and helmets, straddling a crevasse on a glacier" loading="lazy"></figure>
-        <figure class="print "><img src="assets/img/photos/us-kiss.jpg" alt="Black and white photo of Gina kissing David on the cheek" loading="lazy"></figure>
+    <section class="pair flip">
+      <figure class="shot p-right up reveal"><img src="assets/img/photos/apples.jpg" alt="Red apples on the tree in the orchard" loading="lazy"></figure>
+      <figure class="shot p-left reveal"><img src="assets/img/photos/ponderosa.jpg" alt="A tall ponderosa pine in the meadow" loading="lazy"></figure>
+    </section>
+
+    <section class="text-b">
+      <div class="col">
+        <h2 class="reveal">The Ranch</h2>
+        <p>A private home in a canyon near Ellensburg, about two hours from Seattle.</p>
+        <p>We're looking forward to a relaxed and playful weekend in the country with our people!</p>
+        <div class="btn-row"><a class="btn" href="venue.html">See the map</a></div>
+      </div>
+    </section>
+
+    <section class="pair">
+      <figure class="shot p-left wide reveal"><img src="assets/img/photos/meadow.jpg" alt="Sagebrush and pines in the meadow" loading="lazy"></figure>
+      <figure class="shot p-right low reveal"><img src="assets/img/photos/pine-floor.jpg" alt="Pine needles and cones on the ground under the ponderosas" loading="lazy"></figure>
+    </section>
+
+    <section class="sec-b">
+      <h2 class="reveal">Coming from out of town</h2>
+      <div class="cols three ruled">
+        <div class="reveal"><h3>Flying in</h3><p>Seattle-Tacoma International Airport (SEA) is about a 2.5 hour drive from the venue, and the easiest airport for most people.</p><a class="btn sm" href="details.html#getting-here">Flights and driving</a></div>
+        <div class="reveal"><h3>Where to stay</h3><p>TownePlace Suites and Hotel Windrow in Ellensburg, or one of the plenty of Airbnbs in and around town. A few helper folks are welcome to tent camp at the Ranch.</p><a class="btn sm" href="details.html#stay">Where to stay</a></div>
+        <div class="reveal"><h3>Getting to the Ranch</h3><p>There is no parking directly at the house, so we've hired a shuttle. Hop on downtown, or drive to the Ranch Gate and hop on the shuttle from there.</p><a class="btn sm" href="details.html#ranch-shuttle">Shuttle and parking</a></div>
+      </div>
+    </section>
+
+    <section class="text-b reply">
+      <div class="col">
+        <span class="caps">Kindly reply by</span>
+        <h2 class="reveal">April 1, 2027<br><i>because we&rsquo;re April Fools for love</i></h2>
+        <div class="btn-row"><a class="btn" href="rsvp.html">RSVP</a></div>
+      </div>
+    </section>
+
+    <div class="popup" id="invite" role="dialog" aria-modal="true" aria-label="The invitation" hidden>
+      <div class="popupframe">
+        <button class="close" type="button" aria-label="Close the invitation">&times;</button>
+        <div class="invite-art">
+          <img class="l-names" src="assets/img/lettering/names.png" alt="Gina and David">
+          <img class="l-delighted" src="assets/img/lettering/delighted.png" alt="are delighted to invite you to their">
+          <div class="tree-row">
+            <img class="l-tree" src="assets/img/lettering/tree.png" alt="Ink drawing of the ponderosa pine in the Meadow">
+            <img class="l-may" src="assets/img/lettering/may15.png" alt="May 15th">
+            <img class="l-year" src="assets/img/lettering/y2027.png" alt="2027">
+          </div>
+          <img class="l-wedding" src="assets/img/lettering/wedding.png" alt="Wedding">
+          <img class="l-ceremony" src="assets/img/lettering/ceremony.png" alt="Ceremony in the Meadow">
+          <img class="l-followed" src="assets/img/lettering/followed.png" alt="followed by">
+          <img class="l-ddd" src="assets/img/lettering/ddd.png" alt="Dinner! Drinks! Dancing!">
+          <img class="l-elkhorn" src="assets/img/lettering/elkhorn.png" alt="Elkhorn Ranch">
+        </div>
+        <div class="popup-links"><a class="btn" href="rsvp.html">RSVP</a><a class="btn" href="details.html">The details</a></div>
       </div>
     </div>
-
-    <section class="band-deep after-trio">
-      <div class="wrap">
-        <div class="with-doodle" style="margin-bottom:34px">
-          <div class="doodle l" role="img" aria-label="Space for a drawing: Freyja"><div>Freyja<small>drawing to come</small></div></div>
-          <div class="center"><h2 style="margin:0"><span class="stroke">The weekend</span></h2></div>
-          <div class="doodle r" role="img" aria-label="Space for a drawing: ranch dog friend"><div>ranch dog friend<small>drawing to come</small></div></div>
-        </div>
-        <div class="cols">
-          <div class="box reveal">
-            <span class="caps">Friday, May 14 · 5 to 9pm</span>
-            <h3 style="margin-top:8px">Welcome &amp; Variety Show</h3>
-            <p>In the backyard at Kittitas Cafe. A light dinner is provided, dress is dressy casual, and the stage is yours if you want it.</p>
-            <a href="show.html">Call for acts</a>
-          </div>
-          <div class="box reveal">
-            <span class="caps">Saturday, May 15 · arrive by 3pm</span>
-            <h3 style="margin-top:8px">The Wedding</h3>
-            <p>At the Ranch. Snacks and drinks when you arrive, a 4pm ceremony in the Meadow, then dinner, dancing and s'mores at the fire pits.</p>
-            <a href="details.html#schedule">Full schedule</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap split">
-        <div><figure class="print wide"><img src="assets/img/photos/hike-hills.jpg" alt="Gina and David on a hike in the sagebrush hills above the canyon" loading="lazy"></figure></div>
-        <div class="reveal">
-          <span class="caps">The venue</span>
-          <h2 style="margin-top:10px">The Ranch</h2>
-          <p class="lede">A private home in a canyon near Ellensburg, about two hours from Seattle.</p>
-          <p>We're looking forward to a relaxed and playful weekend in the country with our people!</p>
-          <div class="btn-row"><a class="btn" href="venue.html">See the map</a><a class="btn ghost" href="details.html#getting-here">Getting there</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section style="padding-top:0">
-      <div class="wrap">
-        <div class="strip three wide3">
-          <figure class="print "><img src="assets/img/photos/ponderosa.jpg" alt="A tall ponderosa pine in the meadow" loading="lazy"><figcaption>the ceremony tree</figcaption></figure>
-          <figure class="print "><img src="assets/img/photos/meadow.jpg" alt="Sagebrush and pines in the meadow" loading="lazy"><figcaption>the Meadow</figcaption></figure>
-          <figure class="print "><img src="assets/img/photos/apples.jpg" alt="Red apples on the tree in the orchard" loading="lazy"><figcaption>The Orchard</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="band-dusk center">
-      <div class="wrap">
-        <span class="caps">Kindly reply by</span>
-        <h2 style="margin-top:10px">April 1, 2027</h2>
-        <p class="script">because we&rsquo;re April Fools for love</p>
-        <div class="btn-row"><a class="btn light" href="rsvp.html">RSVP</a></div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <img class="tree-mark grow" src="assets/img/lettering/tree.png" alt="" style="filter:invert(1) brightness(.92)">
+      <img class="tree-mark grow" src="assets/img/lettering/tree.png" alt="">
       <nav><a href="index.html">Home</a> <a href="venue.html">The Ranch</a> <a href="details.html">Details</a> <a href="show.html">Variety Show</a> <a href="faq.html">FAQ</a> <a href="faq.html#registry">Registry</a> <a href="rsvp.html">RSVP</a></nav>
     </div>
   </footer>

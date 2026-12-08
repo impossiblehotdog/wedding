@@ -29,6 +29,8 @@ async def main():
             pg.on("pageerror", lambda e: errs.append(str(e)))
             for f in PAGES:
                 await pg.goto(f"file://{ROOT}/{f}.html", wait_until="load"); await settle(pg)
+                # close the invitation pop-up on the home page so the page shows
+                await pg.evaluate("var c = document.querySelector('.popup .close'); if (c) c.click()"); await pg.wait_for_timeout(500)
                 await pg.screenshot(path=os.path.join(OUT, f"{f}-{name}.png"), full_page=True)
                 over = await pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
                 if over > 0: print(f"{name} {f}: content is {over}px wider than the screen")

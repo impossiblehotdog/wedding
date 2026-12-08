@@ -3,40 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Unlisted: ask search engines not to index the site -->
   <meta name="robots" content="noindex, nofollow">
   <title>RSVP · Gina &amp; David · May 15, 2027</title>
   <meta name="description" content="Gina and David are getting married outside of Ellensburg, Washington on May 15, 2027.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="page-rsvp">
   <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html">Gina &amp; David</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-      <ul class="nav" id="nav">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="venue.html">The Ranch</a></li>
-        <li><a href="details.html">Details</a></li>
-        <li><a href="show.html">Variety Show</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="rsvp.html" aria-current="page" class="nav-rsvp">RSVP</a></li>
-      </ul>
+    <div class="top">
+      <a class="wm wm-a" href="index.html" aria-label="Gina and David, home">Gina <i>&amp;</i><span class="rest"> David</span></a>
+      <div class="bar">
+        <ul class="nav" id="nav"><li><a href="venue.html">The Ranch</a></li><li><a href="details.html">Details</a></li><li><a href="show.html">Variety Show</a></li><li><a href="faq.html">FAQ</a></li><li><a href="rsvp.html" aria-current="page">RSVP</a></li></ul>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
     </div>
+    <a class="wm wm-b" href="index.html" aria-hidden="true" tabindex="-1">David</a>
   </header>
 
   <main>
-    <section class="page-top">
-      <div class="wrap">
+    <section class="open-b">
+      <div class="ob-text"><div class="col">
         <span class="caps">RSVP</span>
-        <h1><span class="stroke">Will you join us?</span></h1>
-        <p class="lede">One form per household. Please reply by April 1, 2027.</p>
-      </div>
-    </section>
-    <section style="padding-top:16px">
-      <div class="wrap">
-        <div style="max-width:220px;margin:0 auto 40px"><figure class="print r"><img src="assets/img/photos/us-eggs.jpg" alt="Two hard-boiled eggs with doodled faces of David and Gina, about to kiss" loading="lazy"></figure></div>
+        <h1>Will you join us?</h1>
+        <p>One form per household. Please reply by April 1, 2027.</p>
+        <div class="rsvp-b">
         <div class="form-card">
           <div class="box hidden" id="editing-note" style="margin-bottom:36px">
             <h3>Welcome back</h3>
@@ -48,7 +39,7 @@
             <p>Your confirmation email has a personal link that opens your RSVP. If you can't find it, enter the email you used and we'll send the link again.</p>
             <form id="lookup-form" class="row" style="align-items:end" novalidate>
               <div><label for="lookup-email">Email</label><input type="email" id="lookup-email" autocomplete="email"></div>
-              <div><button class="btn ghost" type="submit">Email me my link</button></div>
+              <div><button class="btn" type="submit">Email me my link</button></div>
             </form>
             <p class="form-status" id="lookup-status" role="status"></p>
           </details>
@@ -59,7 +50,7 @@
             <legend>Who's joining?</legend>
             <p class="field-help">Add everyone you're replying for, and mark which days each person will be there.</p>
             <div id="guests"></div>
-            <button type="button" class="btn ghost" id="add-guest">+ Add another person</button>
+            <button type="button" class="btn" id="add-guest">+ Add another person</button>
           </fieldset>
 
           <fieldset>
@@ -144,16 +135,18 @@
           <p class="form-status" id="form-status" role="status"></p>
         </form>
 
-        <div class="form-card center hidden" id="rsvp-thanks">
+        <div class="form-card hidden" id="rsvp-thanks">
           <div class="with-doodle" style="margin-bottom:10px"><div class="doodle sm l" role="img" aria-label="Space for a drawing: Freyja"><div>Freyja<small>drawing to come</small></div></div><div class="doodle sm r" role="img" aria-label="Space for a drawing: ranch dog friend"><div>ranch dog friend<small>drawing to come</small></div></div></div>
           <p class="script">yeehaw!</p>
           <h2>Thank you</h2>
           <p class="lede" id="thanks-note">We got your RSVP.</p>
-          <div class="btn-row"><a class="btn" href="details.html">See the details</a><a class="btn ghost" href="rsvp.html">Change my RSVP</a></div>
+          <div class="btn-row"><a class="btn" href="details.html">See the details</a><a class="btn" href="rsvp.html">Change my RSVP</a></div>
         </div>
-      </div>
+      
+        </div>
+      </div></div>
+      <figure class="ob-photo"><img src="assets/img/photos/us-eggs.jpg" alt="Two hard-boiled eggs with doodled faces of David and Gina, about to kiss"></figure>
     </section>
-
     <template id="guest-template">
       <div class="guest">
         <div class="guest-head"><h4>Guest</h4><button type="button" class="remove-guest">Remove</button></div>
@@ -173,7 +166,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <img class="tree-mark grow" src="assets/img/lettering/tree.png" alt="" style="filter:invert(1) brightness(.92)">
+      <img class="tree-mark grow" src="assets/img/lettering/tree.png" alt="">
       <nav><a href="index.html">Home</a> <a href="venue.html">The Ranch</a> <a href="details.html">Details</a> <a href="show.html">Variety Show</a> <a href="faq.html">FAQ</a> <a href="faq.html#registry">Registry</a> <a href="rsvp.html">RSVP</a></nav>
     </div>
   </footer>

@@ -34,20 +34,33 @@ document.documentElement.classList.add("js");
   items.forEach(function (el) { io.observe(el); });
 })();
 
-// The home photo drifts more slowly than the page
+// Style preview B: the big split wordmark settles into a slim bar once you scroll
 (function () {
-  var hero = document.querySelector(".hero");
-  if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var img = hero.querySelector("img"), text = hero.querySelector(".hero-text"), ticking = false;
-  function move() {
-    var y = window.scrollY;
-    if (y < hero.offsetHeight) {
-      img.style.transform = "translateY(" + (y * 0.22) + "px)";
-      text.style.transform = "translateY(" + (y * -0.12) + "px)";
-    }
+  var hero = document.querySelector(".hero-b"), ticking = false;
+  function check() {
+    var limit = hero ? hero.offsetHeight * 0.55 : 40;
+    document.body.classList.toggle("scrolled", window.scrollY > limit);
     ticking = false;
   }
   window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(move); }
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
   }, { passive: true });
+  check();
+})();
+
+// The invitation pop-up on the home page
+(function () {
+  var pop = document.getElementById("invite");
+  if (!pop) return;
+  var last = null;
+  function open(e) { last = document.activeElement; pop.hidden = false; requestAnimationFrame(function () { pop.classList.add("on"); }); if (e) pop.querySelector(".close").focus({ preventScroll: true }); }
+  function close() { pop.classList.remove("on"); setTimeout(function () { pop.hidden = true; }, 350); if (last && last.focus) last.focus({ preventScroll: true }); }
+  pop.querySelector(".close").addEventListener("click", close);
+  pop.addEventListener("click", function (e) { if (e.target === pop) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) close(); });
+  document.querySelectorAll("[data-open-invite]").forEach(function (b) { b.addEventListener("click", open); });
+  // opens by itself once per visit; the "See the invitation" link brings it back
+  var seen = false;
+  try { seen = sessionStorage.getItem("gd-invite-seen") === "1"; } catch (err) {}
+  if (!seen) { open(); try { sessionStorage.setItem("gd-invite-seen", "1"); } catch (err) {} }
 })();
