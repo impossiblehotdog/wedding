@@ -48,10 +48,10 @@ FAQS = [('Are kids welcome?',
   'connect you.'),
  ('Is there wifi at the venue?', 'Yes, but only near the house, and it may be spotty. There is no wifi, no power and no cell service in the Meadow.'),
  ('What kinds of acts are good for the variety show?',
-  'Musical performances, comedic monologues, skits, bad juggling... no real talent required. Try to keep it around 5 minutes or less. More on the <a '
+  'Musical performances, comedic monologues, skits, bad juggling, dads telling dad jokes... no real talent required. Try to keep things around 5 mins or less. More on the <a '
   "href='show.html'>Variety Show</a> page."),
  ('Is there A/V for the variety show?',
-  "Yes! We even went so far as to hire an A/V guy! Just let us know what you need on your RSVP, and we'll try to make it happen.")]
+  "Yes! We have microphones for sure, but just let us know what you need on your RSVP, and we'll try to make it happen.")]
 
 CRITTERS = ['Elk',
  'Bear',
