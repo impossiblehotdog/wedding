@@ -264,7 +264,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .site-footer .big { font: 700 clamp(2.8rem, 7vw, 4.4rem)/1 var(--brush); margin: 0 0 8px; }
 .site-footer p { margin: 6px 0; }
 .site-footer a { color: #e3c487; }
-.site-footer nav { margin-top: 20px; display: flex; gap: 6px 20px; justify-content: center; flex-wrap: wrap; font: 700 1.45rem var(--brush); }
+.site-footer nav { margin-top: 6px; display: flex; gap: 6px 20px; justify-content: center; flex-wrap: wrap; font: 700 1.45rem var(--brush); }
 .site-footer nav a { color: #ece8dc; text-decoration: none; }
 .site-footer nav a:hover { text-decoration: underline; }
 
