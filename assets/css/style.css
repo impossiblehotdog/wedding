@@ -351,5 +351,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .hosts .lede { margin: 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); }
 .besties { display: flex; align-items: center; gap: 22px; margin-bottom: 1em; }
 .besties .lede { margin: 0; }
-.besties .print { width: clamp(110px, 14vw, 150px); flex: none; }
+.besties .print { width: clamp(150px, 21vw, 240px); flex: none; }
 .besties .print img { aspect-ratio: 3 / 4; }
+.shoe-photo { max-width: 220px; justify-self: center; width: 100%; }
