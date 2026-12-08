@@ -313,3 +313,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .ridge .r-mid { fill: #9aa68a; }
 .ridge .r-front { fill: var(--paper-deep); }
 .ridge .r-line { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.dog-pair { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: center; margin-top: 28px; }
+.dog-pair .print:last-child img { aspect-ratio: auto; }
+@media (max-width: 520px) { .dog-pair { grid-template-columns: 1fr; } }
