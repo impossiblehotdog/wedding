@@ -334,9 +334,13 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .photo-band p, .photo-band li { text-shadow: 0 1px 8px rgba(0, 0, 0, .3); }
 .photo-band.pines { background-color: #2f3a2a; background-position: center 45%; }
 .photo-band.pines::before { background: linear-gradient(180deg, rgba(18, 24, 16, .66) 0%, rgba(18, 24, 16, .62) 50%, rgba(14, 16, 12, .8) 100%); }
-.trio { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; align-items: center; }
-.trio .print img { aspect-ratio: 3 / 4; }
-.trio .print:first-child img { aspect-ratio: 4 / 5; }
+/* Three photos of the two of us, straddling the edge between the invitation and The weekend */
+.trio-break { position: relative; z-index: 2; margin-bottom: clamp(-150px, -11vw, -70px); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 36px); max-width: 960px; align-items: start; }
+.trio .print img { aspect-ratio: 4 / 5; }
+.trio .print:nth-child(2) { margin-top: 18px; }
+.band-deep.after-trio { padding-top: clamp(110px, 15vw, 210px); }
+@media (max-width: 520px) { .trio { gap: 10px; } .trio .print { padding: 6px; } }
 .qa-photo { display: grid; grid-template-columns: 1fr 240px; gap: 32px; align-items: center; }
 .qa-photo .print img { aspect-ratio: 1; }
 @media (max-width: 620px) { .qa-photo { grid-template-columns: 1fr; } .qa-photo .print { max-width: 260px; } }
