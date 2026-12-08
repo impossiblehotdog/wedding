@@ -316,3 +316,19 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .dog-pair { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: center; margin-top: 28px; }
 .dog-pair .print:last-child img { aspect-ratio: auto; }
 @media (max-width: 520px) { .dog-pair { grid-template-columns: 1fr; } }
+
+/* Section laid over a photo, like the home page hero */
+.photo-band { position: relative; color: #fff; background-color: #3e5c97; background-size: cover; background-position: center 30%; background-repeat: no-repeat; padding: clamp(56px, 8vw, 96px) 0 clamp(64px, 9vw, 110px); }
+.photo-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24, 34, 62, .45) 0%, rgba(24, 34, 62, .5) 45%, rgba(18, 20, 16, .72) 100%); }
+.photo-band > * { position: relative; }
+.photo-band .caps { color: rgba(255, 255, 255, .85); }
+.photo-band h1, .photo-band h2 { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .25); }
+.photo-band .band-title { margin-bottom: clamp(36px, 6vw, 64px); }
+.photo-band .band-title .caps { display: block; margin-bottom: 14px; }
+.photo-band .jump a { color: #f6dfb0; }
+.photo-band .day-head { border-color: rgba(255, 255, 255, .85); }
+.photo-band .sched li { border-color: rgba(255, 255, 255, .45); }
+.photo-band .sched span span { color: rgba(255, 255, 255, .86); }
+.photo-band a { color: #f6dfb0; }
+.photo-band .todo { color: #ffd2b3; border-color: #ffd2b3; }
+.photo-band p, .photo-band li { text-shadow: 0 1px 8px rgba(0, 0, 0, .3); }
