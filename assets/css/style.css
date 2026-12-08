@@ -349,3 +349,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .hosts .print { width: clamp(130px, 22vw, 200px); flex: none; }
 .hosts .print img { aspect-ratio: 4 / 5; }
 .hosts .lede { margin: 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); }
+.besties { display: flex; align-items: center; gap: 22px; margin-bottom: 1em; }
+.besties .lede { margin: 0; }
+.besties .print { width: clamp(110px, 14vw, 150px); flex: none; }
+.besties .print img { aspect-ratio: 3 / 4; }
