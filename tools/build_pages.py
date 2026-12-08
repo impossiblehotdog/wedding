@@ -335,7 +335,7 @@ home = f'''    <section class="hero-b">
 
     <section class="pair">
       {shot("meadow", "Sagebrush and pines in the meadow", "p-left wide")}
-      {shot("pine-floor", "Pine needles and cones on the ground under the ponderosas", "p-right low")}
+      {shot("driveway-dogs", "Two dogs trotting down the gravel driveway toward the house, under a big sky of clouds and sagebrush hills", "p-right low")}
     </section>
 
     <section class="sec-b">
@@ -386,11 +386,15 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
           <li><b>Back up the hill.</b> Dinner, drinks, and dancing next to the house, and s'mores at the fire pits.</li>
         </ol>
         <div class="with-doodle start" style="margin-top:20px">{doodle("the house", "l")}{doodle("stock tank &amp; fire pit", "sm r")}</div>''',
-    shot("dogs-pinecones", "Two black and white dogs grinning among pinecones under the pines at the Ranch", "p-right")) + f'''    <section class="text-b hosts-b">
+    shot("two-track-house", "A two-track dirt road through golden grass leading up to the house under the pines", "p-right wide")) + f'''    <section class="text-b hosts-b">
       <div class="col">
         <h2 class="reveal">Thank you to our dear friends, hosts, and celebrants <i>Sara and Jeffrey!</i></h2>
       </div>
-      <div class="side">{shot("sara-jeffrey", "Sara and Jeffrey at their kitchen table with a big cheese board", "")}</div>
+      <div class="side hosts-photos">
+        {shot("sara-jeffrey", "Sara and Jeffrey at their kitchen table with a big cheese board", "")}
+        {shot("pasta-david-jeffrey", "David and Jeffrey making fresh pasta in the Ranch kitchen", "")}
+        {shot("firepit-sara-david", "Sara lighting the fire pit under the pines while David looks on", "span2")}
+      </div>
     </section>
 
     <section class="text-b band-deep">
@@ -407,11 +411,12 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
         <p>You'll walk from the shuttle stop down a long gravel driveway, and later down a rocky dirt path to the Meadow. Leave your stilettos at home in favor of flats and block heels. Cowboy boots welcome!</p>
         <p class="script">Watch your step for cow patties.</p>
         <div class="btn-row"><a class="btn" href="details.html#dress">See the dress code</a></div>''',
-    shot("grass-track", "A rough two-track path through dry golden grass", "p-left wide"), flip=True) + f'''    <section class="sec-b">
-      <div class="cols three ruled">
+    shot("grass-track", "A rough two-track path through dry golden grass", "p-left wide"), flip=True) + split(f'''        <h2 class="reveal">Dogs</h2>
+        <p>Freyja and her ranch dog friends Gus and Milo will be free-roaming all weekend, so keep an eye out for them.</p>
+        <div class="with-doodle start" style="gap:10px;margin-top:14px">{doodle("Freyja", "sm l")}{doodle("Gus", "sm")}{doodle("Milo", "sm r")}</div>''',
+    shot("dogs-woodpile", "Two ranch dogs grinning by a pile of fresh-cut pine logs next to a split-rail fence", "p-right wide")) + f'''    <section class="sec-b">
+      <div class="cols ruled">
         <div><h3>Weather</h3><p>We're on the eastern side of the state, which means we're in the desert, and we're up high at 2,850 feet. Expect sun and wind in the day and a chill once the sun drops. Ellensburg has a reputation for being windy. Bring a warm layer.</p></div>
-        <div><h3>Dogs</h3><p>Freyja and her ranch dog friends Gus and Milo will be free-roaming all weekend, so keep an eye out for them.</p>
-          <div class="with-doodle start" style="gap:10px;margin-top:14px">{doodle("Freyja", "sm l")}{doodle("Gus", "sm")}{doodle("Milo", "sm r")}</div></div>
         <div><h3>Wifi &amp; signal</h3><p>There's wifi near the house, though it may be spotty. There is no wifi, no power and no cell service in the Meadow.</p></div>
       </div>
     </section>
