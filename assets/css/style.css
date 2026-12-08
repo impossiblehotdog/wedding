@@ -302,3 +302,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .qa h2 { font-size: clamp(2.2rem, 5vw, 3rem); }
 .qa .lede { margin-bottom: 0; }
 .video-slot { max-width: 640px; aspect-ratio: 16 / 9; }
+.registry-items { text-align: left; }
+.registry-items .ph { margin-bottom: 14px; }
+.registry-items h3 { margin-bottom: .2em; }
