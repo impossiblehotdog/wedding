@@ -340,3 +340,4 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 .qa-photo { display: grid; grid-template-columns: 1fr 240px; gap: 32px; align-items: center; }
 .qa-photo .print img { aspect-ratio: 1; }
 @media (max-width: 620px) { .qa-photo { grid-template-columns: 1fr; } .qa-photo .print { max-width: 260px; } }
+.strip.three.wide3 { max-width: none; }
