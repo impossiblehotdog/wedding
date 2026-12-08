@@ -319,7 +319,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--leather); o
 
 /* Section laid over a photo, like the home page hero */
 .photo-band { position: relative; color: #fff; background-color: #3e5c97; background-size: cover; background-position: center 30%; background-repeat: no-repeat; padding: clamp(56px, 8vw, 96px) 0 clamp(64px, 9vw, 110px); }
-.photo-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24, 34, 62, .45) 0%, rgba(24, 34, 62, .5) 45%, rgba(18, 20, 16, .72) 100%); }
+.photo-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 28, 52, .62) 0%, rgba(20, 28, 52, .68) 45%, rgba(14, 16, 12, .84) 100%); }
 .photo-band > * { position: relative; }
 .photo-band .caps { color: rgba(255, 255, 255, .85); }
 .photo-band h1, .photo-band h2 { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .25); }
