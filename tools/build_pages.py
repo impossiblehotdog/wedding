@@ -393,7 +393,7 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
       <div class="side hosts-photos">
         {shot("sara-jeffrey", "Sara and Jeffrey at their kitchen table with a big cheese board", "")}
         {shot("pasta-david-jeffrey", "David and Jeffrey making fresh pasta in the Ranch kitchen", "")}
-        {shot("firepit-sara-david", "Sara lighting the fire pit under the pines while David looks on", "span2")}
+        {shot("firepit-sara-david", "Sara lighting the fire pit outside the Shed while David looks on", "span2")}
       </div>
     </section>
 
@@ -470,7 +470,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
       <div class="with-doodle start"><h2 style="margin:0">Where to stay</h2>{doodle("tent", "sm l")}{doodle("hotel pool", "sm r")}</div>
       <div class="cols four ruled">
         <div><h3>TownePlace Suites</h3><p>By Marriott, in Ellensburg, though not in the walkable downtown area. Newly constructed with a gym and a pool.</p><a class="btn sm" href="https://www.marriott.com/en-us/hotels/ykmts-towneplace-suites-ellensburg/overview/" target="_blank" rel="noopener">Visit the hotel site</a></div>
-        <div><h3>Hotel Windrow</h3><p>In Ellensburg's downtown. Highly walkable.</p><a class="btn sm" href="https://hotelwindrow.com/" target="_blank" rel="noopener">Visit the hotel site</a></div>
+        <div><h3>Hotel Windrow</h3><p>In Ellensburg's downtown. Highly walkable. Mention the Phillips/Wykes wedding for a discount.</p><a class="btn sm" href="https://hotelwindrow.com/" target="_blank" rel="noopener">Visit the hotel site</a></div>
         <div><h3>Airbnbs</h3><p>There are plenty in and around Ellensburg if you'd like a kitchen or a group house.</p></div>
         <div><h3>Camping at the Ranch</h3><p>There's room for about 8 tents, in close quarters, in the upper meadow for wedding helpers. Bring your tent, bedding, a headlamp, and a towel, and tell us on your RSVP.</p></div>
       </div>
