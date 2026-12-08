@@ -9,6 +9,7 @@
  *       Responses  one row per RSVP form (household)
  *       Guests     one row per person, with Friday / Saturday attendance
  *       Variety    one row per variety show signup, with A/V needs
+ *       Carpool    one row per household offering or asking for a ride from Seattle
  *   - Emails YOU each time an RSVP arrives or changes.
  *   - Emails the GUEST a confirmation with a personal link to edit their RSVP.
  *   - When a guest edits, their old rows are replaced, not duplicated.
@@ -25,7 +26,8 @@ var RESPONSE_HEADERS = ["First sent", "Last updated", "Submitted by", "Email", "
   "Fri count", "Sat count", "Lodging", "Getting to the Ranch", "Variety show", "Notes", "Edit link", "Token", "Raw"];
 var GUEST_HEADERS = ["Updated", "Name", "Party contact", "Friday", "Saturday", "Not attending", "Dietary", "Lodging", "Getting to the Ranch", "Token"];
 var VARIETY_HEADERS = ["Updated", "Contact", "Email", "Interest", "Performers", "Description", "A/V needs", "Token"];
-var TOKEN_COL = { Responses: 15, Guests: 10, Variety: 8 };
+var CARPOOL_HEADERS = ["Updated", "Driver or rider", "Contact", "Email", "Phone", "Open seats", "Riders", "Leaving from", "Heading over", "Heading back", "Notes", "Token"];
+var TOKEN_COL = { Responses: 15, Guests: 10, Variety: 8, Carpool: 12 };
 
 function doPost(e) {
   try {
@@ -81,6 +83,13 @@ function save_(raw) {
     if (data.talent !== "No") {
       variety.appendRow([now, data.submitted_by, data.email, data.talent, data.act_people, data.act_desc, data.av_needs, token].map(safe_));
     }
+
+    var carpool = sheet_(ss, "Carpool", CARPOOL_HEADERS);
+    removeRows_(carpool, TOKEN_COL.Carpool, token);
+    if (data.carpool) {
+      carpool.appendRow([now, data.carpool, data.submitted_by, data.email, data.phone, data.carpool_seats, data.carpool_riders,
+        data.carpool_from, data.carpool_depart, data.carpool_return, data.carpool_notes, token].map(safe_));
+    }
   } finally {
     lock.releaseLock();
   }
@@ -126,6 +135,8 @@ function summary_(d) {
   lines.push("", "Staying: " + (d.lodging || "not answered"), "Getting to the Ranch: " + (d.transport || "not answered"));
   lines.push("Variety show: " + (d.talent === "No" ? "cheering" : d.talent + (d.act_desc ? ", " + d.act_desc : "")));
   if (d.talent !== "No" && d.av_needs) lines.push("A/V needs: " + d.av_needs);
+  if (d.carpool === "Driver") lines.push("Carpool: driving from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_seats || "?") + " open seat(s), " + (d.carpool_depart || "time TBD"));
+  if (d.carpool === "Rider") lines.push("Carpool: " + (d.carpool_riders || "?") + " looking for a ride from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_depart || "time TBD"));
   if (d.notes) lines.push("Notes: " + d.notes);
   return lines.join("\n");
 }
@@ -184,6 +195,9 @@ function tidy_(raw) {
     lodging: s(raw.lodging, 60), transport: s(raw.transport, 60),
     talent: ["Yes", "Maybe"].indexOf(raw.talent) >= 0 ? raw.talent : "No",
     act_people: s(raw.act_people), act_desc: s(raw.act_desc, 2000), av_needs: s(raw.av_needs, 2000), notes: s(raw.notes, 2000),
+    carpool: ["Driver", "Rider"].indexOf(raw.carpool) >= 0 ? raw.carpool : "",
+    carpool_seats: s(raw.carpool_seats, 10), carpool_riders: s(raw.carpool_riders, 10), carpool_from: s(raw.carpool_from, 120),
+    carpool_depart: s(raw.carpool_depart, 120), carpool_return: s(raw.carpool_return, 120), carpool_notes: s(raw.carpool_notes, 500),
     guests: []
   };
   (Array.isArray(raw.guests) ? raw.guests : []).slice(0, 12).forEach(function (g) {

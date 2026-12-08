@@ -76,7 +76,7 @@
               <label class="pill"><input type="radio" name="lodging" value="TownePlace Suites"><span>TownePlace Suites</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Hotel Windrow"><span>Hotel Windrow</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Airbnb"><span>An Airbnb</span></label>
-              <label class="pill"><input type="radio" name="lodging" value="Camping at the Ranch"><span>Camping at the Ranch</span></label>
+              <label class="pill"><input type="radio" name="lodging" value="Camping at the Ranch"><span>Camping at the Ranch (wedding helpers)</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Home or elsewhere"><span>Home or elsewhere</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Not sure yet"><span>Not sure yet</span></label>
             </div>
@@ -95,9 +95,33 @@
             </div>
           </fieldset>
 
+          <fieldset id="carpool">
+            <legend>Carpooling from Seattle?</legend>
+            <p class="field-help">Optional. If you're driving over and have room, or hoping for a ride, tell us here and we'll connect drivers and riders.</p>
+            <div class="pills" style="margin-bottom:18px">
+              <label class="pill"><input type="radio" name="carpool" value="Driver"><span>I'm driving and have open seats</span></label>
+              <label class="pill"><input type="radio" name="carpool" value="Rider"><span>I'd like a ride</span></label>
+              <label class="pill"><input type="radio" name="carpool" value=""><span>No thanks</span></label>
+            </div>
+            <div id="carpool-details" class="hidden">
+              <div class="row">
+                <div class="cp-driver"><label for="carpool_seats">How many open seats?</label>
+                  <select id="carpool_seats" name="carpool_seats"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+                <div class="cp-rider"><label for="carpool_riders">How many of you need a ride?</label>
+                  <select id="carpool_riders" name="carpool_riders"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+                <div><label for="carpool_from">Leaving from</label><input type="text" id="carpool_from" name="carpool_from" placeholder="Neighborhood or city"></div>
+              </div>
+              <div class="row">
+                <div><label for="carpool_depart">When are you heading over?</label><input type="text" id="carpool_depart" name="carpool_depart" placeholder="e.g. Friday around 1pm"></div>
+                <div><label for="carpool_return">When are you heading back?</label><input type="text" id="carpool_return" name="carpool_return" placeholder="e.g. Sunday morning"></div>
+              </div>
+              <div class="row one"><div><label for="carpool_notes">Anything else? (luggage room, a dog, flexible on timing...)</label><input type="text" id="carpool_notes" name="carpool_notes"></div></div>
+            </div>
+          </fieldset>
+
           <fieldset id="talent">
             <legend>What are you thinking for your variety show act?</legend>
-            <p class="field-help">Friday, 4 to 7pm. Performing is optional and cheering counts.</p>
+            <p class="field-help">Friday, 5 to 9pm. Performing is optional and cheering counts.</p>
             <div class="pills" style="margin-bottom:18px">
               <label class="pill"><input type="radio" name="talent" value="Yes"><span>I've got an act</span></label>
               <label class="pill"><input type="radio" name="talent" value="Maybe"><span>Maybe</span></label>

@@ -65,6 +65,17 @@
   }
   form.querySelectorAll('input[name="talent"]').forEach(function (r) { r.addEventListener("change", syncTalent); });
 
+  // Carpool: show the details for drivers or riders only
+  var carpoolDetails = document.getElementById("carpool-details");
+  function syncCarpool() {
+    var picked = form.querySelector('input[name="carpool"]:checked');
+    var role = picked ? picked.value : "";
+    carpoolDetails.classList.toggle("hidden", !role);
+    carpoolDetails.querySelector(".cp-driver").classList.toggle("hidden", role !== "Driver");
+    carpoolDetails.querySelector(".cp-rider").classList.toggle("hidden", role !== "Rider");
+  }
+  form.querySelectorAll('input[name="carpool"]').forEach(function (r) { r.addEventListener("change", syncCarpool); });
+
   guestsEl.addEventListener("input", function (e) {
     var first = guestsEl.querySelector('.guest [data-field="name"]');
     if (e.target === first && !nameCheck.dataset.touched) nameCheck.value = first.value;
@@ -72,8 +83,9 @@
   nameCheck.addEventListener("input", function () { this.dataset.touched = "1"; });
 
   // ---------- read and fill ----------
-  var TEXT = ["submitted_by", "email", "phone", "act_people", "act_desc", "av_needs", "notes"];
-  var RADIO = ["lodging", "transport", "talent"];
+  var TEXT = ["submitted_by", "email", "phone", "act_people", "act_desc", "av_needs", "notes",
+    "carpool_seats", "carpool_riders", "carpool_from", "carpool_depart", "carpool_return", "carpool_notes"];
+  var RADIO = ["lodging", "transport", "talent", "carpool"];
 
   function collect() {
     var fd = new FormData(form);
@@ -81,6 +93,10 @@
     TEXT.forEach(function (k) { data[k] = String(fd.get(k) || "").trim(); });
     RADIO.forEach(function (k) { data[k] = fd.get(k) || ""; });
     if (!data.talent) data.talent = "No";
+    // keep only the carpool answers that match the chosen role
+    if (data.carpool !== "Driver") data.carpool_seats = "";
+    if (data.carpool !== "Rider") data.carpool_riders = "";
+    if (!data.carpool) ["carpool_from", "carpool_depart", "carpool_return", "carpool_notes"].forEach(function (k) { data[k] = ""; });
     guestsEl.querySelectorAll(".guest").forEach(function (card) {
       var g = {
         name: card.querySelector('[data-field="name"]').value.trim(),
@@ -101,6 +117,7 @@
     });
     nameCheck.dataset.touched = "1";
     syncTalent();
+    syncCarpool();
     var note = document.getElementById("editing-note");
     var d = when ? new Date(when) : null;
     document.getElementById("editing-when").textContent =

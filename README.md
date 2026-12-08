@@ -27,7 +27,7 @@ Drop a photo into `assets/img/photos/` and change the file name in the page's `<
 
 Until the steps below are done the form is in preview mode: it saves to the visitor's own browser and nowhere else.
 
-Once connected, every RSVP lands in a Google Sheet in your account, on three tabs: `Responses` (one row per household), `Guests` (one row per person, with Friday and Saturday attendance and dietary needs) and `Variety` (acts and A/V needs).
+Once connected, every RSVP lands in a Google Sheet in your account, on four tabs: `Responses` (one row per household), `Guests` (one row per person, with Friday and Saturday attendance and dietary needs), `Variety` (acts and A/V needs) and `Carpool` (drivers with open seats and people who want a ride, so you can match them up).
 
 - **You get an email** for every new or changed RSVP, sent to the Google account that owns the sheet. To send it elsewhere, set `NOTIFY_EMAIL` at the top of the script. To turn it off, set `NOTIFY_ME = false`.
 - **Guests get a confirmation email** with a personal link that reopens their RSVP for editing. Saving again replaces their old rows. A guest who lost the link can enter their email on the RSVP page to have it sent again. To turn guest emails off, set `EMAIL_GUESTS = false` (guests can then only edit from the same browser they used).
