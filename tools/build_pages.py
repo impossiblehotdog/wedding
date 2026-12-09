@@ -565,9 +565,8 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
         <h3 class="picks-head">A few things we'd love</h3>
         <ul class="picks">
           <li>Because we are serious sauna babes: <b>100% cotton bath towels</b></li>
-          <li>Because we like to cook at home and Gina likes fruit for dessert: <b>a local fruit and veg CSA share</b></li>
+          <li>Because we like to cook at home and Gina likes fruit for dessert: <b>a Seattle-area fruit and veg CSA share</b></li>
           <li>Because we love a good night's sleep: <b>extra long blackout curtains</b></li>
-          <li><b>The Nori Press,</b> a steam iron that needs no ironing board. <a href="https://nori.co/products/the-nori-press" target="_blank" rel="noopener">See it at Nori</a></li>
           <li>To put something wild on here: <b>Green Snoopy Table Lamp</b></li>
         </ul>''',
     shot("us-korea", "Gina and David in a Korean bathhouse, Gina in a towel hat blowing a kiss", "p-right wide"), cls="band-deep top")
