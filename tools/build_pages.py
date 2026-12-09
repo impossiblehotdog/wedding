@@ -463,8 +463,8 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
 
     <div id="dress"></div>
 ''' + split('''        <span class="caps">What to wear</span>
-        <h2 class="reveal">Dress code<br><i>garden cocktail attire, ranch-friendly shoes</i></h2>
-        <p><b>Friday:</b> casually festive. Jeans'll do just fine. Loud, funky, and playful clothes are very welcome too.</p>
+        <h2 class="reveal">Dress code</h2>
+        <p><b>Friday:</b> Loud and playful: get out your funky textures, bold colors and prints, or cowboy flair. More is more! Wear whatever makes you feel fabulous and festive.</p>
         <p><b>Saturday:</b> garden cocktail attire with ranch-friendly shoes.</p>
         <p>Think dresses and jumpsuits, slacks and blazers, or suits if you insist. Bring a layer for the evening and shoes that can handle gravel, grass, and a dirt path. Cowboy boots welcome!</p>''',
     shot("party-selfie", "Gina in a summer dress and David in a blazer and button-down, grinning at a lakeside party", "p-left wide"), flip=True) + f'''
