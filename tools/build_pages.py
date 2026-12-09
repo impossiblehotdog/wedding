@@ -349,8 +349,10 @@ home = f'''    <section class="hero-b">
       </div>
     </section>
 
-{REPLY}
-    <div class="popup" id="invite" role="dialog" aria-modal="true" aria-label="The invitation" hidden>
+''' + split('''        <span class="caps">Kindly reply by</span>
+        <h2 class="reveal">April 1, 2027<br><i>because we&rsquo;re April Fools for love</i></h2>
+        <div class="btn-row"><a class="btn" href="rsvp.html">RSVP</a></div>''',
+    shot("us-lake", "Gina and David in sunglasses, taking a selfie beside a clear blue mountain lake", "p-right wide"), cls="reply") + f'''    <div class="popup" id="invite" role="dialog" aria-modal="true" aria-label="The invitation" hidden>
       <div class="popupframe">
         <button class="close" type="button" aria-label="Close the invitation">&times;</button>
         <div class="invite-art">
@@ -416,13 +418,11 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
     shot("grass-track", "A rough two-track path through dry golden grass", "p-left wide"), flip=True) + split(f'''        <h2 class="reveal">Dogs</h2>
         <p>Freyja and her ranch dog friends Gus and Milo will be free-roaming all weekend, so keep an eye out for them.</p>
         <div class="with-doodle start" style="gap:10px;margin-top:14px">{drawing("freyja", "Freyja, drawn in ink with her ears up and a bandana", "sm l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm")}{doodle("Milo", "sm r")}</div>''',
-    shot("dogs-woodpile", "Two ranch dogs grinning by a pile of fresh-cut pine logs next to a split-rail fence", "p-right wide")) + f'''    <section class="sec-b">
-      <div class="cols ruled">
-        <div><h3>Weather</h3><p>We're on the eastern side of the state, which means we're in the desert, and we're up high at 2,850 feet. Expect sun and wind in the day and a chill once the sun drops. Ellensburg has a reputation for being windy. Bring a warm layer.</p></div>
-        <div><h3>Wifi &amp; signal</h3><p>There's wifi near the house, though it may be spotty. There is no wifi, no power and no cell service in the Meadow.</p></div>
-      </div>
-    </section>
-'''
+    shot("dogs-woodpile", "Two ranch dogs grinning by a pile of fresh-cut pine logs next to a split-rail fence", "p-right wide")) + split('''        <h2 class="reveal">Weather</h2>
+        <p>We're on the eastern side of the state, which means we're in the desert, and we're up high at 2,850 feet. Expect sun and wind in the day and a chill once the sun drops. Ellensburg has a reputation for being windy. Bring a warm layer.</p>
+        <h2 class="reveal" style="margin-top:44px">Wifi &amp; signal</h2>
+        <p>There's wifi near the house, though it may be spotty. There is no wifi, no power and no cell service in the Meadow.</p>''',
+    shot("us-winter", "Gina and David bundled up in a beanie, scarves and a winter coat, grinning into the sun", "p-left"), flip=True)
 page("venue.html", "The Ranch", venue)
 
 # ------------------------------------------------------------------ DETAILS
