@@ -318,7 +318,6 @@ home = f'''    <section class="hero-b">
           </div>
         </div>
       </div>
-      <div class="doodles">{drawing("freyja", "Freyja, drawn in ink with her ears up and a bandana", "l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "r")}</div>
     </section>
 
     <section class="pair flip">
