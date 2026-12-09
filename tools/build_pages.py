@@ -326,14 +326,11 @@ home = f'''    <section class="hero-b">
       {shot("ponderosa", "The twin-trunked ponderosa pine in the Meadow where the ceremony will be", "p-left")}
     </section>
 
-    <section class="text-b">
-      <div class="col">
-        <h2 class="reveal">The Ranch</h2>
+''' + split('''        <h2 class="reveal">The Ranch</h2>
         <p>A private home in a canyon near Ellensburg, about two hours from Seattle.</p>
         <p>We're looking forward to a relaxed and playful weekend in the country with our people!</p>
-        <div class="btn-row"><a class="btn" href="venue.html">See the map</a></div>
-      </div>
-    </section>
+        <div class="btn-row"><a class="btn" href="venue.html">See the map</a></div>''',
+    shot("deck-sunrise", "The sun low over the canyon from the Ranch's wraparound deck, with pine-covered hills and a side-by-side parked on the gravel below", "p-right wide")) + f'''
 
     <section class="pair">
       {shot("meadow", "Sagebrush and pines in the meadow", "p-left wide")}
@@ -539,8 +536,7 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
     </section>
 ''' + split(f'''        <div class="qa">
           <h2>Why are we doing this?</h2>
-          <p>Because David thinks you won't participate, and Gina knows you'll prove him wrong!</p>
-          <p>This is a &ldquo;Yes And&rdquo; crowd, right? We're inviting you out to play.</p>
+          <p>Because David thinks you won't participate, and Gina knows you'll prove him wrong! This is a &ldquo;Yes And&rdquo; crowd, right? We're inviting you out to play.</p>
         </div>
         <div class="qa">
           <h2>What kind of acts?</h2>
