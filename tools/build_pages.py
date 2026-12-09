@@ -249,15 +249,18 @@ def drawing(name, alt, cls=""):
     return f'<img class="drawing {cls}" src="assets/img/drawings/{name}.png" alt="{alt}" loading="lazy">'
 def ph(label, cls=""):
     return f'<div class="ph {cls}"><div>{label}<small>to come</small></div></div>'
-def opening(kicker, h1, inner, name, alt, pos=""):
+def opening(kicker, h1, inner, name, alt, pos="", extra=""):
     st = f' style="object-position:{pos}"' if pos else ""
+    photo = f'<figure class="ob-photo"><img src="{PH}{name}.jpg" alt="{alt}"{st}></figure>'
+    if extra:
+        photo = f'<div class="ob-side">{photo}{extra}</div>'
     return f'''    <section class="open-b">
       <div class="ob-text"><div class="col">
         <span class="caps">{kicker}</span>
         <h1>{h1}</h1>
 {inner}
       </div></div>
-      <figure class="ob-photo"><img src="{PH}{name}.jpg" alt="{alt}"{st}></figure>
+      {photo}
     </section>
 '''
 def split(inner, fig, flip=False, cls=""):
@@ -446,18 +449,18 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
         <h2 class="reveal">Dress code<br><i>ranch dressy, sensible shoes</i></h2>
         <p><b>Friday:</b> dressy casual. <b>Saturday:</b> ranch dressy, sensible shoes.</p>
         <p>Think dresses and jumpsuits, slacks and blazers, or suits if you insist. Bring a layer for the evening and shoes that can handle gravel, grass, and a dirt path. Cowboy boots welcome!</p>''',
-    shot("sunset-ridge", "Gina in a beanie and puffy jacket and David in a quilted overshirt, cheek to cheek on a ridge at sunset", "p-right wide")) + f'''
+    shot("sunset-ridge", "Gina in a beanie and puffy jacket and David in a quilted overshirt, cheek to cheek on a ridge at sunset", "p-left wide"), flip=True) + f'''
 
-    <section id="stay" class="sec-b band-deep">
-      <span class="caps">Accommodations</span>
-      <div class="with-doodle start"><h2 style="margin:0">Where to stay</h2></div>
-      <div class="cols four ruled">
-        <div><h3>TownePlace Suites</h3><p>By Marriott, in Ellensburg, though not in the walkable downtown area. Newly constructed with a gym and a pool. Use our booking link to reserve under the wedding block.</p><a class="btn sm" href="https://app.marriott.com/resview2?id=1793223626021&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book in our wedding block</a></div>
-        <div><h3>Hotel Windrow</h3><p>In Ellensburg's downtown. Highly walkable. Mention the Phillips/Wykes wedding for a discount.</p><a class="btn sm" href="https://hotelwindrow.com/" target="_blank" rel="noopener">Visit the hotel site</a></div>
-        <div><h3>Airbnbs</h3><p>There are plenty in and around Ellensburg if you'd like a kitchen or a group house.</p></div>
-        <div><h3>Camping at the Ranch</h3><p>There's room for about 8 tents, in close quarters, in the upper meadow for wedding helpers. Bring your tent, bedding, a headlamp, and a towel, and tell us on your RSVP.</p></div>
-      </div>
-    </section>
+    <div id="stay"></div>
+''' + split('''        <span class="caps">Accommodations</span>
+        <h2 class="reveal">Where to stay</h2>
+        <div class="cols ruled stay-cards">
+          <div><h3>TownePlace Suites</h3><p>By Marriott, in Ellensburg, though not in the walkable downtown area. Newly constructed with a gym and a pool. Use our booking link to reserve under the wedding block.</p><a class="btn sm" href="https://app.marriott.com/resview2?id=1793223626021&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book in our wedding block</a></div>
+          <div><h3>Hotel Windrow</h3><p>In Ellensburg's downtown. Highly walkable. Mention the Phillips/Wykes wedding for a discount.</p><a class="btn sm" href="https://hotelwindrow.com/" target="_blank" rel="noopener">Visit the hotel site</a></div>
+          <div><h3>Airbnbs</h3><p>There are plenty in and around Ellensburg if you'd like a kitchen or a group house.</p></div>
+          <div><h3>Camping at the Ranch</h3><p>There's room for about 8 tents, in close quarters, in the upper meadow for wedding helpers. Bring your tent, bedding, a headlamp, and a towel, and tell us on your RSVP.</p></div>
+        </div>''',
+    shot("rain-camp", "Gina and David soaked and laughing in rain jackets at a forest campsite, with a rooftop tent trailer behind them", "p-right"), cls="band-deep top") + f'''
 
     <div id="getting-here"></div>
 ''' + split('''        <span class="caps">Getting here</span>
@@ -541,14 +544,16 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
           {drawing("freyja-8ball", "Freyja nudging a Magic 8 Ball with her nose, its window reading YES", "big")}
         </div>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
-    shot("us-damn-gina", "David in a Damn Gina! t-shirt and Gina in an Ew, David sweatshirt", "p-right sq"), cls="top")
+    '<div class="sb-side">' + shot("us-damn-gina", "David in a Damn Gina! t-shirt and Gina in an Ew, David sweatshirt", "p-right sq")
+    + shot("cliff-dance", "Gina striking a dramatic dance pose in a puffy coat while David stands behind her on a grassy clifftop above the sea", "p-right") + '</div>', cls="top")
 page("show.html", "Variety Show", show)
 
 # ------------------------------------------------------------------ FAQ
 fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQS)
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
-        </div>''', "us-canyon", "Gina and David laughing in front of a red canyon wall", "62% 50%") + f'''    <div id="registry"></div>
+        </div>''', "us-canyon", "Gina and David laughing in front of a red canyon wall", "62% 50%",
+    shot("pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "ob-extra")) + f'''    <div id="registry"></div>
 ''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2>{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm r")}</div>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a couple of suggestions.</p>
         <div class="cols ruled" style="margin-top:28px">
@@ -569,7 +574,8 @@ form = RSVP_FORM
 rsvp = opening("RSVP", "Will you join us?", f'''        <p>One form per household. Please reply by April 1, 2027.</p>
         <div class="rsvp-b">
         {form}
-        </div>''', "us-eggs", "Two hard-boiled eggs with doodled faces of David and Gina, about to kiss") + GUEST_TEMPLATE
+        </div>''', "us-eggs", "Two hard-boiled eggs with doodled faces of David and Gina, about to kiss", "",
+    shot("pub-hats", "Gina and David in baseball caps, side by side in a wood-paneled pub booth", "ob-extra")) + GUEST_TEMPLATE
 page("rsvp.html", "RSVP", rsvp, '\n  <script src="assets/js/config.js"></script>\n  <script src="assets/js/rsvp.js"></script>')
 
 print("pages written")
