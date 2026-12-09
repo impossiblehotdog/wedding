@@ -668,3 +668,9 @@ button.btn { cursor: pointer; font-family: var(--display); }
 .rsvp-done .open-b .col > .caps,
 .rsvp-done .open-b .col > h1,
 .rsvp-done .open-b .col > p { display: none; }
+/* RSVP: required/optional tags, and pointing to what's missing */
+legend .tag { font: 400 .72rem/1 Helvetica, Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); vertical-align: middle; margin-left: 10px; white-space: nowrap; }
+legend .tag.req { color: #a3261b; }
+input.invalid { border-color: #a3261b !important; box-shadow: 0 0 0 1px #a3261b; }
+.pills.invalid .pill span { border-color: #a3261b; }
+.field-error { color: #a3261b; font-size: .92rem; margin: 8px 0 0; }

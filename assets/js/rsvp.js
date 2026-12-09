@@ -39,7 +39,7 @@
 
   function addGuest(g) {
     var node = tpl.content.firstElementChild.cloneNode(true);
-    node.querySelector(".remove-guest").addEventListener("click", function () { node.remove(); renumber(); });
+    node.querySelector(".remove-guest").addEventListener("click", function () { node.remove(); renumber(); syncSections(); });
     var none = node.querySelector('[data-event="none"]');
     var events = node.querySelectorAll('[data-event]:not([data-event="none"])');
     none.addEventListener("change", function () { if (none.checked) events.forEach(function (e) { e.checked = false; }); });
@@ -54,9 +54,49 @@
     return node;
   }
 
+  // ---------- show only the questions that apply ----------
+  var lodgingSet = document.getElementById("lodging-set");
+  var transportSet = document.getElementById("transport-set");
+  var carpoolSet = document.getElementById("carpool");
+  var talentSet = document.getElementById("talent");
+  var volunteerSet = document.getElementById("volunteer");
+  var campPill = document.getElementById("camp-pill");
+  var campNote = document.getElementById("camp-note");
+
+  function days() {
+    var d = { answered: false, fri: false, sat: false };
+    guestsEl.querySelectorAll(".guest").forEach(function (c) {
+      var f = c.querySelector('[data-event="friday"]').checked;
+      var s = c.querySelector('[data-event="saturday"]').checked;
+      var n = c.querySelector('[data-event="none"]').checked;
+      if (f || s || n) d.answered = true;
+      if (f) d.fri = true;
+      if (s) d.sat = true;
+    });
+    if (!d.answered) { d.fri = true; d.sat = true; }   // until someone picks a day, show everything
+    d.coming = d.fri || d.sat;
+    return d;
+  }
+
+  function syncSections() {
+    var d = days();
+    lodgingSet.classList.toggle("hidden", !d.coming);
+    transportSet.classList.toggle("hidden", !d.sat);
+    carpoolSet.classList.toggle("hidden", !d.coming);
+    talentSet.classList.toggle("hidden", !d.fri);
+    volunteerSet.classList.toggle("hidden", !d.sat);
+    campPill.classList.toggle("hidden", !d.sat);
+    campNote.classList.toggle("hidden", !d.sat);
+    var camp = campPill.querySelector("input");
+    if (!d.sat && camp.checked) camp.checked = false;
+  }
+  guestsEl.addEventListener("change", syncSections);
+
   addGuest();
+  syncSections();
   document.getElementById("add-guest").addEventListener("click", function () {
     addGuest().querySelector('[data-field="name"]').focus();
+    syncSections();
   });
 
   function syncTalent() {
@@ -106,6 +146,12 @@
       card.querySelectorAll("[data-event]").forEach(function (cb) { g[cb.dataset.event] = cb.checked; });
       data.guests.push(g);
     });
+    if (data.guests.length) data.submitted_by = data.guests[0].name;
+    var d = days();
+    if (!d.coming) { data.lodging = ""; data.carpool = ""; }
+    if (!d.sat) { data.transport = ""; data.volunteer = ""; if (data.lodging === "Camping at the Ranch") data.lodging = ""; }
+    if (!d.fri) { data.talent = "No"; data.act_people = ""; data.act_desc = ""; data.av_needs = ""; }
+    if (!data.carpool) ["carpool_seats", "carpool_riders", "carpool_from", "carpool_depart", "carpool_return", "carpool_notes"].forEach(function (k) { data[k] = ""; });
     return data;
   }
 
@@ -120,6 +166,7 @@
     nameCheck.dataset.touched = "1";
     syncTalent();
     syncCarpool();
+    syncSections();
     var note = document.getElementById("editing-note");
     var d = when ? new Date(when) : null;
     document.getElementById("editing-when").textContent =
@@ -169,13 +216,41 @@
 
   // ---------- send ----------
   function validate(data) {
-    if (data.guests.some(function (g) { return !g.name; })) return "Please add a name for each person.";
-    if (data.guests.some(function (g) { return !(g.friday || g.saturday || g.none); }))
-      return "Please mark Friday, Saturday or “Can't make it” for each person.";
-    if (!data.submitted_by) return "Please add your name.";
-    if (!/^\S+@\S+\.\S+$/.test(data.email)) return "Please add an email so we can send updates.";
-    return "";
+    var cards = guestsEl.querySelectorAll(".guest");
+    for (var i = 0; i < cards.length; i++) {
+      var g = data.guests[i];
+      if (!g.name) return { el: cards[i].querySelector('[data-field="name"]'), msg: "Please add a name." };
+      if (!(g.friday || g.saturday || g.none))
+        return { el: cards[i].querySelector(".pills"), msg: "Please pick the days " + g.name + " will be there, or “Can't make it”." };
+    }
+    if (!/^\S+@\S+\.\S+$/.test(data.email)) return { el: document.getElementById("email"), msg: "Please add an email so we can send you a copy and updates." };
+    return null;
   }
+
+  function clearErrors() {
+    form.querySelectorAll(".invalid").forEach(function (el) { el.classList.remove("invalid"); });
+    form.querySelectorAll(".field-error").forEach(function (el) { el.remove(); });
+  }
+
+  function showError(err) {
+    clearErrors();
+    err.el.classList.add("invalid");
+    var p = document.createElement("p");
+    p.className = "field-error";
+    p.setAttribute("role", "alert");
+    p.textContent = err.msg;
+    err.el.insertAdjacentElement("afterend", p);
+    err.el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (err.el.tagName === "INPUT") err.el.focus({ preventScroll: true });
+  }
+  form.addEventListener("input", function (e) {
+    var bad = e.target.closest(".invalid");
+    if (bad) clearErrors();
+  });
+  form.addEventListener("change", function (e) {
+    var bad = e.target.closest(".invalid");
+    if (bad) clearErrors();
+  });
 
   function done(message) {
     document.getElementById("thanks-note").textContent = message;
@@ -192,8 +267,9 @@
     var data = collect();
     var err = validate(data);
     statusEl.classList.toggle("error", !!err);
-    statusEl.textContent = err;
-    if (err) return;
+    statusEl.textContent = err ? "Almost there: please fill in the highlighted item above." : "";
+    if (err) { showError(err); return; }
+    clearErrors();
 
     var label = submitBtn.textContent;
     submitBtn.disabled = true;

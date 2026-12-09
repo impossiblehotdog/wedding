@@ -47,36 +47,34 @@
 
         <form class="form-card" id="rsvp-form" novalidate>
           <fieldset>
-            <legend>Who's joining?</legend>
-            <p class="field-help">Add everyone you're replying for, and mark which days each person will be there.</p>
+            <legend>Who's joining? <span class="tag req">Required</span></legend>
+            <p class="field-help">Add everyone you're replying for, with each person's name and the days they'll be there.</p>
             <div id="guests"></div>
             <button type="button" class="btn" id="add-guest">+ Add another person</button>
           </fieldset>
 
           <fieldset>
-            <legend>How do we reach you?</legend>
-            <div class="row">
-              <div><label for="name_check">Your name</label><input type="text" id="name_check" name="submitted_by" required autocomplete="name"></div>
-              <div><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
-            </div>
-            <div class="row one"><div><label for="phone">Phone, for day-of shuttle texts</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div></div>
+            <legend>How do we reach you? <span class="tag req">Required</span></legend>
+            <div class="hidden"><input type="text" id="name_check" name="submitted_by" tabindex="-1" aria-hidden="true"></div>
+            <div class="row one"><div><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div></div>
+            <div class="row one"><div><label for="phone">Phone, for day-of shuttle texts (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div></div>
           </fieldset>
 
-          <fieldset>
-            <legend>Where will you be staying?</legend>
+          <fieldset id="lodging-set">
+            <legend>Where will you be staying? <span class="tag">Optional</span></legend>
             <div class="pills">
               <label class="pill"><input type="radio" name="lodging" value="TownePlace Suites"><span>TownePlace Suites</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Hotel Windrow"><span>Hotel Windrow</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Airbnb"><span>An Airbnb</span></label>
-              <label class="pill"><input type="radio" name="lodging" value="Camping at the Ranch"><span>Camping at the Ranch (wedding helpers)</span></label>
+              <label class="pill" id="camp-pill"><input type="radio" name="lodging" value="Camping at the Ranch"><span>Camping at the Ranch (wedding helpers)</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Home or elsewhere"><span>Home or elsewhere</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Not sure yet"><span>Not sure yet</span></label>
             </div>
-            <p class="field-help" style="margin-top:12px">Campers arrive Friday between 10am and 3pm and camp Friday and Saturday nights. No Saturday arrivals, please.</p>
+            <p class="field-help" id="camp-note" style="margin-top:12px">Campers arrive Friday between 10am and 3pm and camp Friday and Saturday nights. No Saturday arrivals, please.</p>
           </fieldset>
 
-          <fieldset>
-            <legend>How will you get to the Ranch?</legend>
+          <fieldset id="transport-set">
+            <legend>How will you get to the Ranch? <span class="tag">Optional</span></legend>
             <div class="pills">
               <label class="pill"><input type="radio" name="transport" value="Downtown shuttle"><span>Hopping on the downtown shuttle</span></label>
               <label class="pill"><input type="radio" name="transport" value="Driving to the Ranch Gate"><span>Driving to the Ranch Gate</span></label>
@@ -86,8 +84,8 @@
           </fieldset>
 
           <fieldset id="carpool">
-            <legend>Carpooling from Seattle?</legend>
-            <p class="field-help">Optional. If you're driving over and have room, or hoping for a ride, tell us here. Closer to the date, we'll email drivers and riders heading the same way to introduce you.</p>
+            <legend>Carpooling from Seattle? <span class="tag">Optional</span></legend>
+            <p class="field-help">If you're driving over and have room, or hoping for a ride, tell us here. Closer to the date, we'll email drivers and riders heading the same way to introduce you.</p>
             <div class="pills" style="margin-bottom:18px">
               <label class="pill"><input type="radio" name="carpool" value="Driver"><span>I'm driving and have open seats</span></label>
               <label class="pill"><input type="radio" name="carpool" value="Rider"><span>I'd like a ride</span></label>
@@ -110,7 +108,7 @@
           </fieldset>
 
           <fieldset id="talent">
-            <legend>What are you thinking for your variety show act?</legend>
+            <legend>What are you thinking for your variety show act? <span class="tag">Optional</span></legend>
             <p class="field-help">Friday, 5 to 9pm. Performing is optional and cheering counts.</p>
             <div class="pills" style="margin-bottom:18px">
               <label class="pill"><input type="radio" name="talent" value="Yes"><span>I've got an act</span></label>
@@ -125,7 +123,7 @@
           </fieldset>
 
           <fieldset id="volunteer">
-            <legend>Want to lend a hand?</legend>
+            <legend>Want to lend a hand? <span class="tag">Optional</span></legend>
             <div class="pills">
               <label class="pill"><input type="checkbox" name="volunteer" value="Yes"><span>I'm up for volunteering during the wedding</span></label>
             </div>
@@ -133,7 +131,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>Anything else?</legend>
+            <legend>Anything else? <span class="tag">Optional</span></legend>
             <div class="row one"><div><label for="notes">Notes for us</label><textarea id="notes" name="notes"></textarea></div></div>
           </fieldset>
 
@@ -159,7 +157,7 @@
           <div><label>Dietary needs</label><input type="text" data-field="dietary"></div>
         </div>
         <div class="pills">
-          <label class="pill"><input type="checkbox" data-event="friday"><span>Friday variety show</span></label>
+          <label class="pill"><input type="checkbox" data-event="friday"><span>Friday welcome &amp; variety show</span></label>
           <label class="pill"><input type="checkbox" data-event="saturday"><span>Saturday wedding</span></label>
           <label class="pill"><input type="checkbox" data-event="none"><span>Can't make it</span></label>
         </div>
