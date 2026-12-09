@@ -394,14 +394,6 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
       </div>
     </section>
 
-    <section class="text-b band-deep">
-      <div class="col">
-        <h2 class="reveal">Neighboring animals</h2>
-        <ul class="critters">
-          {"".join(f"<li>{c}</li>" for c in CRITTERS)}
-        </ul>
-      </div>
-    </section>
 ''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">A note on shoes</h2></div>
         <p style="margin-top:14px">This is an outdoor wedding. The ground is uneven, unmanicured and gravelly.</p>
         <p>You'll walk from the shuttle stop down a long gravel driveway, and later down a rocky dirt path to the Meadow. Leave your stilettos at home in favor of flats and block heels. Cowboy boots welcome!</p>
