@@ -121,10 +121,7 @@ RSVP_FORM = '''<div class="form-card">
               <label class="pill"><input type="radio" name="transport" value="Driving to the Ranch Gate"><span>Driving to the Ranch Gate</span></label>
               <label class="pill"><input type="radio" name="transport" value="Not sure yet"><span>Not sure yet</span></label>
             </div>
-            <div class="with-doodle start" style="margin-top:20px">
-              <div class="doodle sm l" role="img" aria-label="Space for a drawing: the shuttle"><div>the shuttle<small>drawing to come</small></div></div>
-              <p style="margin:0"><b>Heads up:</b> We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</p>
-            </div>
+            <p style="margin:20px 0 0"><b>Heads up:</b> We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</p>
           </fieldset>
 
           <fieldset id="carpool">
@@ -385,8 +382,7 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
           <li><b>The walk.</b> We head down the Old Ranch Road together, and cross the bridge over the creek.</li>
           <li><b>The Meadow.</b> Ceremony under the pines at 4pm, then cocktails and games by the Shed.</li>
           <li><b>Back up the hill.</b> Dinner, drinks, and dancing next to the house, and s'mores at the fire pits.</li>
-        </ol>
-        <div class="with-doodle start" style="margin-top:20px">{doodle("the house", "l")}{doodle("stock tank &amp; fire pit", "sm r")}</div>''',
+        </ol>''',
     shot("two-track-house", "A two-track dirt road through golden grass leading up to the house under the pines", "p-right wide")) + f'''    <section class="text-b hosts-b">
       <div class="col">
         <h2 class="reveal">Thank you to our dear friends, hosts, and celebrants <i>Sara and Jeffrey!</i></h2>
@@ -405,16 +401,15 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
           {"".join(f"<li>{c}</li>" for c in CRITTERS)}
         </ul>
       </div>
-      <div class="doodles">{doodle("elk", "l")}{doodle("horny toad", "sm r")}</div>
     </section>
-''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">A note on shoes</h2>{doodle("boots", "sm r")}</div>
+''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">A note on shoes</h2></div>
         <p style="margin-top:14px">This is an outdoor wedding. The ground is uneven, unmanicured and gravelly.</p>
         <p>You'll walk from the shuttle stop down a long gravel driveway, and later down a rocky dirt path to the Meadow. Leave your stilettos at home in favor of flats and block heels. Cowboy boots welcome!</p>
         <p class="script">Watch your step for cow patties.</p>
         <div class="btn-row"><a class="btn" href="details.html#dress">See the dress code</a></div>''',
     shot("grass-track", "A rough two-track path through dry golden grass", "p-left wide"), flip=True) + split(f'''        <h2 class="reveal">Dogs</h2>
         <p>Freyja and her ranch dog friends Gus and Milo will be free-roaming all weekend, so keep an eye out for them.</p>
-        <div class="with-doodle start" style="gap:10px;margin-top:14px">{drawing("freyja", "Freyja, drawn in ink with her ears up and a bandana", "sm l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm")}{doodle("Milo", "sm r")}</div>''',
+        <div class="with-doodle start" style="gap:10px;margin-top:14px">{drawing("freyja", "Freyja, drawn in ink with her ears up and a bandana", "sm l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm")}</div>''',
     shot("dogs-woodpile", "Two ranch dogs grinning by a pile of fresh-cut pine logs next to a split-rail fence", "p-right wide")) + split('''        <h2 class="reveal">Weather</h2>
         <p>We're on the eastern side of the state, which means we're in the desert, and we're up high at 2,850 feet. Expect sun and wind in the day and a chill once the sun drops. Ellensburg has a reputation for being windy. Bring a warm layer.</p>
         <h2 class="reveal" style="margin-top:44px">Wifi &amp; signal</h2>
@@ -454,19 +449,16 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
       </div>
     </section>
 
-    <section id="dress" class="text-b">
-      <div class="col">
-        <span class="caps">What to wear</span>
+    <div id="dress"></div>
+''' + split('''        <span class="caps">What to wear</span>
         <h2 class="reveal">Dress code<br><i>ranch dressy, sensible shoes</i></h2>
         <p><b>Friday:</b> dressy casual. <b>Saturday:</b> ranch dressy, sensible shoes.</p>
-        <p>Think dresses and jumpsuits, slacks and blazers, or suits if you insist. Bring a layer for the evening and shoes that can handle gravel, grass, and a dirt path. Cowboy boots welcome!</p>
-      </div>
-      <div class="doodles">{doodle("dress &amp; boots", "l")}{doodle("jumpsuit", "sm")}{doodle("slacks &amp; a blazer", "r")}</div>
-    </section>
+        <p>Think dresses and jumpsuits, slacks and blazers, or suits if you insist. Bring a layer for the evening and shoes that can handle gravel, grass, and a dirt path. Cowboy boots welcome!</p>''',
+    shot("sunset-ridge", "Gina in a beanie and puffy jacket and David in a quilted overshirt, cheek to cheek on a ridge at sunset", "p-right wide")) + f'''
 
     <section id="stay" class="sec-b band-deep">
       <span class="caps">Accommodations</span>
-      <div class="with-doodle start"><h2 style="margin:0">Where to stay</h2>{doodle("tent", "sm l")}{doodle("hotel pool", "sm r")}</div>
+      <div class="with-doodle start"><h2 style="margin:0">Where to stay</h2></div>
       <div class="cols four ruled">
         <div><h3>TownePlace Suites</h3><p>By Marriott, in Ellensburg, though not in the walkable downtown area. Newly constructed with a gym and a pool. Use our booking link to reserve under the wedding block.</p><a class="btn sm" href="https://app.marriott.com/resview2?id=1793223626021&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book in our wedding block</a></div>
         <div><h3>Hotel Windrow</h3><p>In Ellensburg's downtown. Highly walkable. Mention the Phillips/Wykes wedding for a discount.</p><a class="btn sm" href="https://hotelwindrow.com/" target="_blank" rel="noopener">Visit the hotel site</a></div>
@@ -499,7 +491,6 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
         </ol>
         <p>We'll email the exact address and gate details to everyone who RSVPs.</p>
       </div>
-      <div class="doodles">{doodle("the shuttle", "r")}</div>
     </section>
 
     <div id="things-to-do"></div>
@@ -566,7 +557,7 @@ fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' 
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
         </div>''', "us-canyon", "Gina and David laughing in front of a red canyon wall", "62% 50%") + f'''    <div id="registry"></div>
-''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2>{doodle("a present, badly wrapped", "sm l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm r")}</div>
+''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2>{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm r")}</div>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a couple of suggestions.</p>
         <div class="cols ruled" style="margin-top:28px">
           <div><h3>Honeymoon Fund</h3><p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a></p></div>
