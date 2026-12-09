@@ -553,7 +553,7 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
         </div>''', "pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "50% 40%", pin=True) + f'''    <div id="registry"></div>
 ''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2></div>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a few suggestions.</p>
-        <h3 class="picks-head">Funds</h3>
+        <h3 class="picks-head">Cash funds</h3>
         <p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these. We look forward to creative emoji messages that indicate your preference.</p>
         <ul class="picks">
           <li><b>Our honeymoon.</b> We will seek: good food and coffee, inspiring art and design, and some active adventure. If you've got ideas or connections, let us know!</li>
