@@ -50,8 +50,8 @@ FAQS = [('Are kids welcome?',
   'Your presence is more than enough of a present to us! But for those of you who are stubborn, we have suggestions in the <a '
   "href='#registry'>Registry</a> below."),
  ('How do I find a carpool?',
-  "Use the carpool section of the <a href='rsvp.html#carpool'>RSVP</a>. Drivers with open seats and people who'd like a ride both tell us there, and we'll "
-  'connect you.'),
+  "Use the carpool section of the <a href='rsvp.html#carpool'>RSVP</a>. Drivers with open seats and people who'd like a ride both tell us there. "
+  "Closer to the date, we'll email drivers and riders heading the same way to introduce you."),
  ('Is there wifi at the venue?', 'Yes, but only near the house, and it may be spotty. There is no wifi, no power and no cell service in the Meadow.'),
  ('What kinds of acts are good for the variety show?',
   'Musical performances, comedic monologues, skits, bad juggling, dads telling dad jokes... no real talent required. Try to keep things around 5 mins or less. More on the <a '
@@ -132,7 +132,7 @@ RSVP_FORM = '''<div class="form-card">
 
           <fieldset id="carpool">
             <legend>Carpooling from Seattle?</legend>
-            <p class="field-help">Optional. If you're driving over and have room, or hoping for a ride, tell us here and we'll connect drivers and riders.</p>
+            <p class="field-help">Optional. If you're driving over and have room, or hoping for a ride, tell us here. Closer to the date, we'll email drivers and riders heading the same way to introduce you.</p>
             <div class="pills" style="margin-bottom:18px">
               <label class="pill"><input type="radio" name="carpool" value="Driver"><span>I'm driving and have open seats</span></label>
               <label class="pill"><input type="radio" name="carpool" value="Rider"><span>I'd like a ride</span></label>
@@ -494,7 +494,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           <li><b>Hop on the downtown shuttle.</b> It runs from Ellensburg to the top of the Ranch driveway, so you don't have to drive at all. We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</li>
           <li><b>Or drive to the Ranch Gate.</b> Park there and a shuttle takes you ~9 mins the rest of the way up the canyon.</li>
         </ol>
-        <p>We'll email the exact address and gate details to everyone who RSVPs.</p>''',
+        <p>Campers will get the address by email. Everyone else will get parking and shuttle details by email closer to the date.</p>''',
     shot("us-tube", "Gina and David taking a selfie on a crowded subway train", "p-right"), cls="top") + f'''
 
     <div id="things-to-do"></div>

@@ -119,7 +119,7 @@ function resend_(q) {
   for (var i = rows.length - 1; i >= 1; i--) {
     if (String(rows[i][3]).trim().toLowerCase() === email) {
       MailApp.sendEmail(email, "Your RSVP link for Gina & David's wedding",
-        "Here's the link to see or change your RSVP:\n\n" + rows[i][13] + "\n\nSee you at the Ranch!\nGina & David");
+        "Here's the link to see or change your RSVP:\n\n" + rows[i][13] + "\n\nMore soon,\nGina & David", { name: "Gina & David" });
       break;
     }
   }
@@ -130,7 +130,7 @@ function resend_(q) {
 function summary_(d) {
   var lines = d.guests.map(function (g) {
     var days = g.none ? "can't make it" : [g.friday ? "Friday" : "", g.saturday ? "Saturday" : ""].filter(String).join(" + ");
-    return "  " + g.name + ": " + days + (g.dietary ? " (" + g.dietary + ")" : "");
+    return "  " + g.name + ": " + days + (g.dietary ? ". Dietary: " + g.dietary : "");
   });
   lines.push("", "Staying: " + (d.lodging || "not answered"), "Getting to the Ranch: " + (d.transport || "not answered"));
   lines.push("Variety show: " + (d.talent === "No" ? "cheering" : d.talent + (d.act_desc ? ", " + d.act_desc : "")));
@@ -150,12 +150,43 @@ function notifyOwner_(d, isUpdate) {
     "\n\nAll RSVPs: " + SpreadsheetApp.getActiveSpreadsheet().getUrl());
 }
 
+var RANCH_MAP = "https://www.google.com/maps?q=Elkhorn+Ranch,+Ellensburg,+WA+98926&ftid=0x54998eaf31bc0dfb:0x3cc4f636c0b38bde";
+
 function emailGuest_(d, link, isUpdate) {
-  MailApp.sendEmail(d.email, (isUpdate ? "Your updated RSVP" : "Your RSVP") + " for Gina & David's wedding",
-    "Thanks, " + d.submitted_by + "! Here's what we have for you:\n\n" + summary_(d) +
-    "\n\nWhere: Elkhorn Ranch\nhttps://www.google.com/maps?q=Elkhorn+Ranch,+Ellensburg,+WA+98926&ftid=0x54998eaf31bc0dfb:0x3cc4f636c0b38bde" +
-    "\n\nNeed to change something? This link opens your RSVP:\n" + link +
-    "\n\nSee you at the Ranch!\nGina & David");
+  var coming = d.guests.filter(function (g) { return !g.none; });
+  var subject = (isUpdate ? "Your updated RSVP" : "Your RSVP") + " for Gina & David's wedding";
+  var body = "Thanks, " + d.submitted_by + "! Here's what we have for you:\n\n" +
+    (coming.length ? summary_(d) : d.guests.map(function (g) { return "  " + g.name + ": can't make it"; }).join("\n"));
+
+  if (!coming.length) {
+    body += "\n\nWe'll miss you! If your plans change, this link opens your RSVP so you can update it:\n" + link +
+      "\n\nWith love,\nGina & David";
+  } else {
+    var fri = coming.some(function (g) { return g.friday; });
+    var sat = coming.some(function (g) { return g.saturday; });
+    var plan = [];
+    if (fri) plan.push("Friday, May 14: Welcome & Variety Show, 5 to 9pm at Kittitas Cafe & Backyard, 301 Main St, Kittitas, WA 98934");
+    if (sat) plan.push("Saturday, May 15: The Wedding at Elkhorn Ranch. Arrive between 1 and 3pm, ceremony at 4pm\n  " + RANCH_MAP);
+
+    var next = [];
+    if (d.lodging === "Camping at the Ranch") next.push("Camping: we'll email campers the address, where to pitch your tent and what to bring.");
+    if (sat && d.transport === "Downtown shuttle") next.push("Shuttle: we'll email the shuttle schedule closer to the date, and you'll use your RSVP link to pick your times.");
+    if (sat && d.transport === "Driving to the Ranch Gate") next.push("Parking: closer to the date, we'll email directions to the Ranch Gate, where a shuttle takes you up the canyon.");
+    if (sat && d.transport !== "Downtown shuttle" && d.transport !== "Driving to the Ranch Gate")
+      next.push("Getting to the Ranch: we'll email shuttle and parking details closer to the date. You can update your choice any time with your RSVP link.");
+    if (d.carpool === "Driver") next.push("Carpool: closer to the date, we'll email you to introduce riders heading the same way.");
+    if (d.carpool === "Rider") next.push("Carpool: closer to the date, we'll email you to introduce a driver heading the same way.");
+    if (d.talent === "Yes") next.push("Variety show: hooray! We'll be in touch about your act and A/V.");
+    if (d.talent === "Maybe") next.push("Variety show: no pressure. Update your RSVP if you decide to perform.");
+    if (d.volunteer === "Yes") next.push("Volunteering: thank you! We'll reach out if we have a job for you.");
+
+    body += "\n\nThe plan:\n" + plan.map(function (l) { return "  " + l; }).join("\n");
+    if (next.length) body += "\n\nWhat happens next:\n" + next.map(function (l) { return "  " + l; }).join("\n");
+    body += "\n\nMost answers live at " + SITE_URL + "/faq.html" +
+      "\n\nNeed to change something? This link opens your RSVP:\n" + link +
+      "\n\nMore soon,\nGina & David";
+  }
+  MailApp.sendEmail(d.email, subject, body, { name: "Gina & David" });
 }
 
 // ---- helpers ----------------------------------------------------------------
