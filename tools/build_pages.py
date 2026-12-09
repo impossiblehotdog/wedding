@@ -552,18 +552,23 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
         </div>''', "pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "50% 40%", pin=True) + f'''    <div id="registry"></div>
 ''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2></div>
-        <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a couple of suggestions.</p>
-        <div class="cols ruled" style="margin-top:28px">
-          <div><h3>Honeymoon Fund</h3><p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a></p></div>
-          <div><h3>Home Improvement Fund</h3><p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a></p></div>
-        </div>''',
-    shot("us-korea", "Gina and David in a Korean bathhouse, Gina in a towel hat blowing a kiss", "p-right wide"), cls="band-deep") + f'''    <section class="sec-b band-deep" style="padding-top:0">
-      <span class="caps">A few things we'd love</span>
-      <div class="cols three registry-items" style="margin-top:18px">
-        {"".join(f'<div class="item">{ph("photo: item " + str(i), "square")}<h3>Item name</h3><p><span class="todo">Short note and where to buy</span></p></div>' for i in (1, 2, 3))}
-      </div>
-    </section>
-'''
+        <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a few suggestions.</p>
+        <h3 class="picks-head">Funds</h3>
+        <p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these.</p>
+        <ul class="picks">
+          <li>Honeymoon</li>
+          <li>Home improvement</li>
+          <li>Printing our wedding photos</li>
+          <li>Comedy shows</li>
+          <li>Home organizing services</li>
+        </ul>
+        <h3 class="picks-head">A few things we'd love</h3>
+        <ul class="picks">
+          <li><b>Bath towels</b></li>
+          <li><b>A local fruit and veg CSA share</b></li>
+          <li><b>The Nori Press,</b> a steam iron that needs no ironing board. <a href="https://nori.co/products/the-nori-press" target="_blank" rel="noopener">See it at Nori</a></li>
+        </ul>''',
+    shot("us-korea", "Gina and David in a Korean bathhouse, Gina in a towel hat blowing a kiss", "p-right wide"), cls="band-deep top")
 page("faq.html", "FAQ", faq)
 
 # ------------------------------------------------------------------ RSVP
