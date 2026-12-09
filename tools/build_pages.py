@@ -557,10 +557,8 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
         <p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these. We look forward to creative emoji messages that indicate your preference.</p>
         <ul class="picks">
           <li><b>Our honeymoon.</b> We will seek: good food and coffee, inspiring art and design, and some active adventure. If you've got ideas or connections, let us know!</li>
-          <li><b>Home improvement projects.</b> David bears some grudges with our cabinets and our fireplace.</li>
+          <li><b>Home improvement projects.</b> David bears some grudges with our cabinets, bathrooms, and fireplace.</li>
           <li><b>Printing photos from our wedding</b> and mailing them to you because you are so beautiful and cherished.</li>
-          <li><b>Comedy shows.</b></li>
-          <li><b>Home organizing services.</b></li>
         </ul>
         <h3 class="picks-head">A few things we'd love</h3>
         <ul class="picks">
@@ -568,6 +566,13 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
           <li>Because we like to cook and host at home: <b>a Seattle-area fruit and veg CSA share</b></li>
           <li>Because we love a good night's sleep: <b>extra long blackout curtains</b></li>
           <li>To put something wild on here: <b>Green Snoopy Table Lamp</b></li>
+        </ul>
+        <h3 class="picks-head">Adopt us for experiences</h3>
+        <ul class="picks">
+          <li><b>Comedy shows.</b> Let's put some giggling on the calendar.</li>
+          <li><b>Fishing.</b> David's into fly fishing. Gina wants to catch a salmon.</li>
+          <li><b>Rally driving.</b> This is on David's bucket list.</li>
+          <li><b>40 for 40.</b> Gina has a list of goals to accomplish this year she could use your help with!</li>
         </ul>''',
     shot("us-korea", "Gina and David in a Korean bathhouse, Gina in a towel hat blowing a kiss", "p-right wide"), cls="band-deep top")
 page("faq.html", "FAQ", faq)
