@@ -307,7 +307,7 @@ def let(name, alt, cls): return f'<img class="{cls}" src="{L}{name}.png" alt="{a
 # ------------------------------------------------------------------ HOME
 home = f'''    <section class="hero-b">
       <figure class="hb-left"><img src="{PH}canyon-sunset.jpg" alt="Sagebrush and the Kittitas Valley at sunset, seen from the canyon"></figure>
-      <figure class="hb-right"><img src="{PH}party-selfie.jpg" alt="Gina and David dressed up and grinning at a summer party on a lawn, with picnic tables, a big white tent and a lake behind them" style="object-position:62% 40%"></figure>
+      <figure class="hb-right"><img src="{PH}sunset-ridge.jpg" alt="Gina and David cheek to cheek on a ridge at sunset, with an orange sky over the mountains and a river below" style="object-position:66% 45%"></figure>
     </section>
 
     <section class="slogan">
@@ -468,7 +468,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
         <p><b>Friday:</b> casually festive. Jeans'll do just fine. Loud, funky, and playful clothes are very welcome too.</p>
         <p><b>Saturday:</b> garden cocktail attire with ranch-friendly shoes.</p>
         <p>Think dresses and jumpsuits, slacks and blazers, or suits if you insist. Bring a layer for the evening and shoes that can handle gravel, grass, and a dirt path. Cowboy boots welcome!</p>''',
-    shot("sunset-ridge", "Gina in a beanie and puffy jacket and David in a quilted overshirt, cheek to cheek on a ridge at sunset", "p-left wide"), flip=True) + f'''
+    shot("party-selfie", "Gina in a summer dress and David in a blazer and button-down, grinning at a lakeside party", "p-left wide"), flip=True) + f'''
 
     <div id="stay"></div>
 ''' + split('''        <span class="caps">Accommodations</span>
