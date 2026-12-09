@@ -469,7 +469,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
       <span class="caps">Accommodations</span>
       <div class="with-doodle start"><h2 style="margin:0">Where to stay</h2>{doodle("tent", "sm l")}{doodle("hotel pool", "sm r")}</div>
       <div class="cols four ruled">
-        <div><h3>TownePlace Suites</h3><p>By Marriott, in Ellensburg, though not in the walkable downtown area. Newly constructed with a gym and a pool. We have a block of rooms here: use our booking link to reserve under the wedding block.</p><a class="btn sm" href="https://app.marriott.com/resview2?id=1793223626021&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book in our wedding block</a></div>
+        <div><h3>TownePlace Suites</h3><p>By Marriott, in Ellensburg, though not in the walkable downtown area. Newly constructed with a gym and a pool. Use our booking link to reserve under the wedding block.</p><a class="btn sm" href="https://app.marriott.com/resview2?id=1793223626021&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book in our wedding block</a></div>
         <div><h3>Hotel Windrow</h3><p>In Ellensburg's downtown. Highly walkable. Mention the Phillips/Wykes wedding for a discount.</p><a class="btn sm" href="https://hotelwindrow.com/" target="_blank" rel="noopener">Visit the hotel site</a></div>
         <div><h3>Airbnbs</h3><p>There are plenty in and around Ellensburg if you'd like a kitchen or a group house.</p></div>
         <div><h3>Camping at the Ranch</h3><p>There's room for about 8 tents, in close quarters, in the upper meadow for wedding helpers. Bring your tent, bedding, a headlamp, and a towel, and tell us on your RSVP.</p></div>
