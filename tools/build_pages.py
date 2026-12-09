@@ -176,7 +176,7 @@ RSVP_FORM = '''<div class="form-card">
         </form>
 
         <div class="form-card hidden" id="rsvp-thanks">
-          <div class="with-doodle" style="margin-bottom:10px"><div class="doodle sm l" role="img" aria-label="Space for a drawing: Freyja"><div>Freyja<small>drawing to come</small></div></div><div class="doodle sm r" role="img" aria-label="Space for a drawing: ranch dog friend"><div>ranch dog friend<small>drawing to come</small></div></div></div>
+          <div class="with-doodle" style="margin-bottom:10px"><img class="drawing sm l" src="assets/img/drawings/freyja.png" alt="Freyja, drawn in ink with her ears up and a bandana"><img class="drawing sm r" src="assets/img/drawings/gus.png" alt="Gus, drawn in ink with his nose in the air and a striped bandana"></div>
           <p class="script">yeehaw!</p>
           <h2>Thank you</h2>
           <p class="lede" id="thanks-note">We got your RSVP.</p>
@@ -248,6 +248,8 @@ def shot(name, alt, cls=""):
     return f'<figure class="shot {cls} reveal"><img src="{PH}{name}.jpg" alt="{alt}" loading="lazy"></figure>'
 def doodle(label, cls=""):
     return f'<div class="doodle {cls}" role="img" aria-label="Space for a drawing: {label}"><div>{label}<small>drawing to come</small></div></div>'
+def drawing(name, alt, cls=""):
+    return f'<img class="drawing {cls}" src="assets/img/drawings/{name}.png" alt="{alt}" loading="lazy">'
 def ph(label, cls=""):
     return f'<div class="ph {cls}"><div>{label}<small>to come</small></div></div>'
 def opening(kicker, h1, inner, name, alt, pos=""):
@@ -316,7 +318,7 @@ home = f'''    <section class="hero-b">
           </div>
         </div>
       </div>
-      <div class="doodles">{doodle("Freyja", "l")}{doodle("ranch dog friend", "r")}</div>
+      <div class="doodles">{drawing("freyja", "Freyja, drawn in ink with her ears up and a bandana", "l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "r")}</div>
     </section>
 
     <section class="pair flip">
@@ -413,7 +415,7 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
         <div class="btn-row"><a class="btn" href="details.html#dress">See the dress code</a></div>''',
     shot("grass-track", "A rough two-track path through dry golden grass", "p-left wide"), flip=True) + split(f'''        <h2 class="reveal">Dogs</h2>
         <p>Freyja and her ranch dog friends Gus and Milo will be free-roaming all weekend, so keep an eye out for them.</p>
-        <div class="with-doodle start" style="gap:10px;margin-top:14px">{doodle("Freyja", "sm l")}{doodle("Gus", "sm")}{doodle("Milo", "sm r")}</div>''',
+        <div class="with-doodle start" style="gap:10px;margin-top:14px">{drawing("freyja", "Freyja, drawn in ink with her ears up and a bandana", "sm l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm")}{doodle("Milo", "sm r")}</div>''',
     shot("dogs-woodpile", "Two ranch dogs grinning by a pile of fresh-cut pine logs next to a split-rail fence", "p-right wide")) + f'''    <section class="sec-b">
       <div class="cols ruled">
         <div><h3>Weather</h3><p>We're on the eastern side of the state, which means we're in the desert, and we're up high at 2,850 feet. Expect sun and wind in the day and a chill once the sun drops. Ellensburg has a reputation for being windy. Bring a warm layer.</p></div>
@@ -561,7 +563,7 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
         </div>
         <div class="qa">
           <h2>Will you love me forever if I do this?</h2>
-          <div class="with-doodle start">{doodle("Freyja saying yes")}</div>
+          <div class="with-doodle start">{drawing("freyja", "Freyja saying yes", "")}</div>
         </div>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
     shot("us-damn-gina", "David in a Damn Gina! t-shirt and Gina in an Ew, David sweatshirt", "p-right sq"), cls="top")
@@ -572,7 +574,7 @@ fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' 
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
         </div>''', "us-canyon", "Gina and David laughing in front of a red canyon wall", "62% 50%") + f'''    <div id="registry"></div>
-''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2>{doodle("a present, badly wrapped", "sm l")}{doodle("Gus", "sm r")}</div>
+''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2>{doodle("a present, badly wrapped", "sm l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm r")}</div>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a couple of suggestions.</p>
         <div class="cols ruled" style="margin-top:28px">
           <div><h3>Honeymoon Fund</h3><p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a></p></div>

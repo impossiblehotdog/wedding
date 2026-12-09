@@ -633,3 +633,10 @@ button.btn { cursor: pointer; font-family: var(--display); }
 .picks { list-style: none; margin: 0; padding: 0; max-width: 34em; }
 .picks li { border-top: 1px solid rgba(31,30,28,.18); padding: 12px 0; }
 .picks b { font-weight: 500; }
+
+/* finished hand drawings (they replace the dashed "drawing to come" circles) */
+.drawing { display: block; width: 150px; height: auto; flex: none; }
+.drawing.sm { width: 112px; }
+.drawing.l { transform: rotate(-4deg); } .drawing.r { transform: rotate(4deg); }
+.doodles .drawing { width: 170px; }
+@media (max-width: 620px) { .with-doodle .drawing { width: 96px; } }
