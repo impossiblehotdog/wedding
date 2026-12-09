@@ -552,7 +552,7 @@ fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' 
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
         </div>''', "pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "50% 40%", pin=True) + f'''    <div id="registry"></div>
-''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2>{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm r")}</div>
+''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2></div>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a couple of suggestions.</p>
         <div class="cols ruled" style="margin-top:28px">
           <div><h3>Honeymoon Fund</h3><p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a></p></div>
