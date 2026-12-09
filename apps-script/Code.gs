@@ -152,6 +152,7 @@ function notifyOwner_(d, isUpdate) {
 function emailGuest_(d, link, isUpdate) {
   MailApp.sendEmail(d.email, (isUpdate ? "Your updated RSVP" : "Your RSVP") + " for Gina & David's wedding",
     "Thanks, " + d.submitted_by + "! Here's what we have for you:\n\n" + summary_(d) +
+    "\n\nWhere: Elkhorn Ranch\nhttps://www.google.com/maps?q=Elkhorn+Ranch,+Ellensburg,+WA+98926&ftid=0x54998eaf31bc0dfb:0x3cc4f636c0b38bde" +
     "\n\nNeed to change something? This link opens your RSVP:\n" + link +
     "\n\nSee you at the Ranch!\nGina & David");
 }

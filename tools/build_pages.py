@@ -123,7 +123,7 @@ RSVP_FORM = '''<div class="form-card">
             </div>
             <div class="with-doodle start" style="margin-top:20px">
               <div class="doodle sm l" role="img" aria-label="Space for a drawing: the shuttle"><div>the shuttle<small>drawing to come</small></div></div>
-              <p style="margin:0"><b>Heads up:</b> if you're riding the shuttle, you'll need to sign up for a specific shuttle time. <span class="todo">How and when the sign-up opens</span></p>
+              <p style="margin:0"><b>Heads up:</b> We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</p>
             </div>
           </fieldset>
 
@@ -323,7 +323,7 @@ home = f'''    <section class="hero-b">
 
     <section class="pair flip">
       {shot("apples", "Red apples on the tree in the orchard", "p-right up")}
-      {shot("ponderosa", "A tall ponderosa pine in the meadow", "p-left")}
+      {shot("ponderosa", "The twin-trunked ponderosa pine in the Meadow where the ceremony will be", "p-left")}
     </section>
 
     <section class="text-b">
@@ -452,7 +452,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
             <li><time>8pm</time><span><b>Dancing</b></span></li>
             <li><time>11pm</time><span><b>Quiet Hours</b><span>S'mores at the fire pits.</span></span></li>
           </ul>
-          <p style="margin-top:20px">Shuttle pickup and return times to be published based on RSVPs.</p>
+          <p style="margin-top:20px">We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</p>
         </div>
       </div>
     </section>
@@ -497,7 +497,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
         <h2 class="reveal">Getting to the Ranch</h2>
         <p>The canyon has one paved, single-lane road, and cars have to pull over to let each other pass, so we've hired a shuttle. There is no parking directly at the house.</p>
         <ol class="steps">
-          <li><b>Hop on the downtown shuttle.</b> It runs from Ellensburg to the top of the Ranch driveway, so you don't have to drive at all. You'll need to sign up for a specific shuttle time. <span class="todo">Stops, times and sign-up</span></li>
+          <li><b>Hop on the downtown shuttle.</b> It runs from Ellensburg to the top of the Ranch driveway, so you don't have to drive at all. We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</li>
           <li><b>Or drive to the Ranch Gate.</b> Park there and a shuttle takes you ~9 mins the rest of the way up the canyon.</li>
         </ol>
         <p>We'll email the exact address and gate details to everyone who RSVPs.</p>
@@ -505,9 +505,8 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
       <div class="doodles">{doodle("the shuttle", "r")}</div>
     </section>
 
-    <section class="text-b" id="things-to-do">
-      <div class="col">
-        <h2 class="reveal">Things to do in and around Ellensburg</h2>
+    <div id="things-to-do"></div>
+''' + split('''        <h2 class="reveal">Things to do in and around Ellensburg</h2>
         <p>Ellensburg is a small college town with deep cowboy roots. It's home to Central Washington University and the Ellensburg Rodeo, one of the biggest in the country, held every Labor Day weekend. The historic brick downtown is full of old painted murals.</p>
         <h3 class="picks-head">Our favorites</h3>
         <ul class="picks">
@@ -521,10 +520,8 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           <li><b>Farmers market:</b> the Ellensburg Farmers Market runs Saturday mornings, 9am to 1pm, on 4th Avenue downtown. It's open the morning of the wedding.</li>
           <li><b>Fly fishing:</b> Red's Fly Shop in the Yakima River Canyon runs casting lessons and half or full day guided float trips on the Yakima, Washington's only Blue Ribbon trout river. The Canyon River Grill next door is a good lunch stop even if you don't fish.</li>
           <li><b>Scenic drive:</b> Canyon Road (Highway 821) winds south of town through the Yakima River Canyon between basalt cliffs, with wildflowers in spring and lots of hawks and eagles.</li>
-        </ul>
-      </div>
-    </section>
-
+        </ul>''',
+    shot("utote-horses", "Two riders on horseback ordering at the walk-up window of Williams Campus U-Tote-Em, home of the Campus Burger, in Ellensburg", "p-left"), flip=True, cls="top") + f'''
 {REPLY}'''
 page("details.html", "Details", details)
 
