@@ -517,8 +517,8 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
         </ul>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
     "cafe-stage", "A band playing on the covered stage in the Kittitas Cafe backyard while people watch from the lawn") + f'''    <section class="twoup">
-      {shot("cafe-band", "Musicians playing guitar and saxophone under string lights and a disco ball")}
-      {shot("cafe-dancing", "Two people dancing on the lawn in front of the stage")}
+      {shot("cliff-dance", "Gina striking a dramatic dance pose in a puffy coat while David stands behind her on a grassy clifftop above the sea", "pos-cliff")}
+      {shot("rugby-selfie", "David in a Hull FC rugby jersey and Gina in a black cap, grinning together", "pos-top")}
     </section>
 ''' + split(f'''        <div class="qa">
           <h2>Why are we doing this?</h2>
@@ -544,8 +544,7 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
           {drawing("freyja-8ball", "Freyja nudging a Magic 8 Ball with her nose, its window reading YES", "big")}
         </div>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
-    '<div class="sb-side">' + shot("us-damn-gina", "David in a Damn Gina! t-shirt and Gina in an Ew, David sweatshirt", "p-right sq")
-    + shot("cliff-dance", "Gina striking a dramatic dance pose in a puffy coat while David stands behind her on a grassy clifftop above the sea", "p-right") + '</div>', cls="top")
+    shot("us-damn-gina", "David in a Damn Gina! t-shirt and Gina in an Ew, David sweatshirt", "p-right sq"), cls="top")
 page("show.html", "Variety Show", show)
 
 # ------------------------------------------------------------------ FAQ

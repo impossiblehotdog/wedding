@@ -651,3 +651,5 @@ button.btn { cursor: pointer; font-family: var(--display); }
   .ob-side .ob-extra, .sb-side .shot + .shot { width: 62vw; margin: var(--gut) 0 0 auto; }
   .sb-side .shot + .shot { margin-bottom: clamp(40px, 10vw, 70px); }
 }
+.twoup .pos-top img { object-position: 50% 22%; }
+.twoup .pos-cliff img { object-position: 50% 62%; }
