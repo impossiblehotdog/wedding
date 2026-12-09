@@ -241,7 +241,7 @@ def page(fname, title, body, extra_js=""):
       <a class="wm wm-a" href="index.html" aria-label="Gina and David, home">Gina <i>&amp;</i><span class="rest"> David</span></a>
       <div class="bar">
         <ul class="nav" id="nav">{li}</ul>
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
       </div>
     </div>
     <a class="wm wm-b" href="index.html" aria-hidden="true" tabindex="-1">David</a>
