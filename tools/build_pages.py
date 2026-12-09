@@ -186,6 +186,11 @@ RSVP_FORM = '''<div class="form-card">
             <p class="field-help" style="margin-top:12px">We'll reach out if we have a job for you.</p>
           </fieldset>
 
+          <fieldset id="song-set">
+            <legend>What is a song that gets you onto the dance floor?</legend>
+            <div class="row one"><div><label for="song">Song and artist</label><input type="text" id="song" name="song"></div></div>
+          </fieldset>
+
           <fieldset>
             <legend>Anything else?</legend>
             <div class="row one"><div><label for="notes">Notes for us</label><textarea id="notes" name="notes"></textarea></div></div>

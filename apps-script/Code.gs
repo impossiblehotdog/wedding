@@ -6,7 +6,7 @@
  *
  * What it does:
  *   - Saves each RSVP to this sheet (tabs are created on the first RSVP):
- *       Responses  one row per RSVP form (household), with a Volunteer column at the end
+ *       Responses  one row per RSVP form (household), with Volunteer and Dance song columns at the end
  *       Guests     one row per person, with Friday / Saturday attendance
  *       Variety    one row per variety show signup, with A/V needs
  *       Carpool    one row per household offering or asking for a ride from Seattle
@@ -23,7 +23,7 @@ var EMAIL_GUESTS = true;                  // email guests their confirmation + e
 // ---------------------------------------------------------------------------
 
 var RESPONSE_HEADERS = ["First sent", "Last updated", "Submitted by", "Email", "Phone", "Party size", "Guest names",
-  "Fri count", "Sat count", "Lodging", "Getting to the Ranch", "Variety show", "Notes", "Edit link", "Token", "Raw", "Volunteer"];
+  "Fri count", "Sat count", "Lodging", "Getting to the Ranch", "Variety show", "Notes", "Edit link", "Token", "Raw", "Volunteer", "Dance song"];
 var GUEST_HEADERS = ["Updated", "Name", "Party contact", "Friday", "Saturday", "Not attending", "Dietary", "Lodging", "Getting to the Ranch", "Token"];
 var VARIETY_HEADERS = ["Updated", "Contact", "Email", "Interest", "Performers", "Description", "A/V needs", "Token"];
 var CARPOOL_HEADERS = ["Updated", "Driver or rider", "Contact", "Email", "Phone", "Open seats", "Riders", "Leaving from", "Heading over", "Heading back", "Notes", "Token"];
@@ -68,7 +68,7 @@ function save_(raw) {
     var values = [firstSent, now, data.submitted_by, data.email, data.phone, data.guests.length,
       data.guests.map(function (g) { return g.name; }).join(", "),
       count("friday"), count("saturday"), data.lodging, data.transport, data.talent, data.notes,
-      link, token, JSON.stringify(data), data.volunteer].map(safe_);
+      link, token, JSON.stringify(data), data.volunteer, data.song].map(safe_);
     if (isUpdate) responses.getRange(row, 1, 1, values.length).setValues([values]);
     else responses.appendRow(values);
 
@@ -138,6 +138,7 @@ function summary_(d) {
   if (d.carpool === "Driver") lines.push("Carpool: driving from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_seats || "?") + " open seat(s), " + (d.carpool_depart || "time TBD"));
   if (d.carpool === "Rider") lines.push("Carpool: " + (d.carpool_riders || "?") + " looking for a ride from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_depart || "time TBD"));
   if (d.volunteer === "Yes") lines.push("Volunteering: yes, happy to help");
+  if (d.song) lines.push("Dance floor song: " + d.song);
   if (d.notes) lines.push("Notes: " + d.notes);
   return lines.join("\n");
 }
@@ -232,7 +233,7 @@ function tidy_(raw) {
     lodging: s(raw.lodging, 60), transport: s(raw.transport, 60),
     talent: ["Yes", "Maybe"].indexOf(raw.talent) >= 0 ? raw.talent : "No",
     volunteer: raw.volunteer === "Yes" ? "Yes" : "",
-    act_people: s(raw.act_people), act_desc: s(raw.act_desc, 2000), av_needs: s(raw.av_needs, 2000), notes: s(raw.notes, 2000),
+    act_people: s(raw.act_people), act_desc: s(raw.act_desc, 2000), av_needs: s(raw.av_needs, 2000), notes: s(raw.notes, 2000), song: s(raw.song, 200),
     carpool: ["Driver", "Rider"].indexOf(raw.carpool) >= 0 ? raw.carpool : "",
     carpool_seats: s(raw.carpool_seats, 10), carpool_riders: s(raw.carpool_riders, 10), carpool_from: s(raw.carpool_from, 120),
     carpool_depart: s(raw.carpool_depart, 120), carpool_return: s(raw.carpool_return, 120), carpool_notes: s(raw.carpool_notes, 500),
