@@ -662,3 +662,5 @@ button.btn { cursor: pointer; font-family: var(--display); }
 @media (max-width: 820px) { .open-b.pin .ob-photo { position: static; height: auto; } }
 .split-b.top.pin-left .p-left { position: sticky; top: 54px; }
 @media (max-width: 820px) { .split-b.top.pin-left .p-left { position: static; } }
+/* Registry: the how-to line under a heading, set apart from the list below it */
+.picks-note { font-style: italic; color: var(--ink-soft); margin: 4px 0 14px; }
