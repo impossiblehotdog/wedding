@@ -18,7 +18,10 @@ SEARCH = ('<meta name="claude:search" content="A wedding website for a May weeke
 
 # ------------------------------------------------------------------ SHARED COPY
 FAQS = [('Are kids welcome?',
-  'Yes! They should be included in your invite or as a +1. Reminder that you will need to catch the shuttle to get back to your car/lodging.'),
+  'Yes! Reminder that you will need to catch the shuttle to get back to your car/lodging.'),
+ ("Can I bring a date you don't know?",
+  "We'd love to look out at our wedding and know and love every face there, and space at the Ranch is limited. If we aren't on a hugging basis "
+  "with your +1 yet, we'd be grateful if you'd come solo so we can invite another friend from our list. You'll be in very good company, we promise."),
  ('Are dogs welcome?', 'No, sorry, all the dog spots have been taken by ranch dogs.'),
  ('What should I wear?',
   "Friday is casually festive. Festive casual? Jeans'll do just fine. Loud, funky, and playful clothes are very welcome too.</p><p>"
