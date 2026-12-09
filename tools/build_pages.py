@@ -83,7 +83,7 @@ RSVP_FORM = '''<div class="form-card">
           </div>
 
           <details class="lookup" id="lookup">
-            <summary>Already replied and want to change something?</summary>
+            <summary>Already RSVPd and want to update your answers?</summary>
             <p>Your confirmation email has a personal link that opens your RSVP. If you can't find it, enter the email you used and we'll send the link again.</p>
             <form id="lookup-form" class="row" style="align-items:end" novalidate>
               <div><label for="lookup-email">Email</label><input type="email" id="lookup-email" autocomplete="email"></div>
@@ -96,9 +96,15 @@ RSVP_FORM = '''<div class="form-card">
         <form class="form-card" id="rsvp-form" novalidate>
           <fieldset>
             <legend>Who's joining?</legend>
-            <p class="field-help">Add everyone you're replying for, with each person's name and the days they'll be there. Each person picks their own days, so it's fine if some of you are only coming Friday or only Saturday.</p>
             <div id="guests"></div>
-            <button type="button" class="btn" id="add-guest">+ Add another person in your party</button>
+            <div class="plus-guests" id="plus-wrap">
+              <label for="plus-count">Plus how many guests?</label>
+              <select id="plus-count">
+                <option value="0">Just me</option>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              </select>
+            </div>
           </fieldset>
 
           <fieldset>
@@ -115,14 +121,13 @@ RSVP_FORM = '''<div class="form-card">
               <label class="pill"><input type="radio" name="lodging" value="Hotel Windrow"><span>Hotel Windrow</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Airbnb"><span>An Airbnb</span></label>
               <label class="pill" id="camp-pill"><input type="radio" name="lodging" value="Camping at the Ranch"><span>Camping at the Ranch (wedding helpers)</span></label>
-              <label class="pill"><input type="radio" name="lodging" value="Home or elsewhere"><span>Home or elsewhere</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Not sure yet"><span>Not sure yet</span></label>
             </div>
             <p class="field-help" id="camp-note" style="margin-top:12px">Campers arrive Friday between 10am and 3pm and camp Friday and Saturday nights. No Saturday arrivals, please.</p>
           </fieldset>
 
           <fieldset id="transport-set">
-            <legend>How will you get to the Ranch?</legend>
+            <legend>How will you get to the Ranch Saturday?</legend>
             <div class="pills">
               <label class="pill"><input type="radio" name="transport" value="Downtown shuttle"><span>Hopping on the downtown shuttle</span></label>
               <label class="pill"><input type="radio" name="transport" value="Driving to the Ranch Gate"><span>Driving to the Ranch Gate</span></label>
@@ -595,8 +600,7 @@ page("faq.html", "FAQ", faq)
 
 # ------------------------------------------------------------------ RSVP
 form = RSVP_FORM
-rsvp = opening("RSVP", "Will you join us?", f'''        <p>One form per household. Please reply by April 1, 2027.</p>
-        <div class="rsvp-b">
+rsvp = opening("RSVP for your household by April 1, 2027", "Will you join us?", f'''        <div class="rsvp-b">
         {form}
         </div>''', "us-eggs", "Two hard-boiled eggs with doodled faces of David and Gina, about to kiss", pin=True) + GUEST_TEMPLATE
 page("rsvp.html", "RSVP", rsvp, '\n  <script src="assets/js/config.js"></script>\n  <script src="assets/js/rsvp.js"></script>')

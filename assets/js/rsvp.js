@@ -33,7 +33,7 @@
     var cards = guestsEl.querySelectorAll(".guest");
     cards.forEach(function (card, i) {
       card.querySelector("h4").textContent = i === 0 ? "You" : "Guest " + (i + 1);
-      card.querySelector(".remove-guest").classList.toggle("hidden", cards.length === 1);
+      card.querySelector(".remove-guest").classList.add("hidden");
     });
   }
 
@@ -50,6 +50,7 @@
       node.querySelectorAll("[data-event]").forEach(function (cb) { cb.checked = !!g[cb.dataset.event]; });
     }
     guestsEl.appendChild(node);
+    if (guestsEl.querySelectorAll(".guest").length === 1) guestsEl.appendChild(plusWrap);
     renumber();
     return node;
   }
@@ -92,12 +93,25 @@
   }
   guestsEl.addEventListener("change", syncSections);
 
+  // "Plus how many guests?" opens that many extra spots
+  var plusWrap = document.getElementById("plus-wrap");
+  var plusCount = document.getElementById("plus-count");
+  function setGuestCount(extra) {
+    var cards = guestsEl.querySelectorAll(".guest");
+    for (var i = cards.length - 1; i > extra; i--) cards[i].remove();
+    for (var k = guestsEl.querySelectorAll(".guest").length - 1; k < extra; k++) addGuest();
+    renumber();
+    syncSections();
+  }
+  plusCount.addEventListener("change", function () {
+    var before = guestsEl.querySelectorAll(".guest").length;
+    setGuestCount(parseInt(plusCount.value, 10) || 0);
+    var cards = guestsEl.querySelectorAll(".guest");
+    if (cards.length > before) cards[before].querySelector('[data-field="name"]').focus();
+  });
+
   addGuest();
   syncSections();
-  document.getElementById("add-guest").addEventListener("click", function () {
-    addGuest().querySelector('[data-field="name"]').focus();
-    syncSections();
-  });
 
   function syncTalent() {
     var picked = form.querySelector('input[name="talent"]:checked');
@@ -156,8 +170,10 @@
   }
 
   function fill(data, when) {
+    plusWrap.remove();
     guestsEl.innerHTML = "";
     (data.guests && data.guests.length ? data.guests : [null]).forEach(addGuest);
+    plusCount.value = String(Math.min(8, guestsEl.querySelectorAll(".guest").length - 1));
     TEXT.forEach(function (k) { if (form.elements[k]) form.elements[k].value = data[k] || ""; });
     RADIO.forEach(function (k) {
       form.querySelectorAll('input[name="' + k + '"]').forEach(function (r) { r.checked = r.value === data[k]; });
