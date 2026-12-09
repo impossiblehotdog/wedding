@@ -509,15 +509,16 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
         <p>Ellensburg is a small college town with deep cowboy roots. It's home to Central Washington University and the Ellensburg Rodeo, one of the biggest in the country, held every Labor Day weekend. The historic brick downtown is full of old painted murals, and the valley is known for its wind, which blows in off the Cascades, especially in spring.</p>
         <h3 class="picks-head">Our favorites</h3>
         <ul class="picks">
-          <li><b>Fidelina's Taqueria</b> for breakfast burritos. Downtown at 5th and Main.</li>
-          <li><b>Winegar's</b> for an espresso milkshake. The Winegar family ran a dairy in town for decades and has been making ice cream here since the 90s. There are two shops on University Way.</li>
-          <li><b>Ranch &amp; Home</b> on South Main, a fun stop for a taste of cowboy life: boots, hats, tack and feed.</li>
+          <li><b>Breakfast:</b> Fidelina's Taqueria for breakfast burritos after 11am (closed on Sundays). Or Early Bird.</li>
+          <li><b>Sweet caffeine:</b> Winegar's for an espresso milkshake.</li>
+          <li><b>Lunch:</b> On the Hook Fish and Chips.</li>
+          <li><b>Cowboy life:</b> Ranch &amp; Home for boots, hats, tack and feed.</li>
         </ul>
         <h3 class="picks-head">If you have time</h3>
         <ul class="picks">
-          <li><b>Ellensburg Farmers Market</b>, Saturday mornings 9am to 1pm on 4th Avenue downtown. It's open the morning of the wedding.</li>
-          <li><b>Dick and Jane's Spot</b> at 101 N Pearl St, an artists' home and yard covered in reflectors, bottle caps and folk art. It's a private home, so enjoy it from the sidewalk.</li>
-          <li><b>The Yakima River Canyon</b> (Canyon Road, Highway 821), a slow, winding drive south of town between basalt cliffs, with wildflowers in spring and lots of hawks and eagles.</li>
+          <li><b>Farmers market:</b> the Ellensburg Farmers Market runs Saturday mornings, 9am to 1pm, on 4th Avenue downtown. It's open the morning of the wedding.</li>
+          <li><b>Fly fishing:</b> Red's Fly Shop in the Yakima River Canyon runs casting lessons and half or full day guided float trips on the Yakima, Washington's only Blue Ribbon trout river. The Canyon River Grill next door is a good lunch stop even if you don't fish.</li>
+          <li><b>Scenic drive:</b> Canyon Road (Highway 821) winds south of town through the Yakima River Canyon between basalt cliffs, with wildflowers in spring and lots of hawks and eagles.</li>
         </ul>
       </div>
     </section>
