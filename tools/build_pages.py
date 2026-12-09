@@ -376,7 +376,7 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
         <p>The property is a parcel of Elkhorn Ranch, which is no longer one cattle ranch but a canyon wilderness preserve shared by about 20 families. Sara and Jeffrey bought the land in 2005, built the house in 2010, and made it their primary residence and happy place in 2019. As long-time environmentalists and hikers, they've made intentional choices about how the home is set up and how the land is taken care of.</p>
         <div class="btn-row"><a class="btn" href="#map">See the map</a><a class="btn" href="details.html#getting-here">Getting there</a></div>''',
     "meadow", "Sagebrush and pines in the meadow, with the house behind") + f'''    <section class="band-map" id="map">
-      <figure class="map"><img src="assets/img/ranch-map.jpg" alt="Hand-drawn map of the Ranch showing the shuttle stop on Secret Canyon Road, the main house where dinner, drinks and dancing happen, the walk down the Old Ranch Road, the bridge over the creek, the Shed with cocktails and games, the ceremony spot in the Meadow, and camping"></figure>
+      <figure class="map"><img src="assets/img/ranch-map.jpg" alt="Hand-drawn map of the Ranch: the shuttle stop on Secret Canyon Road, the drive down to the main house (dinner, drinks and dancing) with restrooms beside it, the walk to the ceremony along the Old Ranch Road with a rest stop, the bridge over Caribou Creek, the Shed with cocktails and games, the W.C., camping, and the ceremony spot in the Meadow"></figure>
     </section>
 ''' + split(f'''        <h2 class="reveal">How the day moves</h2>
         <ol class="steps">
