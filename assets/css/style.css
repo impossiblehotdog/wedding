@@ -657,3 +657,8 @@ button.btn { cursor: pointer; font-family: var(--display); }
 .twoup.one { grid-template-columns: var(--left); }
 .twoup.one .shot { aspect-ratio: 4 / 3; }
 @media (max-width: 820px) { .twoup.one { grid-template-columns: 1fr; } }
+/* Opener photo that stays put while a long column scrolls (FAQ, RSVP) */
+.open-b.pin .ob-photo { position: sticky; top: 54px; height: calc(100vh - 54px); }
+@media (max-width: 820px) { .open-b.pin .ob-photo { position: static; height: auto; } }
+.split-b.top.pin-left .p-left { position: sticky; top: 54px; }
+@media (max-width: 820px) { .split-b.top.pin-left .p-left { position: static; } }

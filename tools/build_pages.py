@@ -249,12 +249,12 @@ def drawing(name, alt, cls=""):
     return f'<img class="drawing {cls}" src="assets/img/drawings/{name}.png" alt="{alt}" loading="lazy">'
 def ph(label, cls=""):
     return f'<div class="ph {cls}"><div>{label}<small>to come</small></div></div>'
-def opening(kicker, h1, inner, name, alt, pos="", extra=""):
+def opening(kicker, h1, inner, name, alt, pos="", extra="", pin=False):
     st = f' style="object-position:{pos}"' if pos else ""
     photo = f'<figure class="ob-photo"><img src="{PH}{name}.jpg" alt="{alt}"{st}></figure>'
     if extra:
         photo = f'<div class="ob-side">{photo}{extra}</div>'
-    return f'''    <section class="open-b">
+    return f'''    <section class="open-b{" pin" if pin else ""}">
       <div class="ob-text"><div class="col">
         <span class="caps">{kicker}</span>
         <h1>{h1}</h1>
@@ -474,18 +474,16 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           <li>Stay on I-90 East for about 100 miles, over Snoqualmie Pass, to <b>Ellensburg</b>.</li>
         </ol>
         <p>That's about 1 hour 45 minutes to Ellensburg without traffic, and the Ranch is about 25 minutes past town. Friday afternoon traffic leaving Seattle can add a lot of time. Check pass conditions before you go at <a href="https://wsdot.com/travel/real-time/mountainpasses/snoqualmie" target="_blank" rel="noopener">WSDOT</a>.</p>
-        <p>While Ellensburg does have Uber and Lyft, drivers are very limited. It's often better to call a taxi. Ellensburg Taxi Service: <a href="tel:+15098998340">509-899-8340</a>.</p>''',
-    shot("us-tube", "Gina and David taking a selfie on a crowded subway train", "p-right"), cls="top") + f'''    <section class="text-b" id="ranch-shuttle">
-      <div class="col">
+        <p>While Ellensburg does have Uber and Lyft, drivers are very limited. It's often better to call a taxi. Ellensburg Taxi Service: <a href="tel:+15098998340">509-899-8340</a>.</p>
+        <div id="ranch-shuttle" style="margin-top:56px"></div>
         <h2 class="reveal">Getting to the Ranch</h2>
         <p>The canyon has one paved, single-lane road, and cars have to pull over to let each other pass, so we've hired a shuttle. There is no parking directly at the house.</p>
         <ol class="steps">
           <li><b>Hop on the downtown shuttle.</b> It runs from Ellensburg to the top of the Ranch driveway, so you don't have to drive at all. We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</li>
           <li><b>Or drive to the Ranch Gate.</b> Park there and a shuttle takes you ~9 mins the rest of the way up the canyon.</li>
         </ol>
-        <p>We'll email the exact address and gate details to everyone who RSVPs.</p>
-      </div>
-    </section>
+        <p>We'll email the exact address and gate details to everyone who RSVPs.</p>''',
+    shot("us-tube", "Gina and David taking a selfie on a crowded subway train", "p-right"), cls="top") + f'''
 
     <div id="things-to-do"></div>
 ''' + split('''        <h2 class="reveal">Things to do in and around Ellensburg</h2>
@@ -502,9 +500,13 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           <li><b>Farmers market:</b> the Ellensburg Farmers Market runs Saturday mornings, 9am to 1pm, on 4th Avenue downtown. It's open the morning of the wedding.</li>
           <li><b>Fly fishing:</b> Red's Fly Shop in the Yakima River Canyon runs casting lessons and half or full day guided float trips on the Yakima, Washington's only Blue Ribbon trout river. The Canyon River Grill next door is a good lunch stop even if you don't fish.</li>
           <li><b>Scenic drive:</b> Canyon Road (Highway 821) winds south of town through the Yakima River Canyon between basalt cliffs, with wildflowers in spring and lots of hawks and eagles.</li>
-        </ul>''',
-    shot("utote-horses", "Two riders on horseback ordering at the walk-up window of Williams Campus U-Tote-Em, home of the Campus Burger, in Ellensburg", "p-left"), flip=True, cls="top") + f'''
-{REPLY}'''
+        </ul>
+        <div class="reply" style="margin-top:clamp(80px, 10vw, 140px)">
+          <span class="caps">Kindly reply by</span>
+          <h2 class="reveal">April 1, 2027<br><i>because we&rsquo;re April Fools for love</i></h2>
+          <div class="btn-row"><a class="btn" href="rsvp.html">RSVP</a></div>
+        </div>''',
+    shot("utote-horses", "Two riders on horseback ordering at the walk-up window of Williams Campus U-Tote-Em, home of the Campus Burger, in Ellensburg", "p-left"), flip=True, cls="top pin-left")
 page("details.html", "Details", details)
 
 # ------------------------------------------------------------------ SHOW
@@ -549,8 +551,7 @@ page("show.html", "Variety Show", show)
 fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQS)
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
-        </div>''', "us-canyon", "Gina and David laughing in front of a red canyon wall", "62% 50%",
-    shot("pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "ob-extra")) + f'''    <div id="registry"></div>
+        </div>''', "pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "50% 40%", pin=True) + f'''    <div id="registry"></div>
 ''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2>{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm r")}</div>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a couple of suggestions.</p>
         <div class="cols ruled" style="margin-top:28px">
@@ -571,8 +572,7 @@ form = RSVP_FORM
 rsvp = opening("RSVP", "Will you join us?", f'''        <p>One form per household. Please reply by April 1, 2027.</p>
         <div class="rsvp-b">
         {form}
-        </div>''', "us-eggs", "Two hard-boiled eggs with doodled faces of David and Gina, about to kiss", "",
-    shot("pub-hats", "Gina and David in baseball caps, side by side in a wood-paneled pub booth", "ob-extra")) + GUEST_TEMPLATE
+        </div>''', "us-eggs", "Two hard-boiled eggs with doodled faces of David and Gina, about to kiss", pin=True) + GUEST_TEMPLATE
 page("rsvp.html", "RSVP", rsvp, '\n  <script src="assets/js/config.js"></script>\n  <script src="assets/js/rsvp.js"></script>')
 
 print("pages written")
