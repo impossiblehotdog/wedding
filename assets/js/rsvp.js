@@ -183,6 +183,7 @@
     document.getElementById("editing-note").classList.add("hidden");
     document.getElementById("lookup").classList.add("hidden");
     document.getElementById("rsvp-thanks").classList.remove("hidden");
+    document.body.classList.add("rsvp-done");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
