@@ -568,6 +568,7 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
           <li>To put something wild on here: <b>Green Snoopy Table Lamp</b></li>
         </ul>
         <h3 class="picks-head">Adopt us for experiences</h3>
+        <p>Invite us to activities you plan or we plan together.</p>
         <ul class="picks">
           <li><b>Comedy shows.</b> Let's put some giggling on the calendar.</li>
           <li><b>Fishing.</b> David's into fly fishing. Gina wants to catch a salmon.</li>
