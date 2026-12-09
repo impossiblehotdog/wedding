@@ -471,7 +471,9 @@ h1 i, h2 i { letter-spacing: -.03em; }
   transform: translateY(14px); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .popup.on .popupframe { transform: none; }
 .popup .close { position: absolute; top: 12px; right: 14px; background: none; border: 0; color: #fff; font: 400 26px/1 var(--sans); cursor: pointer; padding: 4px 8px; }
-.popup .invite-art { max-width: min(380px, 78vw, 33vh); margin: 4px auto 0; filter: invert(1) brightness(1.6); }
+.popup .invite-art { max-width: min(460px, 82vw, 42vh); margin: 4px auto 0; filter: invert(1) brightness(1.6); }
+.popup .invite-art .l-delighted { width: 100%; margin-top: 4%; }
+.popup .invite-art .l-wedding { margin-bottom: 2%; }
 .popup-links { display: flex; justify-content: flex-end; gap: 10px 30px; flex-wrap: wrap; margin-top: 18px; }
 .popup-links .btn { font-size: 1.15rem; }
 .popup :focus-visible, .btn:focus-visible, .nav a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
