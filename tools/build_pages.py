@@ -96,9 +96,9 @@ RSVP_FORM = '''<div class="form-card">
         <form class="form-card" id="rsvp-form" novalidate>
           <fieldset>
             <legend>Who's joining? <span class="tag req">Required</span></legend>
-            <p class="field-help">Add everyone you're replying for, with each person's name and the days they'll be there.</p>
+            <p class="field-help">Add everyone you're replying for, with each person's name and the days they'll be there. Each person picks their own days, so it's fine if some of you are only coming Friday or only Saturday.</p>
             <div id="guests"></div>
-            <button type="button" class="btn" id="add-guest">+ Add another person</button>
+            <button type="button" class="btn" id="add-guest">+ Add another person in your party</button>
           </fieldset>
 
           <fieldset>
@@ -201,6 +201,7 @@ GUEST_TEMPLATE = '''    <template id="guest-template">
           <div><label>Full name</label><input type="text" data-field="name" required></div>
           <div><label>Dietary needs</label><input type="text" data-field="dietary"></div>
         </div>
+        <p class="days-label">Coming to</p>
         <div class="pills">
           <label class="pill"><input type="checkbox" data-event="friday"><span>Friday welcome &amp; variety show</span></label>
           <label class="pill"><input type="checkbox" data-event="saturday"><span>Saturday wedding</span></label>

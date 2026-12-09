@@ -674,3 +674,4 @@ legend .tag.req { color: #a3261b; }
 input.invalid { border-color: #a3261b !important; box-shadow: 0 0 0 1px #a3261b; }
 .pills.invalid .pill span { border-color: #a3261b; }
 .field-error { color: #a3261b; font-size: .92rem; margin: 8px 0 0; }
+.guest .days-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 8px; }
