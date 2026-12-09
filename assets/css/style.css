@@ -205,11 +205,7 @@ section[id], div[id] { scroll-margin-top: 84px; }
 
 /* ---------- Venue ---------- */
 .map { margin: 0 auto; max-width: 1240px; }
-.map img { width: 100%;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-composite: source-in;
-          mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
-          mask-composite: intersect; }
+.map img { width: 100%; display: block; }
 .band-map { background: #dcd8cb; }
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
 .steps li { counter-increment: s; position: relative; padding: 0 0 18px 56px; }
