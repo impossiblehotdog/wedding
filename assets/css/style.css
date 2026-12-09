@@ -678,3 +678,7 @@ input.invalid { border-color: #a3261b !important; box-shadow: 0 0 0 1px #a3261b;
 .plus-guests { margin: 24px 0 28px; }
 .plus-guests label { display: block; margin-bottom: 6px; }
 .form-card .plus-guests select { width: auto; min-width: 200px; font: inherit; font-size: 1rem; padding: 8px 28px 8px 2px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background-color: transparent; color: var(--ink); box-shadow: none; }
+/* RSVP choices read as buttons before anything is picked */
+.pill span { background: rgba(29,27,24,.06); }
+.pill span:hover { background: rgba(29,27,24,.13); }
+.pill input:checked + span { background: var(--ink); color: var(--paper); }

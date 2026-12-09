@@ -173,7 +173,7 @@
     plusWrap.remove();
     guestsEl.innerHTML = "";
     (data.guests && data.guests.length ? data.guests : [null]).forEach(addGuest);
-    plusCount.value = String(Math.min(8, guestsEl.querySelectorAll(".guest").length - 1));
+    plusCount.value = String(Math.min(4, guestsEl.querySelectorAll(".guest").length - 1));
     TEXT.forEach(function (k) { if (form.elements[k]) form.elements[k].value = data[k] || ""; });
     RADIO.forEach(function (k) {
       form.querySelectorAll('input[name="' + k + '"]').forEach(function (r) { r.checked = r.value === data[k]; });
