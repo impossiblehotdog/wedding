@@ -19,12 +19,11 @@ SEARCH = ('<meta name="claude:search" content="A wedding website for a May weeke
 # ------------------------------------------------------------------ SHARED COPY
 FAQS = [('Are kids welcome?',
   'Yes! They should be included in your invite or as a +1. Reminder that you will need to catch the shuttle to get back to your car/lodging.'),
- ('Are dogs welcome?',
-  "If we don't already know that Freyja is friends with your dog, please leave your pets at home. Freyja, Gus and Milo will be freely roaming the Ranch all "
-  'weekend.'),
+ ('Are dogs welcome?', 'No, sorry, all the dog spots have been taken by ranch dogs.'),
  ('What should I wear?',
-  'Friday is dressy casual. Saturday is ranch dressy with sensible shoes: think garden cocktail attire like dresses and jumpsuits, slacks and blazers or '
-  "suits. Bolos and cowboy boots welcome. Bring a layer in case it's windy or chilly. See the <a href='details.html#dress'>dress code</a>."),
+  "Friday is casually festive. Festive casual? Jeans'll do just fine. Loud, funky, and playful clothes are very welcome too.</p><p>"
+  "Saturday is garden cocktail attire with ranch-friendly shoes. Think dresses and jumpsuits, slacks and blazers or suits. Bolos and cowboy boots "
+  "welcome. Bring a layer in case it's windy or chilly. See the <a href='details.html#dress'>dress code</a>."),
  ('What kind of shoes should I wear?', "Sensible shoes. No heels. We're walking on rocky ground, gravel and unmanicured grass."),
  ('What will the weather be like?',
   "TBD, but hopefully sunny and dry! We'll update as the date gets closer. Ellensburg has a desert climate and can get windy, so bring a warmer layer. We "
@@ -34,6 +33,13 @@ FAQS = [('Are kids welcome?',
   'shuttle will pick up from the TownePlace Suites and from the Windrow. Times to be published based on signups.'),
  ('Is the wedding indoors or outdoors?',
   'Our ceremony and reception will be outdoors, but there will be a tent in case of rain. Meals will be under the tent.'),
+ ('Is the house open to us?',
+  "Yes, though primarily we'll be outdoors. Please avail yourself of the outdoor bathroom trailer we rented so we don't overwhelm the house's systems. "
+  "Please keep an eye on any kids or drunkards. Don't damage anything and make us sad."),
+ ('How can I help at the wedding?',
+  'Thank you for offering! We have a place in the RSVP to volunteer for more specific jobs. Evergreen helpful things: tidying up, refilling water jugs, '
+  "helping people get to the right place, taking photos and video, befriending people you don't know and telling Gina about it because it will make "
+  'her happy, and general Yes Anding.'),
  ("I'm camping. What should I bring?",
   "Bring your tent, bedding, a headlamp and a towel. You'll have access to outdoor (rented) bathrooms and the outdoor shower (bring your swimsuit)."),
  ('When is the RSVP deadline?', "April 1, 2027, because we're April Fools for love. But the earlier the better."),
@@ -41,7 +47,7 @@ FAQS = [('Are kids welcome?',
   "Yes. Your confirmation email has a link that opens your RSVP so you can update it. If you've lost it, the <a href='rsvp.html'>RSVP page</a> can send it "
   'again.'),
  ('Is there a gift registry?',
-  'Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a couple of suggestions in the <a '
+  'Your presence is more than enough of a present to us! But for those of you who are stubborn, we have suggestions in the <a '
   "href='#registry'>Registry</a> below."),
  ('How do I find a carpool?',
   "Use the carpool section of the <a href='rsvp.html#carpool'>RSVP</a>. Drivers with open seats and people who'd like a ride both tell us there, and we'll "
