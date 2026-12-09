@@ -95,21 +95,21 @@ RSVP_FORM = '''<div class="form-card">
 
         <form class="form-card" id="rsvp-form" novalidate>
           <fieldset>
-            <legend>Who's joining? <span class="tag req">Required</span></legend>
+            <legend>Who's joining?</legend>
             <p class="field-help">Add everyone you're replying for, with each person's name and the days they'll be there. Each person picks their own days, so it's fine if some of you are only coming Friday or only Saturday.</p>
             <div id="guests"></div>
             <button type="button" class="btn" id="add-guest">+ Add another person in your party</button>
           </fieldset>
 
           <fieldset>
-            <legend>How do we reach you? <span class="tag req">Required</span></legend>
+            <legend>How do we reach you?</legend>
             <div class="hidden"><input type="text" id="name_check" name="submitted_by" tabindex="-1" aria-hidden="true"></div>
             <div class="row one"><div><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div></div>
-            <div class="row one"><div><label for="phone">Phone, for day-of shuttle texts (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div></div>
+            <div class="row one"><div><label for="phone">Phone, for day-of shuttle texts</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div></div>
           </fieldset>
 
           <fieldset id="lodging-set">
-            <legend>Where will you be staying? <span class="tag">Optional</span></legend>
+            <legend>Where will you be staying?</legend>
             <div class="pills">
               <label class="pill"><input type="radio" name="lodging" value="TownePlace Suites"><span>TownePlace Suites</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Hotel Windrow"><span>Hotel Windrow</span></label>
@@ -122,7 +122,7 @@ RSVP_FORM = '''<div class="form-card">
           </fieldset>
 
           <fieldset id="transport-set">
-            <legend>How will you get to the Ranch? <span class="tag">Optional</span></legend>
+            <legend>How will you get to the Ranch?</legend>
             <div class="pills">
               <label class="pill"><input type="radio" name="transport" value="Downtown shuttle"><span>Hopping on the downtown shuttle</span></label>
               <label class="pill"><input type="radio" name="transport" value="Driving to the Ranch Gate"><span>Driving to the Ranch Gate</span></label>
@@ -132,7 +132,7 @@ RSVP_FORM = '''<div class="form-card">
           </fieldset>
 
           <fieldset id="carpool">
-            <legend>Carpooling from Seattle? <span class="tag">Optional</span></legend>
+            <legend>Carpooling from Seattle?</legend>
             <p class="field-help">If you're driving over and have room, or hoping for a ride, tell us here. Closer to the date, we'll email drivers and riders heading the same way to introduce you.</p>
             <div class="pills" style="margin-bottom:18px">
               <label class="pill"><input type="radio" name="carpool" value="Driver"><span>I'm driving and have open seats</span></label>
@@ -156,7 +156,7 @@ RSVP_FORM = '''<div class="form-card">
           </fieldset>
 
           <fieldset id="talent">
-            <legend>What are you thinking for your variety show act? <span class="tag">Optional</span></legend>
+            <legend>What are you thinking for your variety show act?</legend>
             <p class="field-help">Friday, 5 to 9pm. Performing is optional and cheering counts.</p>
             <div class="pills" style="margin-bottom:18px">
               <label class="pill"><input type="radio" name="talent" value="Yes"><span>I've got an act</span></label>
@@ -171,7 +171,7 @@ RSVP_FORM = '''<div class="form-card">
           </fieldset>
 
           <fieldset id="volunteer">
-            <legend>Want to lend a hand? <span class="tag">Optional</span></legend>
+            <legend>Want to lend a hand?</legend>
             <div class="pills">
               <label class="pill"><input type="checkbox" name="volunteer" value="Yes"><span>I'm up for volunteering during the wedding</span></label>
             </div>
@@ -179,7 +179,7 @@ RSVP_FORM = '''<div class="form-card">
           </fieldset>
 
           <fieldset>
-            <legend>Anything else? <span class="tag">Optional</span></legend>
+            <legend>Anything else?</legend>
             <div class="row one"><div><label for="notes">Notes for us</label><textarea id="notes" name="notes"></textarea></div></div>
           </fieldset>
 
