@@ -285,7 +285,7 @@ def let(name, alt, cls): return f'<img class="{cls}" src="{L}{name}.png" alt="{a
 # ------------------------------------------------------------------ HOME
 home = f'''    <section class="hero-b">
       <figure class="hb-left"><img src="{PH}canyon-sunset.jpg" alt="Sagebrush and the Kittitas Valley at sunset, seen from the canyon"></figure>
-      <figure class="hb-right"><img src="{PH}sunset-ridge.jpg" alt="Gina and David cheek to cheek on a ridge at sunset, with an orange sky over the mountains and a river below" style="object-position:68% 50%"></figure>
+      <figure class="hb-right"><img src="{PH}party-selfie.jpg" alt="Gina and David dressed up and grinning at a summer party on a lawn, with picnic tables, a big white tent and a lake behind them" style="object-position:62% 40%"></figure>
     </section>
 
     <section class="slogan">
