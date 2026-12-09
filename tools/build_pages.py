@@ -403,8 +403,7 @@ venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Se
         <p class="script">Watch your step for cow patties.</p>
         <div class="btn-row"><a class="btn" href="details.html#dress">See the dress code</a></div>''',
     shot("grass-track", "A rough two-track path through dry golden grass", "p-left wide"), flip=True) + split(f'''        <h2 class="reveal">Dogs</h2>
-        <p>Freyja and her ranch dog friends Gus and Milo will be free-roaming all weekend, so keep an eye out for them.</p>
-        <div class="with-doodle start" style="gap:10px;margin-top:14px">{drawing("freyja", "Freyja, drawn in ink with her ears up and a bandana", "sm l")}{drawing("gus", "Gus, drawn in ink with his nose in the air and a striped bandana", "sm")}</div>''',
+        <p>Freyja and her ranch dog friends Gus and Milo will be free-roaming all weekend, so keep an eye out for them.</p>''',
     shot("dogs-woodpile", "Two ranch dogs grinning by a pile of fresh-cut pine logs next to a split-rail fence", "p-right wide")) + split('''        <h2 class="reveal">Weather</h2>
         <p>We're on the eastern side of the state, which means we're in the desert, and we're up high at 2,850 feet. Expect sun and wind in the day and a chill once the sun drops. Ellensburg has a reputation for being windy. Bring a warm layer.</p>
         <h2 class="reveal" style="margin-top:44px">Wifi &amp; signal</h2>
