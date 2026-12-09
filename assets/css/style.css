@@ -640,3 +640,6 @@ button.btn { cursor: pointer; font-family: var(--display); }
 .drawing.l { transform: rotate(-4deg); } .drawing.r { transform: rotate(4deg); }
 .doodles .drawing { width: 170px; }
 @media (max-width: 620px) { .with-doodle .drawing { width: 96px; } }
+
+/* Freyja and the Magic 8 Ball, Variety Show */
+.drawing.big { width: 280px; max-width: 100%; margin-top: 18px; }

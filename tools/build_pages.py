@@ -541,7 +541,6 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
         <div class="qa">
           <h2>What kind of acts?</h2>
           <p>Musical performances, comedic monologues, skits, bad juggling, dads telling dad jokes... no real talent required.</p>
-          <p class="caps" style="margin:26px 0 12px">Examples</p>
           <p>Here's a throwback to my synchronized swimming team at a WeWork talent show. Additional acts included &ldquo;Quickly Naming Dogs I've Never Seen Before&rdquo; and &ldquo;Why All Food is Soup.&rdquo;</p>
           <video class="act-video" controls playsinline preload="none" poster="assets/video/synchro-swim-thumb.jpg" aria-label="Video of a past act: synchronized swimming behind a blue tarp, in green swim caps"><source src="assets/video/synchro-swim.mp4" type="video/mp4"></video>
           <p class="video-note"><i>psst.. Camp JP, I'm counting on you for some throwbacks.</i></p>
@@ -556,7 +555,8 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
         </div>
         <div class="qa">
           <h2>Will you love me forever if I do this?</h2>
-          <div class="with-doodle start">{drawing("freyja", "Freyja saying yes", "")}</div>
+          <p>All signs point to yes.</p>
+          {drawing("freyja-8ball", "Freyja nudging a Magic 8 Ball with her nose, its window reading YES", "big")}
         </div>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
     shot("us-damn-gina", "David in a Damn Gina! t-shirt and Gina in an Ew, David sweatshirt", "p-right sq"), cls="top")
