@@ -627,3 +627,9 @@ button.btn { cursor: pointer; font-family: var(--display); }
 .hosts-b .side.hosts-photos .shot { width: auto; aspect-ratio: 3 / 4; }
 .hosts-b .side.hosts-photos .shot.span2 { grid-column: span 2; aspect-ratio: 16 / 10; }
 @media (max-width: 820px) { .hosts-b .side.hosts-photos { width: 100%; max-width: 420px; margin: 36px 0 0; } }
+
+/* Things to do lists on Details */
+.picks-head { margin: 34px 0 6px; }
+.picks { list-style: none; margin: 0; padding: 0; max-width: 34em; }
+.picks li { border-top: 1px solid rgba(31,30,28,.18); padding: 12px 0; }
+.picks b { font-weight: 500; }

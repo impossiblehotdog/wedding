@@ -430,7 +430,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           <span class="caps">Schedule, travel &amp; where to stay</span>
           <h1>Details</h1>
           <nav class="jump" aria-label="On this page">
-            <a href="#schedule-days">Schedule</a><a href="#dress">Dress code</a><a href="#stay">Where to stay</a><a href="#getting-here">Getting here</a>
+            <a href="#schedule-days">Schedule</a><a href="#dress">Dress code</a><a href="#stay">Where to stay</a><a href="#getting-here">Getting here</a><a href="#things-to-do">Things to do</a>
           </nav>
         </div>
         <div class="day" id="schedule-days">
@@ -503,10 +503,22 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
       <div class="doodles">{doodle("the shuttle", "r")}</div>
     </section>
 
-    <section class="text-b">
+    <section class="text-b" id="things-to-do">
       <div class="col">
         <h2 class="reveal">Things to do in and around Ellensburg</h2>
-        <p><span class="todo">Your recommendations go here.</span></p>
+        <p>Ellensburg is a small college town with deep cowboy roots. It's home to Central Washington University and the Ellensburg Rodeo, one of the biggest in the country, held every Labor Day weekend. The historic brick downtown is full of old painted murals, and the valley is known for its wind, which blows in off the Cascades, especially in spring.</p>
+        <h3 class="picks-head">Our favorites</h3>
+        <ul class="picks">
+          <li><b>Fidelina's Taqueria</b> for breakfast burritos. Downtown at 5th and Main.</li>
+          <li><b>Winegar's</b> for an espresso milkshake. The Winegar family ran a dairy in town for decades and has been making ice cream here since the 90s. There are two shops on University Way.</li>
+          <li><b>Ranch &amp; Home</b> on South Main, a fun stop for a taste of cowboy life: boots, hats, tack and feed.</li>
+        </ul>
+        <h3 class="picks-head">If you have time</h3>
+        <ul class="picks">
+          <li><b>Ellensburg Farmers Market</b>, Saturday mornings 9am to 1pm on 4th Avenue downtown. It's open the morning of the wedding.</li>
+          <li><b>Dick and Jane's Spot</b> at 101 N Pearl St, an artists' home and yard covered in reflectors, bottle caps and folk art. It's a private home, so enjoy it from the sidewalk.</li>
+          <li><b>The Yakima River Canyon</b> (Canyon Road, Highway 821), a slow, winding drive south of town between basalt cliffs, with wildflowers in spring and lots of hawks and eagles.</li>
+        </ul>
       </div>
     </section>
 
