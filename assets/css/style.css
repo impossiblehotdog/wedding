@@ -471,7 +471,7 @@ h1 i, h2 i { letter-spacing: -.03em; }
   transform: translateY(14px); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .popup.on .popupframe { transform: none; }
 .popup .close { position: absolute; top: 12px; right: 14px; background: none; border: 0; color: #fff; font: 400 26px/1 var(--sans); cursor: pointer; padding: 4px 8px; }
-.popup .invite-art { max-width: min(460px, 82vw, 42vh); margin: 4px auto 0; filter: invert(1) brightness(1.6); }
+.popup .invite-art { max-width: min(460px, 82vw, 38vh); margin: 4px auto 0; filter: invert(1) brightness(1.6); }
 .popup .invite-art .l-delighted { width: 100%; margin-top: 4%; }
 .popup .invite-art .l-wedding { margin-bottom: 2%; }
 .popup-links { display: flex; justify-content: flex-end; gap: 10px 30px; flex-wrap: wrap; margin-top: 18px; }
@@ -685,3 +685,10 @@ input.invalid { border-color: #a3261b !important; box-shadow: 0 0 0 1px #a3261b;
 .pill span { background: rgba(29,27,24,.06); }
 .pill span:hover { background: rgba(29,27,24,.13); }
 .pill input:checked + span { background: var(--ink); color: var(--paper); }
+/* Invitation: date on its own line under "Wedding" */
+.invite-art .date-row { display: flex; justify-content: center; align-items: flex-end; gap: 6%; margin-top: 3%; }
+.invite-art .date-row img { position: static; margin: 0; }
+.invite-art .date-row .l-may { width: 33%; }
+.invite-art .date-row .l-year { width: 27%; margin-bottom: 1.5%; }
+.popup .invite-art .tree-row { margin: 4% 0 5%; }
+.popup .invite-art .l-wedding { margin-bottom: 0; }

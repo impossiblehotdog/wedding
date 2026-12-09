@@ -378,10 +378,12 @@ home = f'''    <section class="hero-b">
           {let("delighted", "are delighted to invite you to their", "l-delighted")}
           <div class="tree-row">
             {let("tree", "Ink drawing of the ponderosa pine in the Meadow", "l-tree")}
+          </div>
+          {let("wedding", "Wedding", "l-wedding")}
+          <div class="date-row">
             {let("may15", "May 15th", "l-may")}
             {let("y2027", "2027", "l-year")}
           </div>
-          {let("wedding", "Wedding", "l-wedding")}
         </div>
         <div class="popup-links"><a class="btn" href="rsvp.html">RSVP</a><a class="btn" href="details.html">The details</a></div>
       </div>
