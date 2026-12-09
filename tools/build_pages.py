@@ -554,18 +554,18 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 ''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2></div>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a few suggestions.</p>
         <h3 class="picks-head">Funds</h3>
-        <p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these.</p>
+        <p>Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these. We look forward to creative emoji messages that indicate your preference.</p>
         <ul class="picks">
-          <li>Honeymoon</li>
-          <li>Home improvement</li>
-          <li>Printing our wedding photos</li>
-          <li>Comedy shows</li>
-          <li>Home organizing services</li>
+          <li><b>Our honeymoon.</b> We will seek: good food and coffee, inspiring art and design, and some active adventure. If you've got ideas or connections, let us know!</li>
+          <li><b>Home improvement projects.</b> David bears some grudges with our cabinets and our fireplace.</li>
+          <li><b>Printing photos from our wedding</b> and mailing them to you because you are so beautiful and cherished.</li>
+          <li><b>Comedy shows.</b></li>
+          <li><b>Home organizing services.</b></li>
         </ul>
         <h3 class="picks-head">A few things we'd love</h3>
         <ul class="picks">
           <li>Because we are serious sauna babes: <b>100% cotton bath towels</b></li>
-          <li>Because we like to cook at home and Gina likes fruit for dessert: <b>a Seattle-area fruit and veg CSA share</b></li>
+          <li>Because we like to cook and host at home: <b>a Seattle-area fruit and veg CSA share</b></li>
           <li>Because we love a good night's sleep: <b>extra long blackout curtains</b></li>
           <li>To put something wild on here: <b>Green Snoopy Table Lamp</b></li>
         </ul>''',
