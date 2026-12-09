@@ -133,7 +133,7 @@ function summary_(d) {
     return "  " + g.name + ": " + days + (g.dietary ? ". Dietary: " + g.dietary : "");
   });
   lines.push("", "Staying: " + (d.lodging || "not answered"), "Getting to the Ranch: " + (d.transport || "not answered"));
-  lines.push("Variety show: " + (d.talent === "No" ? "cheering" : d.talent === "Maybe" ? "I'll think of something" : "I've got an act" + (d.act_desc ? ", " + d.act_desc : "")));
+  lines.push("Variety show: " + (d.talent === "No" ? "cheering" : (d.talent === "Maybe" ? "I'll think of something" : "I've got an act") + (d.act_desc ? ", " + d.act_desc : "")));
   if (d.talent !== "No" && d.av_needs) lines.push("A/V needs: " + d.av_needs);
   if (d.carpool === "Driver") lines.push("Carpool: driving from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_seats || "?") + " open seat(s), " + (d.carpool_depart || "time TBD"));
   if (d.carpool === "Rider") lines.push("Carpool: " + (d.carpool_riders || "?") + " looking for a ride from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_depart || "time TBD"));
