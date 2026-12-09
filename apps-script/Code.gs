@@ -169,7 +169,7 @@ function emailGuest_(d, link, isUpdate) {
     if (sat) plan.push("Saturday, May 15: The Wedding at Elkhorn Ranch. Arrive between 1 and 3pm, ceremony at 4pm\n  " + RANCH_MAP);
 
     var next = [];
-    if (d.lodging === "Camping at the Ranch") next.push("Camping: we'll email campers the address, where to pitch your tent and what to bring.");
+    if (d.lodging === "Camping at the Ranch") next.push("Camping: plan to arrive Friday, May 14, between 10am and 3pm, and camp Friday and Saturday nights (no Saturday arrivals, please). We'll email the address, where to pitch your tent and what to bring.");
     if (sat && d.transport === "Downtown shuttle") next.push("Shuttle: we'll email the shuttle schedule closer to the date, and you'll use your RSVP link to pick your times.");
     if (sat && d.transport === "Driving to the Ranch Gate") next.push("Parking: closer to the date, we'll email directions to the Ranch Gate, where a shuttle takes you up the canyon.");
     if (sat && d.transport !== "Downtown shuttle" && d.transport !== "Driving to the Ranch Gate")

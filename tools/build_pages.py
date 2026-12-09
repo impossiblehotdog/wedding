@@ -41,6 +41,8 @@ FAQS = [('Are kids welcome?',
   "helping people get to the right place, taking photos and video, befriending people you don't know and telling Gina about it because it will make "
   'her happy, and general Yes Anding.'),
  ("I'm camping. What should I bring?",
+  "Arrive Friday, May 14, between 10am and 3pm to set up before the welcome party, and camp Friday and Saturday nights, heading out sometime Sunday. "
+  "Please don't plan to arrive Saturday: the Ranch will be busy getting ready for the wedding. "
   "Bring your tent, bedding, a headlamp and a towel. You'll have access to outdoor (rented) bathrooms and the outdoor shower (bring your swimsuit)."),
  ('When is the RSVP deadline?', "April 1, 2027, because we're April Fools for love. But the earlier the better."),
  ('Can I change my RSVP?',
@@ -118,6 +120,7 @@ RSVP_FORM = '''<div class="form-card">
               <label class="pill"><input type="radio" name="lodging" value="Home or elsewhere"><span>Home or elsewhere</span></label>
               <label class="pill"><input type="radio" name="lodging" value="Not sure yet"><span>Not sure yet</span></label>
             </div>
+            <p class="field-help" style="margin-top:12px">Campers arrive Friday between 10am and 3pm and camp Friday and Saturday nights. No Saturday arrivals, please.</p>
           </fieldset>
 
           <fieldset>
@@ -469,7 +472,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           <div><h3>TownePlace Suites</h3><p>By Marriott, in Ellensburg, though not in the walkable downtown area. Newly constructed with a gym and a pool. Use our booking link to reserve under the wedding block.</p><a class="btn sm" href="https://app.marriott.com/resview2?id=1793223626021&amp;key=GRP&amp;app=resvlink" target="_blank" rel="noopener">Book in our wedding block</a></div>
           <div><h3>Hotel Windrow</h3><p>In Ellensburg's downtown. Highly walkable. Mention the Phillips/Wykes wedding for a discount.</p><a class="btn sm" href="https://hotelwindrow.com/" target="_blank" rel="noopener">Visit the hotel site</a></div>
           <div><h3>Airbnbs</h3><p>There are plenty in and around Ellensburg if you'd like a kitchen or a group house.</p></div>
-          <div><h3>Camping at the Ranch</h3><p>There's room for about 8 tents, in close quarters, in the upper meadow for wedding helpers. Bring your tent, bedding, a headlamp, and a towel, and tell us on your RSVP.</p></div>
+          <div><h3>Camping at the Ranch</h3><p>There's room for about 8 tents, in close quarters, in the upper meadow for wedding helpers. Arrive Friday, May 14, between 10am and 3pm to set up before the welcome party, and camp Friday and Saturday nights, heading out sometime Sunday. Please don't plan to arrive Saturday: the Ranch will be busy getting ready for the wedding. Bring your tent, bedding, a headlamp, and a towel, and tell us on your RSVP.</p></div>
         </div>''',
     shot("rain-camp", "Gina and David soaked and laughing in rain jackets at a forest campsite, with a rooftop tent trailer behind them", "p-right"), cls="band-deep top") + f'''
 
