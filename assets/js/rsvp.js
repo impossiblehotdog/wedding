@@ -11,6 +11,7 @@
   var statusEl = document.getElementById("form-status");
   var submitBtn = document.getElementById("rsvp-submit");
   var talentDetails = document.getElementById("talent-details");
+  var talentMaybe = document.getElementById("talent-maybe");
   var nameCheck = document.getElementById("name_check");
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -117,7 +118,8 @@
 
   function syncTalent() {
     var picked = form.querySelector('input[name="talent"]:checked');
-    talentDetails.classList.toggle("hidden", !picked || picked.value === "No");
+    talentDetails.classList.toggle("hidden", !picked || picked.value !== "Yes");
+    talentMaybe.classList.toggle("hidden", !picked || picked.value !== "Maybe");
   }
   form.querySelectorAll('input[name="talent"]').forEach(function (r) { r.addEventListener("change", syncTalent); });
 
@@ -166,7 +168,8 @@
     var d = days();
     if (!d.coming) { data.lodging = ""; data.carpool = ""; data.song = ""; }
     if (!d.sat) { data.transport = ""; data.volunteer = ""; if (data.lodging === "Camping at the Ranch") data.lodging = ""; }
-    if (!d.fri) { data.talent = "No"; data.act_people = ""; data.act_desc = ""; data.av_needs = ""; }
+    if (!d.fri) data.talent = "No";
+    if (data.talent !== "Yes") { data.act_people = ""; data.act_desc = ""; data.av_needs = ""; }
     if (!data.carpool) ["carpool_seats", "carpool_riders", "carpool_from", "carpool_depart", "carpool_return", "carpool_notes"].forEach(function (k) { data[k] = ""; });
     return data;
   }

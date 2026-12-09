@@ -168,9 +168,10 @@ RSVP_FORM = '''<div class="form-card">
             <p class="field-help">Friday, 5 to 9pm. Performing is optional and cheering counts.</p>
             <div class="pills" style="margin-bottom:18px">
               <label class="pill"><input type="radio" name="talent" value="Yes"><span>I've got an act</span></label>
-              <label class="pill"><input type="radio" name="talent" value="Maybe"><span>Maybe</span></label>
+              <label class="pill"><input type="radio" name="talent" value="Maybe"><span>I'll think of something</span></label>
               <label class="pill"><input type="radio" name="talent" value="No"><span>I'll cheer</span></label>
             </div>
+            <p id="talent-maybe" class="field-help hidden">Great! Come back and tell us the gist of it when you're ready.</p>
             <div id="talent-details" class="hidden">
               <div class="row one"><div><label for="act_people">Who's performing?</label><input type="text" id="act_people" name="act_people"></div></div>
               <div class="row one"><div><label for="act_desc">Tell us about it</label><textarea id="act_desc" name="act_desc"></textarea></div></div>

@@ -133,7 +133,7 @@ function summary_(d) {
     return "  " + g.name + ": " + days + (g.dietary ? ". Dietary: " + g.dietary : "");
   });
   lines.push("", "Staying: " + (d.lodging || "not answered"), "Getting to the Ranch: " + (d.transport || "not answered"));
-  lines.push("Variety show: " + (d.talent === "No" ? "cheering" : d.talent + (d.act_desc ? ", " + d.act_desc : "")));
+  lines.push("Variety show: " + (d.talent === "No" ? "cheering" : d.talent === "Maybe" ? "I'll think of something" : "I've got an act" + (d.act_desc ? ", " + d.act_desc : "")));
   if (d.talent !== "No" && d.av_needs) lines.push("A/V needs: " + d.av_needs);
   if (d.carpool === "Driver") lines.push("Carpool: driving from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_seats || "?") + " open seat(s), " + (d.carpool_depart || "time TBD"));
   if (d.carpool === "Rider") lines.push("Carpool: " + (d.carpool_riders || "?") + " looking for a ride from " + (d.carpool_from || "Seattle") + ", " + (d.carpool_depart || "time TBD"));
@@ -178,7 +178,7 @@ function emailGuest_(d, link, isUpdate) {
     if (d.carpool === "Driver") next.push("Carpool: closer to the date, we'll email you to introduce riders heading the same way.");
     if (d.carpool === "Rider") next.push("Carpool: closer to the date, we'll email you to introduce a driver heading the same way.");
     if (d.talent === "Yes") next.push("Variety show: hooray! We'll be in touch about your act and A/V.");
-    if (d.talent === "Maybe") next.push("Variety show: no pressure. Update your RSVP if you decide to perform.");
+    if (d.talent === "Maybe") next.push("Variety show: great! Come back and tell us the gist of it when you're ready, using the edit link below.");
     if (d.volunteer === "Yes") next.push("Volunteering: thank you! We'll reach out if we have a job for you.");
 
     body += "\n\nThe plan:\n" + plan.map(function (l) { return "  " + l; }).join("\n");
