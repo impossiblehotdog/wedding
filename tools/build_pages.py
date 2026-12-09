@@ -515,9 +515,8 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
           <li><time>Sign up</time><span><b>On your RSVP</b><span>Tell us what you're thinking for your act and what A/V you'll need.</span></span></li>
         </ul>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
-    "cafe-stage", "A band playing on the covered stage in the Kittitas Cafe backyard while people watch from the lawn") + f'''    <section class="twoup">
+    "cafe-stage", "A band playing on the covered stage in the Kittitas Cafe backyard while people watch from the lawn") + f'''    <section class="twoup one">
       {shot("cliff-dance", "Gina striking a dramatic dance pose in a puffy coat while David stands behind her on a grassy clifftop above the sea", "pos-cliff")}
-      {shot("rugby-selfie", "David in a Hull FC rugby jersey and Gina in a black cap, grinning together", "pos-top")}
     </section>
 ''' + split(f'''        <div class="qa">
           <h2>Why are we doing this?</h2>
@@ -540,7 +539,7 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
         </div>
         <div class="qa">
           <h2>Will you love me forever if I do this?</h2>
-          {drawing("freyja-8ball", "Freyja nudging a Magic 8 Ball with her nose, its window reading YES", "big")}
+          <p>You bet your bottom!</p>
         </div>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
     shot("us-damn-gina", "David in a Damn Gina! t-shirt and Gina in an Ew, David sweatshirt", "p-right sq"), cls="top")
