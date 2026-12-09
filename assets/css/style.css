@@ -692,3 +692,4 @@ input.invalid { border-color: #a3261b !important; box-shadow: 0 0 0 1px #a3261b;
 .invite-art .date-row .l-year { width: 27%; margin-bottom: 1.5%; }
 .popup .invite-art .tree-row { margin: 4% 0 5%; }
 .popup .invite-art .l-wedding { margin-bottom: 0; }
+.invite-art .l-tree { translate: -3.5% 0; } /* the drawing leans right inside its image; this puts the trunk on the center line */
