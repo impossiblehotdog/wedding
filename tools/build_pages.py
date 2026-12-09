@@ -24,7 +24,7 @@ FAQS = [('Are kids welcome?',
   "Friday is casually festive. Festive casual? Jeans'll do just fine. Loud, funky, and playful clothes are very welcome too.</p><p>"
   "Saturday is garden cocktail attire with ranch-friendly shoes. Think dresses and jumpsuits, slacks and blazers or suits. Bolos and cowboy boots "
   "welcome. Bring a layer in case it's windy or chilly. See the <a href='details.html#dress'>dress code</a>."),
- ('What kind of shoes should I wear?', "Sensible shoes. No heels. We're walking on rocky ground, gravel and unmanicured grass."),
+ ('What kind of shoes should I wear?', "Ranch-friendly shoes. No heels. We're walking on rocky ground, gravel and unmanicured grass."),
  ('What will the weather be like?',
   "TBD, but hopefully sunny and dry! We'll update as the date gets closer. Ellensburg has a desert climate and can get windy, so bring a warmer layer. We "
   "chose this month because the creek is running, we're clear of wildfire season, and the wildflowers will be in bloom."),
@@ -167,6 +167,14 @@ RSVP_FORM = '''<div class="form-card">
               <div class="row one"><div><label for="act_desc">Tell us about it</label><textarea id="act_desc" name="act_desc"></textarea></div></div>
               <div class="row one"><div><label for="av_needs">What A/V do you need?</label><textarea id="av_needs" name="av_needs" placeholder="Microphone, speaker for a phone or laptop, instrument input, a screen, nothing at all..."></textarea></div></div>
             </div>
+          </fieldset>
+
+          <fieldset id="volunteer">
+            <legend>Want to lend a hand?</legend>
+            <div class="pills">
+              <label class="pill"><input type="checkbox" name="volunteer" value="Yes"><span>I'm up for volunteering during the wedding</span></label>
+            </div>
+            <p class="field-help" style="margin-top:12px">We'll reach out if we have a job for you.</p>
           </fieldset>
 
           <fieldset>
@@ -313,7 +321,7 @@ home = f'''    <section class="hero-b">
           <div class="reveal">
             <span class="caps">Friday, May 14 · 5 to 9pm</span>
             <h3>Welcome &amp; Variety Show</h3>
-            <p>In the backyard at Kittitas Cafe. A light dinner is provided, dress is dressy casual, and the stage is yours if you want it.</p>
+            <p>In the backyard at Kittitas Cafe. A light dinner is provided, dress is casually festive, and the stage is yours if you want it.</p>
             <a class="btn sm" href="show.html">Call for acts</a>
           </div>
           <div class="reveal">
@@ -427,13 +435,13 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           </nav>
         </div>
         <div class="day" id="schedule-days">
-          <div class="day-head"><h2>Friday, May 14</h2><span>Kittitas Cafe &amp; Backyard · dressy casual</span></div>
+          <div class="day-head"><h2>Friday, May 14</h2><span>Kittitas Cafe &amp; Backyard · casually festive</span></div>
           <ul class="sched">
             <li><time>5 to 9pm</time><span><b>Welcome &amp; Variety Show</b><span>A light dinner is provided. 301 Main St, Kittitas, WA 98934. Park on the street. <a href="show.html">Delight Gina and sign up to perform!</a></span></span></li>
           </ul>
         </div>
         <div class="day" style="margin-bottom:0">
-          <div class="day-head"><h2>Saturday, May 15</h2><span>The Ranch · ranch dressy, sensible shoes</span></div>
+          <div class="day-head"><h2>Saturday, May 15</h2><span>The Ranch · garden cocktail attire, ranch-friendly shoes</span></div>
           <ul class="sched">
             <li><time>By 3pm</time><span><b>Arrive at the Ranch</b><span>As early as 1pm, join for cocktails with the couple while everyone arrives.</span></span></li>
             <li><time>3-ish</time><span><b>Walk down to the Meadow</b><span>A group stroll down a rocky dirt path.</span></span></li>
@@ -450,8 +458,9 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
 
     <div id="dress"></div>
 ''' + split('''        <span class="caps">What to wear</span>
-        <h2 class="reveal">Dress code<br><i>ranch dressy, sensible shoes</i></h2>
-        <p><b>Friday:</b> dressy casual. <b>Saturday:</b> ranch dressy, sensible shoes.</p>
+        <h2 class="reveal">Dress code<br><i>garden cocktail attire, ranch-friendly shoes</i></h2>
+        <p><b>Friday:</b> casually festive. Jeans'll do just fine. Loud, funky, and playful clothes are very welcome too.</p>
+        <p><b>Saturday:</b> garden cocktail attire with ranch-friendly shoes.</p>
         <p>Think dresses and jumpsuits, slacks and blazers, or suits if you insist. Bring a layer for the evening and shoes that can handle gravel, grass, and a dirt path. Cowboy boots welcome!</p>''',
     shot("sunset-ridge", "Gina in a beanie and puffy jacket and David in a quilted overshirt, cheek to cheek on a ridge at sunset", "p-left wide"), flip=True) + f'''
 
@@ -518,7 +527,7 @@ page("details.html", "Details", details)
 show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts!</i>", '''        <p>Join us in the backyard at Kittitas Cafe for a welcome party with a stage.</p>
         <ul class="sched">
           <li><time>When</time><span><b>Friday, May 14, 5 to 9pm</b></span></li>
-          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Light dinner provided. Dressy casual.</span></span></li>
+          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Light dinner provided. Casually festive.</span></span></li>
           <li><time>Sign up</time><span><b>On your RSVP</b><span>Tell us what you're thinking for your act and what A/V you'll need.</span></span></li>
         </ul>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
@@ -557,7 +566,9 @@ fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' 
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
         </div>''', "pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "50% 40%", pin=True) + f'''    <div id="registry"></div>
-''' + split(f'''        <div class="with-doodle start"><h2 style="margin:0">Registry</h2></div>
+    <section class="text-b band-deep registry-b">
+      <div class="col">
+        <h2 class="reveal">Registry</h2>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a few suggestions.</p>
         <h3 class="picks-head">Cash funds</h3>
         <p class="picks-note">Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these. We look forward to creative emoji messages that indicate your preference.</p>
@@ -580,8 +591,10 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
           <li><b>Fishing.</b> David's into fly fishing. Gina wants to catch a salmon.</li>
           <li><b>Rally driving.</b> This is on David's bucket list.</li>
           <li><b>40 for 40.</b> Gina has a list of goals to accomplish this year she could use your help with!</li>
-        </ul>''',
-    shot("us-korea", "Gina and David in a Korean bathhouse, Gina in a towel hat blowing a kiss", "p-right wide"), cls="band-deep top")
+        </ul>
+      </div>
+    </section>
+'''
 page("faq.html", "FAQ", faq)
 
 # ------------------------------------------------------------------ RSVP

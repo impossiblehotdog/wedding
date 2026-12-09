@@ -93,6 +93,7 @@
     TEXT.forEach(function (k) { data[k] = String(fd.get(k) || "").trim(); });
     RADIO.forEach(function (k) { data[k] = fd.get(k) || ""; });
     if (!data.talent) data.talent = "No";
+    data.volunteer = fd.get("volunteer") ? "Yes" : "";
     // keep only the carpool answers that match the chosen role
     if (data.carpool !== "Driver") data.carpool_seats = "";
     if (data.carpool !== "Rider") data.carpool_riders = "";
@@ -115,6 +116,7 @@
     RADIO.forEach(function (k) {
       form.querySelectorAll('input[name="' + k + '"]').forEach(function (r) { r.checked = r.value === data[k]; });
     });
+    if (form.elements.volunteer) form.elements.volunteer.checked = data.volunteer === "Yes";
     nameCheck.dataset.touched = "1";
     syncTalent();
     syncCarpool();
