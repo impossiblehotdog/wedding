@@ -25,7 +25,7 @@ FAQS = [('Are kids welcome?',
   "with your +1 yet, we'd be grateful if you'd come solo so we can invite another friend from our list. You'll be in very good company, we promise."),
  ('Are dogs welcome?', 'No, sorry, all the dog spots have been taken by ranch dogs.'),
  ('What should I wear?',
-  "Friday is casually festive. Festive casual? Jeans'll do just fine. Loud, funky, and playful clothes are very welcome too.</p><p>"
+  "Friday is loud and playful: get out your funky textures, bold colors and prints, or cowboy flair. More is more! Wear whatever makes you feel fabulous and festive.</p><p>"
   "Saturday is garden cocktail attire with ranch-friendly shoes. Think dresses and jumpsuits, slacks and blazers or suits. Bolos and cowboy boots "
   "welcome. Bring a layer in case it's windy or chilly. See the <a href='details.html#dress'>dress code</a>."),
  ('What kind of shoes should I wear?', "Ranch-friendly shoes. No heels. We're walking on rocky ground, gravel and unmanicured grass."),
@@ -329,7 +329,7 @@ home = f'''    <section class="hero-b">
           <div class="reveal">
             <span class="caps">Friday, May 14 · 5 to 9pm</span>
             <h3>Welcome &amp; Variety Show</h3>
-            <p>In the backyard at Kittitas Cafe. A light dinner is provided, dress is casually festive, and the stage is yours if you want it.</p>
+            <p>In the backyard at Kittitas Cafe. A light dinner is provided, dress is loud and playful, and the stage is yours if you want it.</p>
             <a class="btn sm" href="show.html">Call for acts</a>
           </div>
           <div class="reveal">
@@ -440,7 +440,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           </nav>
         </div>
         <div class="day" id="schedule-days">
-          <div class="day-head"><h2>Friday, May 14</h2><span>Kittitas Cafe &amp; Backyard · casually festive</span></div>
+          <div class="day-head"><h2>Friday, May 14</h2><span>Kittitas Cafe &amp; Backyard · loud and playful</span></div>
           <ul class="sched">
             <li><time>5 to 9pm</time><span><b>Welcome &amp; Variety Show</b><span>A light dinner is provided. 301 Main St, Kittitas, WA 98934. Park on the street. <a href="show.html">Delight Gina and sign up to perform!</a></span></span></li>
           </ul>
@@ -465,7 +465,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
 ''' + split('''        <span class="caps">What to wear</span>
         <h2 class="reveal">Dress code</h2>
         <p><b>Friday:</b> Loud and playful: get out your funky textures, bold colors and prints, or cowboy flair. More is more! Wear whatever makes you feel fabulous and festive.</p>
-        <p><b>Saturday:</b> garden cocktail attire with ranch-friendly shoes.</p>
+        <p><b>Saturday:</b> Garden cocktail attire with ranch-friendly shoes.</p>
         <p>Think dresses and jumpsuits, slacks and blazers, or suits if you insist. Bring a layer for the evening and shoes that can handle gravel, grass, and a dirt path. Cowboy boots welcome!</p>''',
     shot("party-selfie", "Gina in a summer dress and David in a blazer and button-down, grinning at a lakeside party", "p-left wide"), flip=True) + f'''
 
@@ -536,7 +536,7 @@ page("details.html", "Details", details)
 show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts!</i>", '''        <p>Join us in the backyard at Kittitas Cafe for a welcome party with a stage.</p>
         <ul class="sched">
           <li><time>When</time><span><b>Friday, May 14, 5 to 9pm</b></span></li>
-          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Light dinner provided. Casually festive.</span></span></li>
+          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Light dinner provided. Loud and playful.</span></span></li>
           <li><time>Sign up</time><span><b>On your RSVP</b><span>Tell us what you're thinking for your act and what A/V you'll need.</span></span></li>
         </ul>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
