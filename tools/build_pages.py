@@ -566,9 +566,7 @@ fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' 
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
         </div>''', "pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "50% 40%", pin=True) + f'''    <div id="registry"></div>
-    <section class="text-b band-deep registry-b">
-      <div class="col">
-        <h2 class="reveal">Registry</h2>
+''' + split(f'''        <h2 class="reveal">Registry</h2>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a few suggestions.</p>
         <h3 class="picks-head">Cash funds</h3>
         <p class="picks-note">Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these. We look forward to creative emoji messages that indicate your preference.</p>
@@ -591,10 +589,8 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
           <li><b>Fishing.</b> David's into fly fishing. Gina wants to catch a salmon.</li>
           <li><b>Rally driving.</b> This is on David's bucket list.</li>
           <li><b>40 for 40.</b> Gina has a list of goals to accomplish this year she could use your help with!</li>
-        </ul>
-      </div>
-    </section>
-'''
+        </ul>''',
+    shot("pub-hats", "Gina and David in baseball caps, side by side in a wood-paneled pub booth", "p-right"), cls="band-deep top")
 page("faq.html", "FAQ", faq)
 
 # ------------------------------------------------------------------ RSVP
