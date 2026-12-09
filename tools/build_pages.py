@@ -555,7 +555,6 @@ show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts
         </div>
         <div class="qa">
           <h2>Will you love me forever if I do this?</h2>
-          <p>All signs point to yes.</p>
           {drawing("freyja-8ball", "Freyja nudging a Magic 8 Ball with her nose, its window reading YES", "big")}
         </div>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',

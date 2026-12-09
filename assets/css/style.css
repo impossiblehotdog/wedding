@@ -642,4 +642,4 @@ button.btn { cursor: pointer; font-family: var(--display); }
 @media (max-width: 620px) { .with-doodle .drawing { width: 96px; } }
 
 /* Freyja and the Magic 8 Ball, Variety Show */
-.drawing.big { width: 280px; max-width: 100%; margin-top: 18px; }
+.drawing.big { width: 280px; max-width: 100%; margin-top: 8px; }
