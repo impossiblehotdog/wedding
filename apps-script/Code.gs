@@ -217,3 +217,10 @@ function tidy_(raw) {
 function safe_(v) {
   return typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : v;
 }
+
+// Run this once from the editor if Google ever stops the script from opening the sheet or sending mail:
+// it asks for both permissions (tick "Select all" on the approval screen).
+function authorize() {
+  SpreadsheetApp.getActiveSpreadsheet().getName();
+  MailApp.getRemainingDailyQuota();
+}
