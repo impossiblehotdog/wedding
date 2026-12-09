@@ -385,7 +385,6 @@ home = f'''    <section class="hero-b">
             {let("y2027", "2027", "l-year")}
           </div>
         </div>
-        <div class="popup-links"><a class="btn" href="rsvp.html">RSVP</a><a class="btn" href="details.html">The details</a></div>
       </div>
     </div>'''
 page("index.html", "Home", home)
