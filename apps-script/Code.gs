@@ -16,7 +16,7 @@
  */
 
 // ---- Settings -------------------------------------------------------------
-var SITE_URL = "https://henandbean.com";  // where the site lives (no trailing slash)
+var SITE_URL = "https://ginaanddavid.com";  // where the site lives (no trailing slash)
 var NOTIFY_EMAIL = "";                    // blank = the Google account that owns this sheet
 var NOTIFY_ME = true;                     // email you on every new or changed RSVP
 var EMAIL_GUESTS = true;                  // email guests their confirmation + edit link

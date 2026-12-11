@@ -1,6 +1,6 @@
 # Gina & David's wedding site
 
-Live at **henandbean.com** (unlisted: search engines are asked not to index it).
+Live at **ginaanddavid.com** (unlisted: search engines are asked not to index it).
 
 Plain HTML, CSS and a little JavaScript. No build step: edit a file, commit, and GitHub Pages republishes in a minute or two.
 
@@ -63,14 +63,14 @@ Then send yourself a test RSVP on the live site. You should get two emails (the 
 
 If you later edit `Code.gs`, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 
-## Custom domain (henandbean.com)
+## Custom domain (ginaanddavid.com)
 
-The `CNAME` file tells GitHub Pages to serve the site at henandbean.com. In your domain's DNS settings (Squarespace Domains):
+The `CNAME` file tells GitHub Pages to serve the site at ginaanddavid.com. In your domain's DNS settings (Squarespace Domains):
 
 - Four **A** records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - One **CNAME** record for `www` → `impossiblehotdog.github.io`
 
-Then in the repo: **Settings → Pages**, Source = Deploy from a branch, `main` / root. Enter `henandbean.com` as the custom domain and check **Enforce HTTPS** once it's available.
+Then in the repo: **Settings → Pages**, Source = Deploy from a branch, `main` / root. Enter `ginaanddavid.com` as the custom domain and check **Enforce HTTPS** once it's available.
 
 ## Privacy
 
