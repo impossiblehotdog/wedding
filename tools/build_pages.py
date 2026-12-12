@@ -33,7 +33,7 @@ FAQS = [('Are kids welcome?',
   "TBD, but hopefully sunny and dry! We'll update as the date gets closer. Ellensburg has a desert climate and can get windy, so bring a warmer layer. We "
   "chose this month because the creek is running, we're clear of wildfire season, and the wildflowers will be in bloom."),
  ('Where should I park?',
-  "For Friday, you can park on the street. For Saturday, you can park at the Ranch Gate, or just take the shuttle so you don't have to drive at all. The "
+  "For Friday's variety show at the Kittitas Cafe, there's free street parking. For Saturday, you can park at the Ranch Gate, or just take the shuttle so you don't have to drive at all. The "
   'shuttle will pick up from the TownePlace Suites and from the Windrow. Times to be published based on signups. There is no parking directly at the venue/house. Everyone will need to be shuttled at least as far as from the Ranch Gate to the House.'),
  ('Is the wedding indoors or outdoors?',
   'Our ceremony and reception will be outdoors, but there will be a tent in case of rain. Meals will be under the tent.'),
