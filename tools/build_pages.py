@@ -36,7 +36,7 @@ FAQS = [('Are kids welcome?',
   "For Friday's variety show at the Kittitas Cafe, there's free street parking. For Saturday, you can park at the Ranch Gate, or just take the shuttle so you don't have to drive at all. The "
   'shuttle will pick up from the TownePlace Suites and from the Windrow. Times to be published based on signups. There is no parking directly at the venue/house. Everyone will need to be shuttled at least as far as from the Ranch Gate to the House.'),
  ('Is the wedding indoors or outdoors?',
-  'Our ceremony and reception will be outdoors, but there will be a tent in case of rain. Meals will be under the tent.'),
+  'Outdoors. Dinner will be under the tent canopy.'),
  ('Is the house open to us?',
   "Yes, though primarily we'll be outdoors. Please avail yourself of the outdoor bathroom trailer we rented so we don't overwhelm the house's systems. "
   "Please keep an eye on any kids or drunkards. Don't damage anything and make us sad."),
