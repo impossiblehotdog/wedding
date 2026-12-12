@@ -335,7 +335,7 @@ home = f'''    <section class="hero-b">
           <div class="reveal">
             <span class="caps">Friday, May 14 · 5 to 9pm</span>
             <h3>Welcome &amp; Variety Show</h3>
-            <p>In the backyard at Kittitas Cafe. Breakfast (for dinner) burritos and lemonade on us. Beer and wine available for purchase. Feel free to potluck anything additional. Dress is loud and playful, and the stage is yours if you want it.</p>
+            <p>In the backyard at Kittitas Cafe. Dress code: loud and playful. The stage is yours if you want it.</p>
             <a class="btn sm" href="show.html">Call for acts</a>
           </div>
           <div class="reveal">
