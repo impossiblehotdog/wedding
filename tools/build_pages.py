@@ -335,7 +335,7 @@ home = f'''    <section class="hero-b">
           <div class="reveal">
             <span class="caps">Friday, May 14 · 5 to 9pm</span>
             <h3>Welcome &amp; Variety Show</h3>
-            <p>In the backyard at Kittitas Cafe. A light dinner is provided, dress is loud and playful, and the stage is yours if you want it.</p>
+            <p>In the backyard at Kittitas Cafe. A light dinner and lemonade are provided, dress is loud and playful, and the stage is yours if you want it.</p>
             <a class="btn sm" href="show.html">Call for acts</a>
           </div>
           <div class="reveal">
@@ -448,7 +448,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
         <div class="day" id="schedule-days">
           <div class="day-head"><h2>Friday, May 14</h2><span>Kittitas Cafe &amp; Backyard · loud and playful</span></div>
           <ul class="sched">
-            <li><time>5 to 9pm</time><span><b>Welcome &amp; Variety Show</b><span>A light dinner is provided. 301 Main St, Kittitas, WA 98934. Park on the street. <a href="show.html">Delight Gina and sign up to perform!</a></span></span></li>
+            <li><time>5 to 9pm</time><span><b>Welcome &amp; Variety Show</b><span>A light dinner and lemonade are provided. 301 Main St, Kittitas, WA 98934. Park on the street. <a href="show.html">Delight Gina and sign up to perform!</a></span></span></li>
           </ul>
         </div>
         <div class="day" style="margin-bottom:0">
@@ -542,7 +542,7 @@ page("details.html", "Details", details)
 show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts!</i>", '''        <p>Join us in the backyard at Kittitas Cafe for a welcome party with a stage. The party is outdoors and it gets chilly once the sun goes down, so bring a warm layer.</p>
         <ul class="sched">
           <li><time>When</time><span><b>Friday, May 14, 5 to 9pm</b></span></li>
-          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Outdoors, so bring a layer. Light dinner provided. Loud and playful.</span></span></li>
+          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Outdoors, so bring a layer. Light dinner and lemonade provided. Loud and playful.</span></span></li>
           <li><time>Sign up</time><span><b>On your RSVP</b><span>Tell us what you're thinking for your act and what A/V you'll need.</span></span></li>
         </ul>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
