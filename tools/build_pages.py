@@ -584,7 +584,7 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 ''' + split(f'''        <h2 class="reveal">Registry</h2>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a few suggestions.</p>
         <h3 class="picks-head">Cash funds</h3>
-        <p class="picks-note">Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these. We look forward to creative emoji messages that indicate your preference.</p>
+        <p class="picks-note">Venmo <a href="https://venmo.com/u/Gina-Phillips-1" target="_blank" rel="noopener">@Gina-Phillips-1</a> toward any of these.</p>
         <ul class="picks">
           <li><b>Our honeymoon.</b> We will seek: good food and coffee, inspiring art and design, and some active adventure. If you've got ideas or connections, let us know!</li>
           <li><b>Home improvement projects.</b> David bears some grudges against our cabinets, bathrooms, and fireplace.</li>
