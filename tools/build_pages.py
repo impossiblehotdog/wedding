@@ -18,23 +18,23 @@ SEARCH = ('<meta name="claude:search" content="A wedding website for a May weeke
 
 # ------------------------------------------------------------------ SHARED COPY
 FAQS = [('Are kids welcome?',
-  "Yes! Reminder that you will need to catch the shuttle to get back to your car/lodging. If you'd rather have a night off, "
+  "Yes! Though keep a close eye, as there are hazards on the ranch. And reminder that you will need to catch the shuttle to get back to your car/lodging. If you'd rather have a night off, "
   "let us know and we'll share babysitter recommendations in Ellensburg."),
  ("Can I bring a date you don't know?",
   "We'd love to look out at our wedding and know and love every face there, and space at the Ranch is limited. If we aren't on a hugging basis "
-  "with your +1 yet, we'd be grateful if you'd come solo so we can invite another friend from our list. You'll be in very good company, we promise."),
+  "with your +1 yet, we'd be grateful if you'd come solo so we can invite another friend from our list. You'll be in very good company. We promise."),
  ('Are dogs welcome?', 'No, sorry, all the dog spots have been taken by ranch dogs.'),
  ('What should I wear?',
   "Friday is loud and playful: get out your funky textures, bold colors and prints, or cowboy flair. More is more! Wear whatever makes you feel fabulous and festive.</p><p>"
   "Saturday is garden cocktail attire with ranch-friendly shoes. Think dresses and jumpsuits, slacks and blazers or suits. Bolos and cowboy boots "
   "welcome. Bring a layer in case it's windy or chilly. See the <a href='details.html#dress'>dress code</a>."),
- ('What kind of shoes should I wear?', "Ranch-friendly shoes. No heels. We're walking on rocky ground, gravel and unmanicured grass."),
+ ('What kind of shoes should I wear?', "Ranch-friendly shoes. No heels. We're walking on rocky ground, gravel and unmanicured grass. Watch out for cowpies."),
  ('What will the weather be like?',
   "TBD, but hopefully sunny and dry! We'll update as the date gets closer. Ellensburg has a desert climate and can get windy, so bring a warmer layer. We "
   "chose this month because the creek is running, we're clear of wildfire season, and the wildflowers will be in bloom."),
  ('Where should I park?',
   "For Friday, you can park on the street. For Saturday, you can park at the Ranch Gate, or just take the shuttle so you don't have to drive at all. The "
-  'shuttle will pick up from the TownePlace Suites and from the Windrow. Times to be published based on signups.'),
+  'shuttle will pick up from the TownePlace Suites and from the Windrow. Times to be published based on signups. There is no parking directly at the venue/house. Everyone will need to be shuttled at least as far as from the Ranch Gate to the House.'),
  ('Is the wedding indoors or outdoors?',
   'Our ceremony and reception will be outdoors, but there will be a tent in case of rain. Meals will be under the tent.'),
  ('Is the house open to us?',
