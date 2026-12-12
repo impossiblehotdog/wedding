@@ -702,3 +702,21 @@ input.invalid { border-color: #a3261b !important; box-shadow: 0 0 0 1px #a3261b;
 .nav-toggle[aria-expanded="true"] .bars i:nth-child(1) { top: 7px; transform: rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] .bars i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+/* Registry: marking a gift so nobody doubles up */
+.gifts li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
+.gift-act { margin-left: auto; white-space: nowrap; font-size: .92rem; }
+button.gift-claim, .gift-cancel { font: inherit; font-size: .92rem; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+button.gift-claim:hover, .gift-cancel:hover { color: var(--leather); }
+.gift-done { font-style: italic; color: var(--ink-soft); }
+.gift-text { flex: 1 1 18em; }
+.gifted .gift-text, .gifted .gift-text b { color: var(--ink-soft); }
+.gift-form, .gift-msg { flex-basis: 100%; }
+.gift-form { margin: 14px 0 6px; display: grid; gap: 14px; max-width: 26em; }
+.gift-form label { display: block; font-size: .92rem; }
+.gift-help, .gift-msg { font-size: .9rem; font-style: italic; color: var(--ink-soft); margin: 6px 0 0; }
+.gift-btns { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.gift-btns .btn { margin: 0; }
+.gift-undo { border: 1.5px solid var(--ink); border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; padding: 18px 24px; margin: 0 0 18px; max-width: 34em; }
+.gift-undo p { margin: 0 0 12px; }
+.gift-undo p:last-child { margin: 0; }
+@media (max-width: 620px) { .gift-act { margin-left: 0; } }

@@ -591,11 +591,12 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
           <li><b>Printing photos from our wedding</b> and mailing them to you because you are so beautiful and cherished.</li>
         </ul>
         <h3 class="picks-head">A few things we'd love</h3>
-        <ul class="picks">
-          <li>Because we are serious sauna babes: <b>100% cotton bath towels</b></li>
-          <li>Because we like to cook and host at home: <b>a Seattle-area fruit and veg CSA share</b></li>
-          <li>Because we love a good night's sleep: <b>extra long blackout curtains</b></li>
-          <li>To put something designer-ridiculous on here: <b>Green Snoopy Table Lamp</b></li>
+        <p class="picks-note">Getting us one of these? Mark it here so nobody doubles up.</p>
+        <ul class="picks gifts" id="gifts">
+          <li class="gift" data-gift="towels"><span class="gift-text">Because we are serious sauna babes: <b>100% cotton bath towels</b></span></li>
+          <li class="gift" data-gift="csa"><span class="gift-text">Because we like to cook and host at home: <b>a Seattle-area fruit and veg CSA share</b></span></li>
+          <li class="gift" data-gift="curtains"><span class="gift-text">Because we love a good night's sleep: <b>extra long blackout curtains</b></span></li>
+          <li class="gift" data-gift="lamp"><span class="gift-text">To put something designer-ridiculous on here: <b>Green Snoopy Table Lamp</b></span></li>
         </ul>
         <h3 class="picks-head">Adopt us for experiences</h3>
         <p class="picks-note">Invite us to activities you plan or we plan together.</p>
@@ -606,7 +607,7 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
           <li><b>40 for 40.</b> Gina has a list of goals to accomplish this year she could use your help with!</li>
         </ul>''',
     shot("pub-hats", "Gina and David in baseball caps, side by side in a wood-paneled pub booth", "p-right"), cls="band-deep top")
-page("faq.html", "FAQ", faq)
+page("faq.html", "FAQ", faq, '\n  <script src="assets/js/config.js"></script>\n  <script src="assets/js/registry.js"></script>')
 
 # ------------------------------------------------------------------ RSVP
 form = RSVP_FORM

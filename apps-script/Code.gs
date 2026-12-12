@@ -10,6 +10,8 @@
  *       Guests     one row per person, with Friday / Saturday attendance
  *       Variety    one row per variety show signup, with A/V needs
  *       Carpool    one row per household offering or asking for a ride from Seattle
+ *       Registry   one row per gift a guest has said they'll get (made on the first claim).
+ *                  Delete a row to put that gift back on the list.
  *   - Emails YOU each time an RSVP arrives or changes.
  *   - Emails the GUEST a confirmation with a personal link to edit their RSVP.
  *   - When a guest edits, their old rows are replaced, not duplicated.
@@ -20,8 +22,18 @@ var SITE_URL = "https://ginaanddavid.com";  // where the site lives (no trailing
 var NOTIFY_EMAIL = "";                    // blank = the Google account that owns this sheet
 var NOTIFY_ME = true;                     // email you on every new or changed RSVP
 var EMAIL_GUESTS = true;                  // email guests their confirmation + edit link
+
+// Registry items guests can mark as "I'll get this". Keys must match data-gift in faq.html.
+// qty = how many people can claim it before it shows "Already gifted".
+var GIFTS = {
+  towels:   { name: "100% cotton bath towels", qty: 1 },
+  csa:      { name: "A Seattle-area fruit and veg CSA share", qty: 1 },
+  curtains: { name: "Extra long blackout curtains", qty: 1 },
+  lamp:     { name: "Green Snoopy Table Lamp", qty: 1 }
+};
 // ---------------------------------------------------------------------------
 
+var REGISTRY_HEADERS = ["Claimed", "Gift", "Name", "Email", "Item key", "Token"];
 var RESPONSE_HEADERS = ["First sent", "Last updated", "Submitted by", "Email", "Phone", "Party size", "Guest names",
   "Fri count", "Sat count", "Lodging", "Getting to the Ranch", "Variety show", "Notes", "Edit link", "Token", "Raw", "Volunteer", "Dance song"];
 var GUEST_HEADERS = ["Updated", "Name", "Party contact", "Friday", "Saturday", "Not attending", "Dietary", "Lodging", "Getting to the Ranch", "Token"];
@@ -35,6 +47,9 @@ function doPost(e) {
     var data = JSON.parse(e.parameter.payload || "{}");
     if (action === "get") return json_(get_(data));
     if (action === "resend") return json_(resend_(data));
+    if (action === "gifts") return json_({ ok: true, full: giftsFull_() });
+    if (action === "claim") return json_(claim_(data));
+    if (action === "unclaim") return json_(unclaim_(data));
     return json_(save_(data));
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -124,6 +139,68 @@ function resend_(q) {
     }
   }
   return { ok: true };
+}
+
+// ---- registry: "I'll get this" ----------------------------------------------
+function giftsFull_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Registry");
+  var counts = {}, full = {};
+  if (sh && sh.getLastRow() > 1) {
+    sh.getRange(2, 5, sh.getLastRow() - 1, 1).getValues().forEach(function (r) {
+      var k = String(r[0]); counts[k] = (counts[k] || 0) + 1;
+    });
+  }
+  Object.keys(GIFTS).forEach(function (k) { if ((counts[k] || 0) >= GIFTS[k].qty) full[k] = true; });
+  return full;
+}
+
+function claim_(q) {
+  var item = String(q.item || ""), gift = GIFTS[item];
+  var name = String(q.name || "").trim().slice(0, 120), email = String(q.email || "").trim().slice(0, 200);
+  if (!gift || !name || !/^\S+@\S+\.\S+$/.test(email)) return { ok: false, error: "missing name or email" };
+  var token = Utilities.getUuid();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    if (giftsFull_()[item]) return { ok: false, full: true };
+    var sh = sheet_(SpreadsheetApp.getActiveSpreadsheet(), "Registry", REGISTRY_HEADERS);
+    sh.appendRow([new Date(), gift.name, name, email, item, token].map(safe_));
+  } finally {
+    lock.releaseLock();
+  }
+  var undo = SITE_URL + "/faq.html?unclaim=" + token + "#registry";
+  try {
+    MailApp.sendEmail(email, "You're getting us: " + gift.name,
+      "Thank you, " + name + "! We've marked " + gift.name + " as yours, so nobody doubles up. Your name stays between us.\n\n" +
+      "Changed your mind? This link puts it back on the list:\n" + undo + "\n\nWith love,\nGina & David", { name: "Gina & David" });
+  } catch (err) {}
+  try {
+    MailApp.sendEmail(NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(), "Gift claimed: " + gift.name + " (" + name + ")",
+      name + " <" + email + "> is getting " + gift.name + ".\n\nRegistry tab: " + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+  } catch (err) {}
+  return { ok: true };
+}
+
+function unclaim_(q) {
+  var token = String(q.token || "");
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Registry");
+  if (!sh || !token) return { ok: false };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  var row, vals;
+  try {
+    row = findRow_(sh, 6, token);
+    if (!row) return { ok: false };
+    vals = sh.getRange(row, 1, 1, 6).getValues()[0];
+    sh.deleteRow(row);
+  } finally {
+    lock.releaseLock();
+  }
+  try {
+    MailApp.sendEmail(NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(), "Gift released: " + vals[1] + " (" + vals[2] + ")",
+      vals[2] + " <" + vals[3] + "> released " + vals[1] + ". It's back on the list.");
+  } catch (err) {}
+  return { ok: true, item: String(vals[4]), full: giftsFull_() };
 }
 
 // ---- emails -----------------------------------------------------------------
