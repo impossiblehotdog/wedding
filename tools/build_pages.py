@@ -361,7 +361,7 @@ home = f'''    <section class="hero-b">
 
     <section class="pair">
       {shot("elk-sunset", "Four bull elk in the sagebrush beyond a split-rail fence at sunset, with the valley and hills glowing behind them", "p-left wide")}
-      {shot("house-hill", "The house with its wraparound deck and solar roof, up on a rise behind a split-rail fence, under a deep blue sky with clouds", "p-right low")}
+      {shot("elkhorn-sign", "Weathered wooden sign on a post: Welcome to Elkhorn Ranch, property owners and guests only, carved with an elk and a pine tree", "p-right low")}
     </section>
 
     <section class="sec-b">
@@ -399,7 +399,7 @@ page("index.html", "Home", home)
 venue = opening("The venue", "The Ranch", '''        <p>About 2 hours east of Seattle in a rural area, Sara and Jeffrey's &ldquo;ranch&rdquo; is a special place to us. We've spent a lot of time here over the years, and our dogs have become besties.</p>
         <p>The property is a parcel of Elkhorn Ranch, which is no longer one cattle ranch but a canyon wilderness preserve shared by about 20 families. Sara and Jeffrey bought the land in 2005, built the house in 2010, and made it their primary residence and happy place in 2019. As long-time environmentalists and hikers, they've made intentional choices about how the home is set up and how the land is taken care of.</p>
         <div class="btn-row"><a class="btn" href="#map">See the map</a><a class="btn" href="details.html#getting-here">Getting there</a></div>''',
-    "elkhorn-sign", "Weathered wooden sign on a post: Welcome to Elkhorn Ranch, property owners and guests only, carved with an elk and a pine tree") + f'''    <section class="band-map" id="map">
+    "house-hill", "The house with its wraparound deck and solar roof, up on a rise behind a split-rail fence, under a deep blue sky with clouds") + f'''    <section class="band-map" id="map">
       <figure class="map"><img src="assets/img/ranch-map.jpg" alt="Hand-drawn map of the Ranch: the shuttle stop on Secret Canyon Road, the drive down to the main house (dinner, drinks and dancing) with restrooms beside it, the walk to the ceremony along the Old Ranch Road with a rest stop, the bridge over Caribou Creek, the Shed with cocktails and games, the W.C., camping, and the ceremony spot in the Meadow"></figure>
     </section>
 ''' + split(f'''        <h2 class="reveal">How the day moves</h2>
