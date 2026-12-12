@@ -367,7 +367,7 @@ home = f'''    <section class="hero-b">
     <section class="sec-b">
       <h2 class="reveal">Coming from out of town</h2>
       <div class="cols three ruled">
-        <div class="reveal"><h3>Flying in</h3><p>Seattle-Tacoma International Airport (SEA) is about a 2.5 hour drive from the venue, and the easiest airport for most people.</p><a class="btn sm" href="details.html#getting-here">Flights and driving</a></div>
+        <div class="reveal"><h3>Flying in</h3><p>Seattle-Tacoma International Airport (SEA) is about a 2.5 hour drive from the venue, and the easiest airport for most people. No car? The Bellair Airporter bus runs from Sea-Tac to Ellensburg, and FlixBus and Greyhound run from downtown Seattle.</p><a class="btn sm" href="details.html#getting-here">Flights, buses and driving</a></div>
         <div class="reveal"><h3>Where to stay</h3><p>TownePlace Suites and Hotel Windrow in Ellensburg, or one of the plenty of Airbnbs in and around town. A few helper folks are welcome to tent camp at the Ranch.</p><a class="btn sm" href="details.html#stay">Where to stay</a></div>
         <div class="reveal"><h3>Getting to the Ranch</h3><p>There is no parking directly at the house, so we've hired a shuttle. Hop on downtown, or drive to the Ranch Gate and hop on the shuttle from there.</p><a class="btn sm" href="details.html#ranch-shuttle">Shuttle and parking</a></div>
       </div>
@@ -490,7 +490,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
 ''' + split('''        <span class="caps">Getting here</span>
         <h2 class="reveal">Flights</h2>
         <p>Seattle-Tacoma International Airport (SEA) is about a 2.5 hour drive from the venue, and the easiest airport for most people.</p>
-        <p>The closest commercial airport to Ellensburg is Yakima Air Terminal (YKM), about 50 minutes south by car. Pangborn Memorial in Wenatchee (EAT) is about an hour and 40 minutes away. Both are small airports with flights mostly through Seattle, and you'd need a car from either one.</p>
+        <p>The closest commercial airport to Ellensburg is Yakima Air Terminal (YKM), about 50 minutes south by car. It's a small airport with flights mostly through Seattle, and you'd need a car from there.</p>
         <p>Driving over from Seattle? You can offer or ask for a carpool on your <a href="rsvp.html#carpool">RSVP</a>.</p>
         <h2 class="reveal" style="margin-top:44px">No car? Take the bus</h2>
         <p><b>From Sea-Tac:</b> the <a href="https://airporter.com/shuttle/schedules/yakima-to-sea-tac/" target="_blank" rel="noopener">Bellair Airporter Shuttle</a> runs from the airport to Ellensburg four times a day, about 2.5 hours and roughly $55 each way, with stops at Love's Travel Stop and the CWU Starbucks. It leaves from the Arrivals curb near Door 02 at the south end of baggage claim. Book online at least 24 hours ahead. To make the Friday welcome party at 5pm, take an early-afternoon departure or earlier.</p>
@@ -521,7 +521,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
         <ul class="picks">
           <li><b>Breakfast:</b> Fidelina's Taqueria for breakfast burritos after 11am (closed on Sundays). Or Early Bird. And of course Kittitas Cafe.</li>
           <li><b>Sweet caffeine:</b> Winegar's for an espresso milkshake.</li>
-          <li><b>Lunch:</b> On the Hook Fish and Chips food truck (moves around).</li>
+          <li><b>Lunch:</b> On the Hook Fish and Chips food truck (moves around). Or U-Tote-Em, the walk-up burger stand, for a Campus Burger.</li>
           <li><b>Cowboy life:</b> Ranch &amp; Home for boots, hats, tack and feed.</li>
         </ul>
         <h3 class="picks-head">If you have time</h3>
