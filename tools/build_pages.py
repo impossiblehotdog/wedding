@@ -539,10 +539,10 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
 page("details.html", "Details", details)
 
 # ------------------------------------------------------------------ SHOW
-show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts!</i>", '''        <p>Join us in the backyard at Kittitas Cafe for a welcome party with a stage.</p>
+show = opening("Friday, May 14 · 5 to 9pm", "Variety Show<br><i>a call for acts!</i>", '''        <p>Join us in the backyard at Kittitas Cafe for a welcome party with a stage. The party is outdoors and it gets chilly once the sun goes down, so bring a warm layer.</p>
         <ul class="sched">
           <li><time>When</time><span><b>Friday, May 14, 5 to 9pm</b></span></li>
-          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Light dinner provided. Loud and playful.</span></span></li>
+          <li><time>Where</time><span><b>Kittitas Cafe &amp; Backyard</b><span>Outdoors, so bring a layer. Light dinner provided. Loud and playful.</span></span></li>
           <li><time>Sign up</time><span><b>On your RSVP</b><span>Tell us what you're thinking for your act and what A/V you'll need.</span></span></li>
         </ul>
         <div class="btn-row"><a class="btn" href="rsvp.html#talent">Sign up</a></div>''',
