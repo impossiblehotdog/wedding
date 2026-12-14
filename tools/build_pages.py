@@ -580,7 +580,7 @@ page("show.html", "Variety Show", show)
 fq = "\n".join(f'          <details><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQS)
 faq = opening("FAQ", "Good questions", f'''        <div class="faq">
 {fq}
-        </div>''', "pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "50% 40%", pin=True) + f'''    <div id="registry"></div>
+        </div>''', "love-wall", "Gina and David on either side of the painted words i love you so much on a mint green wall", "50% 100%", pin=True) + f'''    <div id="registry"></div>
 ''' + split(f'''        <h2 class="reveal">Registry</h2>
         <p style="margin-top:20px">Your presence is more than enough of a present to us! But for those of you who are stubborn, we have a few suggestions.</p>
         <h3 class="picks-head">Cash funds</h3>
@@ -606,7 +606,7 @@ faq = opening("FAQ", "Good questions", f'''        <div class="faq">
           <li><b>Rally driving.</b> This is on David's bucket list.</li>
           <li><b>40 for 40.</b> Gina has a list of goals to accomplish this year she could use your help with!</li>
         </ul>''',
-    shot("pub-hats", "Gina and David in baseball caps, side by side in a wood-paneled pub booth", "p-right"), cls="band-deep top")
+    shot("pasta-laugh", "David running a pasta cutter along a sheet of ravioli while Gina, in a red mushroom apron, doubles over laughing", "p-right"), cls="band-deep top")
 page("faq.html", "FAQ", faq, '\n  <script src="assets/js/config.js"></script>\n  <script src="assets/js/registry.js"></script>')
 
 # ------------------------------------------------------------------ RSVP
