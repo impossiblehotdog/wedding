@@ -720,3 +720,14 @@ button.gift-claim:hover, .gift-cancel:hover { color: var(--leather); }
 .gift-undo p { margin: 0 0 12px; }
 .gift-undo p:last-child { margin: 0; }
 @media (max-width: 620px) { .gift-act { margin-left: 0; } }
+
+/* Add to calendar (Home weekend cards, Details schedule) */
+.addcal { position: relative; display: inline-block; margin: 0 0 0 30px; font-size: .95rem; }
+.addcal.in-day { margin: 18px 0 0; display: block; }
+.addcal summary { list-style: none; cursor: pointer; display: inline-block; font: 400 1.1rem/1.5 var(--display); border-bottom: 1px solid currentColor; transition: opacity .2s; }
+.addcal summary:hover { opacity: .55; }
+.addcal summary::-webkit-details-marker { display: none; }
+.addcal-menu { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); min-width: 230px; background: var(--paper); border: 1px solid var(--ink); padding: 6px 0; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.addcal-menu a { display: block; padding: 9px 16px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.addcal-menu a:hover { background: var(--paper-deep); text-decoration: underline; }
+@media (max-width: 620px) { .addcal { margin: 10px 0 0; display: block; } }

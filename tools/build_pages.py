@@ -311,6 +311,54 @@ REPLY = '''    <section class="text-b reply">
 L = "assets/img/lettering/"
 def let(name, alt, cls): return f'<img class="{cls}" src="{L}{name}.png" alt="{alt}">'
 
+
+# ------------------------------------------------------------------ ADD TO CALENDAR
+from urllib.parse import quote
+CAL = {
+    "friday": dict(title="Gina & David: Welcome Party & Variety Show",
+        start="20270514T170000", end="20270514T210000",
+        utc=("20270515T000000Z", "20270515T040000Z"),
+        loc="Kittitas Cafe, 301 Main St, Kittitas, WA 98934",
+        desc="In the backyard at Kittitas Cafe. Dress code: loud and playful. Breakfast (for dinner) burritos and lemonade on us. Outdoors, so bring a warm layer. Details: https://ginaanddavid.com/details.html"),
+    "saturday": dict(title="Gina & David's Wedding",
+        start="20270515T150000", end="20270515T230000",
+        utc=("20270515T220000Z", "20270516T060000Z"),
+        loc="Elkhorn Ranch, Ellensburg, WA 98926",
+        desc="Arrive by 3pm (as early as 1pm for cocktails with the couple). Ceremony in the Meadow at 4pm, then cocktails, BBQ dinner and dancing. Garden cocktail attire with ranch-friendly shoes. No parking at the house: we'll email shuttle and parking details closer to the date. Full schedule: https://ginaanddavid.com/details.html"),
+}
+def _iso(t): return f"{t[:4]}-{t[4:6]}-{t[6:8]}T{t[9:11]}:{t[11:13]}:00-07:00"
+def _ics_text(t): return t.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+def write_ics():
+    os.makedirs(os.path.join(D, "assets/cal"), exist_ok=True)
+    for key, e in CAL.items():
+        lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ginaanddavid.com//Wedding//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+                 "BEGIN:VEVENT", f"UID:{key}-2027@ginaanddavid.com", "DTSTAMP:20261214T000000Z",
+                 f"DTSTART:{e['utc'][0]}", f"DTEND:{e['utc'][1]}", f"SUMMARY:{_ics_text(e['title'])}",
+                 f"LOCATION:{_ics_text(e['loc'])}", f"DESCRIPTION:{_ics_text(e['desc'])}", "URL:https://ginaanddavid.com",
+                 "END:VEVENT", "END:VCALENDAR"]
+        out = []
+        for l in lines:  # fold long lines at 74 octets
+            b = l.encode()
+            while len(b) > 74:
+                cut = 74
+                while (b[cut] & 0xC0) == 0x80: cut -= 1
+                out.append(b[:cut].decode()); b = b" " + b[cut:]
+            out.append(b.decode())
+        open(os.path.join(D, f"assets/cal/{key}.ics"), "w", newline="").write("\r\n".join(out) + "\r\n")
+def addcal(key, cls=""):
+    e = CAL[key]
+    g = ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + quote(e["title"]) +
+         f"&dates={e['start']}/{e['end']}&ctz=America/Los_Angeles&location=" + quote(e["loc"]) + "&details=" + quote(e["desc"]))
+    o = ("https://outlook.live.com/calendar/0/action/compose?subject=" + quote(e["title"]) +
+         "&startdt=" + quote(_iso(e["start"])) + "&enddt=" + quote(_iso(e["end"])) +
+         "&location=" + quote(e["loc"]) + "&body=" + quote(e["desc"]))
+    return (f'<details class="addcal {cls}"><summary>Add to calendar &raquo;</summary><div class="addcal-menu">'
+            f'<a href="{g.replace("&", "&amp;")}" target="_blank" rel="noopener">Google Calendar</a>'
+            f'<a href="assets/cal/{key}.ics" download="gina-and-david-{key}.ics">Apple or Outlook (.ics file)</a>'
+            f'<a href="{o.replace("&", "&amp;")}" target="_blank" rel="noopener">Outlook.com</a>'
+            f'</div></details>')
+write_ics()
+
 # ------------------------------------------------------------------ HOME
 home = f'''    <section class="hero-b">
       <figure class="hb-left"><img src="{PH}canyon-sunset.jpg" alt="Sagebrush and the Kittitas Valley at sunset, seen from the canyon"></figure>
@@ -338,12 +386,14 @@ home = f'''    <section class="hero-b">
             <h3>Welcome &amp; Variety Show</h3>
             <p>In the backyard at Kittitas Cafe. Dress code: loud and playful. The stage is yours if you want it.</p>
             <a class="btn sm" href="show.html">Call for acts</a>
+            {addcal("friday")}
           </div>
           <div class="reveal">
             <span class="caps">Saturday, May 15 · arrive by 3pm</span>
             <h3>The Wedding</h3>
             <p>At the Ranch. Arrive by 3 for cocktail hour with the couple. Stroll to the Meadow for the 4pm ceremony.</p>
             <a class="btn sm" href="details.html#schedule">Full schedule</a>
+            {addcal("saturday")}
           </div>
         </div>
       </div>
@@ -451,6 +501,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
           <ul class="sched">
             <li><time>5 to 9pm</time><span><b>Welcome &amp; Variety Show</b><span>Breakfast (for dinner) burritos and lemonade on us. Beer and wine available for purchase. Feel free to potluck anything additional. 301 Main St, Kittitas, WA 98934. Park on the street. <a href="show.html">Delight Gina and sign up to perform!</a></span></span></li>
           </ul>
+          {addcal("friday", "in-day")}
         </div>
         <div class="day" style="margin-bottom:0">
           <div class="day-head"><h2>Saturday, May 15</h2><span>The Ranch · garden cocktail attire, ranch-friendly shoes</span></div>
@@ -463,6 +514,7 @@ details = f'''    <section id="schedule" class="photo-band pines" style="backgro
             <li><time>8pm</time><span><b>Dancing</b></span></li>
             <li><time>11pm</time><span><b>Quiet Hours</b><span>S'mores at the fire pits.</span></span></li>
           </ul>
+          {addcal("saturday", "in-day")}
           <p style="margin-top:20px">We'll send out the shuttle schedule and signup closer to the date, based on RSVPs.</p>
         </div>
       </div>

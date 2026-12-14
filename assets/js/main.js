@@ -64,3 +64,11 @@ document.documentElement.classList.add("js");
   try { seen = sessionStorage.getItem("gd-invite-seen") === "1"; } catch (err) {}
   if (!seen) { open(); try { sessionStorage.setItem("gd-invite-seen", "1"); } catch (err) {} }
 })();
+
+// Close an open "Add to calendar" menu on an outside click or Escape
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.addcal[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') document.querySelectorAll('details.addcal[open]').forEach(function (d) { d.removeAttribute('open'); });
+});
