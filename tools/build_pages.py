@@ -321,8 +321,8 @@ CAL = {
         loc="Kittitas Cafe, 301 Main St, Kittitas, WA 98934",
         desc="In the backyard at Kittitas Cafe. Dress code: loud and playful. Breakfast (for dinner) burritos and lemonade on us. Outdoors, so bring a warm layer. Details: https://ginaanddavid.com/details.html"),
     "saturday": dict(title="Gina & David's Wedding",
-        start="20270515T150000", end="20270515T230000",
-        utc=("20270515T220000Z", "20270516T060000Z"),
+        start="20270515T150000", end="20270516T000000",
+        utc=("20270515T220000Z", "20270516T070000Z"),
         loc="Elkhorn Ranch, Ellensburg, WA 98926",
         desc="Arrive by 3pm (as early as 1pm for cocktails with the couple). Ceremony in the Meadow at 4pm, then cocktails, BBQ dinner and dancing. Garden cocktail attire with ranch-friendly shoes. No parking at the house: we'll email shuttle and parking details closer to the date. Full schedule: https://ginaanddavid.com/details.html"),
 }
@@ -386,14 +386,12 @@ home = f'''    <section class="hero-b">
             <h3>Welcome &amp; Variety Show</h3>
             <p>In the backyard at Kittitas Cafe. Dress code: loud and playful. The stage is yours if you want it.</p>
             <a class="btn sm" href="show.html">Call for acts</a>
-            {addcal("friday")}
           </div>
           <div class="reveal">
             <span class="caps">Saturday, May 15 · arrive by 3pm</span>
             <h3>The Wedding</h3>
             <p>At the Ranch. Arrive by 3 for cocktail hour with the couple. Stroll to the Meadow for the 4pm ceremony.</p>
             <a class="btn sm" href="details.html#schedule">Full schedule</a>
-            {addcal("saturday")}
           </div>
         </div>
       </div>
