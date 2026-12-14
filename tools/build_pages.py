@@ -324,7 +324,7 @@ CAL = {
         start="20270515T150000", end="20270516T000000",
         utc=("20270515T220000Z", "20270516T070000Z"),
         loc="Elkhorn Ranch, Ellensburg, WA 98926",
-        desc="Arrive by 3pm (as early as 1pm for cocktails with the couple). Ceremony in the Meadow at 4pm, then cocktails, BBQ dinner and dancing. Garden cocktail attire with ranch-friendly shoes. No parking at the house: we'll email shuttle and parking details closer to the date. Full schedule: https://ginaanddavid.com/details.html"),
+        desc="Arrive by 3pm. Ceremony in the Meadow at 4pm, then cocktails, BBQ dinner and dancing. Garden cocktail attire with ranch-friendly shoes. No parking at the house: we'll email shuttle and parking details closer to the date. Full schedule: https://ginaanddavid.com/details.html"),
 }
 def _iso(t): return f"{t[:4]}-{t[4:6]}-{t[6:8]}T{t[9:11]}:{t[11:13]}:00-07:00"
 def _ics_text(t): return t.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
