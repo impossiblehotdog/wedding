@@ -29,6 +29,7 @@ FAQS = [('Are kids welcome?',
   "Saturday is garden cocktail attire with ranch-friendly shoes. Think dresses and jumpsuits, slacks and blazers or suits. Bolos and cowboy boots "
   "welcome. Bring a layer in case it's windy or chilly. See the <a href='details.html#dress'>dress code</a>."),
  ('What kind of shoes should I wear?', "Ranch-friendly shoes. No heels. We're walking on rocky ground, gravel and unmanicured grass. Watch out for cowpies."),
+ ('Can I get some help with all this walking?', 'Yes! We have a golf cart/ranger that can assist. Just wave down Cousin Andy. He looooves it when you call him Andy Pandy Pudding Pie.'),
  ('What will the weather be like?',
   "TBD, but hopefully sunny and dry! We'll update as the date gets closer. Ellensburg has a desert climate and can get windy, so bring a warmer layer. We "
   "chose this month because the creek is running, we're clear of wildfire season, and the wildflowers will be in bloom."),
